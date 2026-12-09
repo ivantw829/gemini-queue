@@ -1,0 +1,719 @@
+{
+  "extName": {
+    "message": "Gemini Queue"
+  },
+  "extDescription": {
+    "message": "gemini.google.com の利用上限に達したときに送信しようとしたメッセージを保存し、上限がリセットされたあとに送信をお手伝いします。"
+  },
+  "htmlLang": {
+    "message": "ja"
+  },
+  "estimatedSuffix": {
+    "message": "（推定時刻）"
+  },
+  "countdownDone": {
+    "message": "時間になりました"
+  },
+  "countdownDays": {
+    "message": "{days} 日 {rest}"
+  },
+  "toastQueued": {
+    "message": "利用上限に達したため、メッセージをキューに追加しました。{time} にリセット予定です"
+  },
+  "toastHasAttachment": {
+    "message": "このメッセージには保存できない添付ファイル（Google ドライブのファイルや、拡張機能の読み込み前に追加したファイルなど）があるため、キューに追加できません。通常どおり処理しました"
+  },
+  "toastSaveFailed": {
+    "message": "メッセージを保存できませんでした。テキストは入力欄に残っています。タブを閉じないでください"
+  },
+  "toastClearFailed": {
+    "message": "メッセージをキューに追加しましたが、入力欄を空にできませんでした。手動で消去してください"
+  },
+  "toastEditorChangedNotCleared": {
+    "message": "メッセージをキューに追加しました。保存中に入力欄の内容が変わったため、入力欄は空にしていません"
+  },
+  "toastUsageRecovered": {
+    "message": "再確認したところ、利用枠が回復しているようです。もう一度送信してください"
+  },
+  "toastManualSendDetected": {
+    "message": "キュー内と同じ内容を手動で送信したことを検出したため、キューから削除しました"
+  },
+  "toastSelectorMissing": {
+    "message": "Gemini Queue がページ要素「{name}」を見つけられません。gemini.google.com の画面が変更された可能性があります。設定ページでデバッグログを有効にして報告してください。"
+  },
+  "toastExtensionReloaded": {
+    "message": "Gemini Queue が更新または再読み込みされました。このページを再読み込みしてください"
+  },
+  "toastRestoreError": {
+    "message": "メッセージの復元中にエラーが発生しました。メッセージはキューに残っています"
+  },
+  "toastStillFull": {
+    "message": "まだリセットされていません（{time} にリセット予定）。メッセージはキューに残ります"
+  },
+  "toastMarkedSent": {
+    "message": "送信済みにしてキューから削除しました"
+  },
+  "toastCopied": {
+    "message": "コピーしました"
+  },
+  "toastCopyFailed": {
+    "message": "コピーに失敗しました。ポップアップの「編集」から手動でコピーしてください"
+  },
+  "toastCancelled": {
+    "message": "キューから削除しました。テキストは入力欄に残しています"
+  },
+  "toastKeptInQueue": {
+    "message": "メッセージはキューに残っています。あとでツールバーのアイコンから再試行できます"
+  },
+  "toastAlreadyHandled": {
+    "message": "このメッセージはすでに処理済みです（送信または削除）"
+  },
+  "toastClaimRejected": {
+    "message": "このメッセージは別のタブで送信中か、すでに送信済みです。重複を避けるためスキップしました"
+  },
+  "toastEditorEmpty": {
+    "message": "入力欄が空のため送信しませんでした。メッセージはキューに残っています"
+  },
+  "toastSent": {
+    "message": "キューのメッセージを送信しました"
+  },
+  "toastSentWeak": {
+    "message": "キューのメッセージは送信されたはずです（メッセージの吹き出しを確認できませんでした。画面が変更された可能性があります）"
+  },
+  "toastSendFailed": {
+    "message": "送信を確認できませんでした。キューに残して失敗としてマークしました。会話を確認してください"
+  },
+  "toastWaitingForResponse": {
+    "message": "同じ会話にキュー待ちのメッセージがあります。現在の回答が終わってから続行します"
+  },
+  "barRestored": {
+    "message": "メッセージを復元しました。送信しますか？"
+  },
+  "barAutoSendCountdown": {
+    "message": "メッセージを復元しました。{seconds} 秒後に自動送信します"
+  },
+  "barConversationMissing": {
+    "message": "元の会話が存在しないか、URL が変わった可能性があります。現在の会話で送信しますか？"
+  },
+  "barDuplicate": {
+    "message": "会話内にすでに同じ内容があります。送信済みの可能性があります。"
+  },
+  "barEditorNotEmpty": {
+    "message": "入力欄に別の内容があります。復元すると上書きされます。"
+  },
+  "barFillFailed": {
+    "message": "入力欄に自動入力できませんでした（画面が変更された可能性があります）。テキストをコピーして手動で貼り付けてください。メッセージはキューに残っています。"
+  },
+  "btnSend": {
+    "message": "送信"
+  },
+  "btnSendNow": {
+    "message": "今すぐ送信"
+  },
+  "btnCancel": {
+    "message": "キャンセル"
+  },
+  "btnCancelAutoSend": {
+    "message": "自動送信をキャンセル"
+  },
+  "btnKeepInQueue": {
+    "message": "キューに残す"
+  },
+  "btnSendHere": {
+    "message": "この会話で送信"
+  },
+  "btnMarkSent": {
+    "message": "送信済みにする"
+  },
+  "btnRestoreAnyway": {
+    "message": "それでも復元"
+  },
+  "btnOverwrite": {
+    "message": "上書き"
+  },
+  "btnCopyText": {
+    "message": "テキストをコピー"
+  },
+  "btnClose": {
+    "message": "閉じる"
+  },
+  "notifyReadyTitle": {
+    "message": "Gemini の利用枠がリセットされました"
+  },
+  "notifyReadyBody": {
+    "message": "キューに送信できるメッセージが {count} 件あります。クリックすると元の会話を開きます。"
+  },
+  "notifyReadyBodyUnverified": {
+    "message": "リセットされたと思われます（未確認）。キューに {count} 件のメッセージがあります。クリックすると元の会話を開きます。"
+  },
+  "notifyAutoSendBody": {
+    "message": "キューの {count} 件のメッセージを自動送信しています。"
+  },
+  "notifyCheckFailedTitle": {
+    "message": "Gemini Queue：利用枠のリセットを確認できません"
+  },
+  "notifyCheckFailedBody": {
+    "message": "10 回再試行しても上限に達したままです。メッセージはキューに残っており、gemini.google.com を開いたときに再確認します。"
+  },
+  "popupRefresh": {
+    "message": "使用量を再取得"
+  },
+  "popupOptions": {
+    "message": "設定"
+  },
+  "popupAutoSendOn": {
+    "message": "⚠「リセット後に自動送信」がオンです"
+  },
+  "popupSaveFailed": {
+    "message": "保存に失敗しました（メッセージが送信中の可能性があります）"
+  },
+  "usageSession": {
+    "message": "現在の使用量（5 時間）"
+  },
+  "usageWeekly": {
+    "message": "週間上限"
+  },
+  "usageResetAt": {
+    "message": "{time} にリセット · 残り {countdown}"
+  },
+  "usageFullUntil": {
+    "message": "上限に達しました · {time} にリセット（残り {countdown}）"
+  },
+  "usageAvailable": {
+    "message": "利用可能"
+  },
+  "usageUnknown": {
+    "message": "使用状況を判断できません"
+  },
+  "usageSourceLine": {
+    "message": "取得元：{source} · {ago} 分前に更新"
+  },
+  "usageEndpointError": {
+    "message": "/usage の読み込みに失敗しました"
+  },
+  "usageNeedTab": {
+    "message": "gemini.google.com/usage を読み込めません（Chrome で Gemini にログインしているか確認してください）"
+  },
+  "sourceApi": {
+    "message": "gemini.google.com/usage"
+  },
+  "sourceApiDom": {
+    "message": "gemini.google.com/usage＋ページ上の通知"
+  },
+  "sourceDom": {
+    "message": "ページ上の通知を検出"
+  },
+  "sourceSimulated": {
+    "message": "シミュレーション（デバッグ）"
+  },
+  "sourceNone": {
+    "message": "なし"
+  },
+  "queueTitle": {
+    "message": "キュー"
+  },
+  "queueEmpty": {
+    "message": "キュー待ちのメッセージはありません"
+  },
+  "statusWaiting": {
+    "message": "リセット待ち"
+  },
+  "statusReady": {
+    "message": "送信可能"
+  },
+  "statusFailed": {
+    "message": "失敗"
+  },
+  "statusSending": {
+    "message": "送信中"
+  },
+  "convNew": {
+    "message": "新しいチャット"
+  },
+  "metaResetAt": {
+    "message": "{time} にリセット予定（残り {countdown}）"
+  },
+  "metaReady": {
+    "message": "利用枠がリセットされました。「今すぐ試す」または通知から送信してください"
+  },
+  "metaReadyUnverified": {
+    "message": "リセットされたと思われます（未確認）"
+  },
+  "metaGaveUp": {
+    "message": "何度確認してもリセットされていません"
+  },
+  "errTabClosed": {
+    "message": "送信中にタブが閉じられました。会話で送信されたか確認してください"
+  },
+  "errInterrupted": {
+    "message": "送信が中断されました。会話で送信されたか確認してください"
+  },
+  "errNotDetected": {
+    "message": "送信ボタンを押したあと、会話にメッセージが表示されませんでした"
+  },
+  "errSendButton": {
+    "message": "使用できる送信ボタンが見つかりません"
+  },
+  "errGeneric": {
+    "message": "エラー：{code}"
+  },
+  "btnEdit": {
+    "message": "編集"
+  },
+  "btnSave": {
+    "message": "保存"
+  },
+  "btnTryNow": {
+    "message": "今すぐ試す"
+  },
+  "btnDelete": {
+    "message": "削除"
+  },
+  "btnDeleteConfirm": {
+    "message": "削除しますか？"
+  },
+  "btnRefresh": {
+    "message": "更新"
+  },
+  "optionsTitle": {
+    "message": "Gemini Queue 設定"
+  },
+  "optionsIntro": {
+    "message": "すべてのデータはこのデバイス内（chrome.storage.local）にのみ保存され、どのサーバーにもアップロードされません。"
+  },
+  "optSectionSend": {
+    "message": "送信"
+  },
+  "optAutoSend": {
+    "message": "リセット後に自動送信（確認なし）"
+  },
+  "optAutoSendDesc": {
+    "message": "利用枠がリセットされたら、元の会話を自動で開いてテキストを入力し、3 秒のカウントダウン後に送信します。"
+  },
+  "optAutoSendWarning": {
+    "message": "⚠ 警告：オンにすると、キューのメッセージはあなたがパソコンから離れている間にも gemini.google.com へ自動送信され、タブが自動で開いたり切り替わったりすることがあります。会話の状況が変わっていると、送信内容が適切でなくなる場合があります。送信後は取り消せません。初期設定はオフです。必要な場合にのみオンにしてください。"
+  },
+  "optAutoSendConfirm": {
+    "message": "「リセット後に自動送信」をオンにしますか？\n\nキューのメッセージは利用枠のリセット後、確認なしで自動送信されます。"
+  },
+  "optNotifications": {
+    "message": "デスクトップ通知"
+  },
+  "optNotificationsDesc": {
+    "message": "利用枠がリセットされたときに通知し、通知をクリックすると元の会話を開きます。オフにするとツールバーのアイコンに件数だけを表示します。"
+  },
+  "optPollMinutes": {
+    "message": "使用量の確認間隔（分）"
+  },
+  "optPollMinutesDesc": {
+    "message": "gemini.google.com のタブを開いているときに状態を確認する間隔（1〜30、初期値 2）。複数のタブで結果を共有します。"
+  },
+  "optSectionDebug": {
+    "message": "デバッグ"
+  },
+  "optDebugLog": {
+    "message": "デバッグログを記録"
+  },
+  "optDebugLogDesc": {
+    "message": "検出、キュー追加、送信などのイベントを記録し、問題の報告に役立てます。"
+  },
+  "optSimulate": {
+    "message": "「上限到達」をシミュレート"
+  },
+  "optSimulateDesc": {
+    "message": "実際に利用枠を使い切らなくてもテストできます。オンにすると送信はキューに入り、指定した分数のあとにリセットされたものとみなします。"
+  },
+  "optSimulateActive": {
+    "message": "シミュレーション中：{time} にリセット（残り {countdown}）"
+  },
+  "optSimulateEnded": {
+    "message": "シミュレーションのリセット時刻を過ぎたため、現在は利用可能とみなしています。オフにしてから再度オンにすると再開します。"
+  },
+  "optMinutes": {
+    "message": "分後にリセット"
+  },
+  "optLogs": {
+    "message": "デバッグログ"
+  },
+  "optLogCount": {
+    "message": "{count} 件"
+  },
+  "optLogsPrivacy": {
+    "message": "ログにはイベント、ID、テキストの長さ、状態のみを記録し、メッセージの内容は記録しません。"
+  },
+  "btnCopyLogs": {
+    "message": "ログをコピー"
+  },
+  "btnClearLogs": {
+    "message": "ログを消去"
+  },
+  "optSectionData": {
+    "message": "データ"
+  },
+  "optClearAllDesc": {
+    "message": "キュー内のすべてのメッセージ、使用量のキャッシュ、ログ、設定を削除し、すべてのスケジュールを取り消します。"
+  },
+  "btnClearAll": {
+    "message": "すべてのデータを消去"
+  },
+  "optClearAllConfirm": {
+    "message": "すべてのデータを消去しますか？キュー内の未送信メッセージは完全に削除されます。"
+  },
+  "optCleared": {
+    "message": "すべてのデータを消去しました"
+  },
+  "optSaved": {
+    "message": "保存しました"
+  },
+  "toastDraftSaved": {
+    "message": "入力欄にあった下書きをキューに保存しました（下書きとしてマークされ、自動送信されません）"
+  },
+  "toastRetryReload": {
+    "message": "ページの状態がまだ更新されていません。再読み込みしてからもう一度お試しください"
+  },
+  "toastWrongConversation": {
+    "message": "元の会話ではないため、元の会話を開いてから送信します"
+  },
+  "toastAutoSendGaveUp": {
+    "message": "自動送信できませんでした。メッセージはキューに残し、失敗としてマークしました"
+  },
+  "notifyAutoFailedTitle": {
+    "message": "Gemini Queue：自動送信が完了しませんでした"
+  },
+  "notifyAutoFailedBody": {
+    "message": "1 件のメッセージを自動送信できませんでした（{reason}）。キューに残っています。クリックすると元の会話を開きます。"
+  },
+  "reasonConversationMissing": {
+    "message": "元の会話が存在しません"
+  },
+  "reasonSendButton": {
+    "message": "使用できる送信ボタンが見つかりません"
+  },
+  "reasonNotSent": {
+    "message": "送信ボタンを押しても反応がありません"
+  },
+  "reasonUncertain": {
+    "message": "送信されたか確認できないため、重複を避けて自動再試行しません"
+  },
+  "reasonFillFailed": {
+    "message": "入力欄に入力できません"
+  },
+  "reasonEditor": {
+    "message": "入力欄が見つかりません"
+  },
+  "reasonStaleLimit": {
+    "message": "ページに利用上限の表示が残り続けています"
+  },
+  "reasonGeneric": {
+    "message": "予期しないエラーが発生しました"
+  },
+  "popupDraftTag": {
+    "message": "下書き"
+  },
+  "reasonDuplicate": {
+    "message": "会話内にすでに同じ内容があり、送信済みの可能性があります"
+  },
+  "reasonNewChatUrl": {
+    "message": "新しいチャットの URL を取得できないため、別の会話への送信を避けて停止しました"
+  },
+  "optSectionAbout": {
+    "message": "情報"
+  },
+  "optVersion": {
+    "message": "バージョン"
+  },
+  "optGithub": {
+    "message": "GitHub プロジェクト"
+  },
+  "optDeveloper": {
+    "message": "開発者"
+  },
+  "optSectionAutoReset": {
+    "message": "自動リセット"
+  },
+  "optAutoReset": {
+    "message": "セッションがリセットされたら自動でメッセージを送信"
+  },
+  "optAutoResetDesc": {
+    "message": "Gemini の 5 時間の計算リソースのサイクルがリセットされたら、/usage でリセットを確認し、専用の会話で短いメッセージ（初期設定は 4 Hydrogen／低）を送信して、次のセッションのカウントダウンをすぐに開始させます。"
+  },
+  "optAutoResetWarning": {
+    "message": "⚠ 注意：Chrome を開いたままにし、パソコンをスリープさせないでください（macOS ではターミナルで caffeinate -i を実行するか、「バッテリー／省エネルギー」設定でスリープを防止）。また gemini.google.com にログインしたままにしてください。送信時は専用の会話を自動で開くか切り替え、Chrome ウィンドウを最前面に表示します（日中も同様です）。送信のたびに少量の利用枠を消費します。週間上限に達している場合は送信しません。3 回連続で失敗すると、Gemini を再び使うかこの設定をオンにし直すまで一時停止します。"
+  },
+  "optAutoResetConfirm": {
+    "message": "「自動リセット」をオンにしますか？\n\n5 時間のセッションが終わるたびに、専用の会話で自動的にメッセージを送信し、Chrome ウィンドウを最前面に表示します。"
+  },
+  "optAutoResetText": {
+    "message": "送信するメッセージ"
+  },
+  "optAutoResetTextDesc": {
+    "message": "短いほど利用枠を節約できます（最大 200 文字）"
+  },
+  "optAutoResetModel": {
+    "message": "使用するモデル"
+  },
+  "optAutoResetModelDesc": {
+    "message": "送信前に専用の会話のモデルメニューで切り替えを試みます。専用の会話を新しく作った最初の 1 件は現在のモデルで送信し、次回から切り替えます。切り替えに失敗した場合や選択肢がない場合は、現在のモデルで送信します。"
+  },
+  "optModelNone": {
+    "message": "切り替えない"
+  },
+  "optAutoResetEffort": {
+    "message": "思考レベル"
+  },
+  "optAutoResetEffortDesc": {
+    "message": "Gemini のモデルメニュー下部の「思考レベル」に対応します（初期設定の「低」が最も速く、利用枠も節約できます）"
+  },
+  "optEffortLow": {
+    "message": "低（高速で効率的）"
+  },
+  "optEffortMedium": {
+    "message": "中（バランス）"
+  },
+  "optEffortHigh": {
+    "message": "高（詳細）"
+  },
+  "optEffortNone": {
+    "message": "変更しない"
+  },
+  "kaModelOk": {
+    "message": "モデル：{model}"
+  },
+  "kaModelNewChat": {
+    "message": "モデル：新しい専用の会話はまず現在のモデルで送信し、次回から切り替えます"
+  },
+  "kaModelFailed": {
+    "message": "モデルの切り替えに失敗しました（{reason}）。現在のモデルで送信しました"
+  },
+  "popupKeepaliveTag": {
+    "message": "自動リセット"
+  },
+  "popupKeepaliveNext": {
+    "message": "自動リセット：オン · {time} ごろ送信"
+  },
+  "popupKeepalivePaused": {
+    "message": "自動リセット：連続して失敗したため一時停止中（Gemini を再び使うか設定をオンにし直すと再開）"
+  },
+  "popupKeepaliveLastError": {
+    "message": "前回の失敗：{reason}"
+  },
+  "toastKeepalive": {
+    "message": "自動リセット：次のセッションのカウントダウンを開始するためにメッセージを送信します"
+  },
+  "notifyKeepaliveFailedTitle": {
+    "message": "Gemini Queue：自動リセットが完了しませんでした"
+  },
+  "notifyKeepaliveFailedBody": {
+    "message": "自動リセットのメッセージを送信できませんでした（{reason}）。しばらくしてから再試行します。"
+  },
+  "notifyKeepalivePausedBody": {
+    "message": "自動リセットが連続して失敗したため（{reason}）、一時停止しました。Gemini を再び使うか設定をオンにし直すと再開します。"
+  },
+  "popupKeepaliveWeeklyFull": {
+    "message": "自動リセット：週間上限に達しています。{time} のリセット後に送信します"
+  },
+  "popupKeepaliveNoData": {
+    "message": "自動リセット：/usage の使用量データをまだ取得していません。右上の ⟳ で更新してください"
+  },
+  "popupKeepaliveSoon": {
+    "message": "自動リセット：オン · セッションがリセットされました。{time} ごろ送信"
+  },
+  "popupKeepaliveSoonNoTime": {
+    "message": "自動リセット：オン · セッションがリセットされました。まもなく送信"
+  },
+  "popupKeepaliveCooldown": {
+    "message": "自動リセット：10 分以内に試行済みです。{time} ごろ再送信します"
+  },
+  "popupKeepaliveSending": {
+    "message": "自動リセット：送信中"
+  },
+  "popupKeepaliveQueueBusy": {
+    "message": "自動リセット：キューのメッセージを送信中のため、それで新しいセッションを開始します"
+  },
+  "usageResetPassed": {
+    "message": "リセット時刻になりました。使用量を更新しています…"
+  },
+  "kaLastCheckNone": {
+    "message": "最終確認：まだ記録がありません（gemini.google.com のタブを数分開いておくと記録されます）"
+  },
+  "kaLastCheck": {
+    "message": "最終確認：{time} · {result}"
+  },
+  "kaSessionEnd": {
+    "message": "セッションは {time} に終了"
+  },
+  "kaLastSent": {
+    "message": "前回の送信：{time}"
+  },
+  "kaResultTriggered": {
+    "message": "自動リセットのメッセージを送信しました"
+  },
+  "kaResultSessionActive": {
+    "message": "セッション進行中。終了後に送信します"
+  },
+  "kaResultRecentlySent": {
+    "message": "送信したばかりです。このセッションの終了を待ちます"
+  },
+  "kaResultWeeklyFull": {
+    "message": "週間上限に達しているため送信しません"
+  },
+  "kaResultNoUsageData": {
+    "message": "/usage の使用量データをまだ取得しておらず、判断できません"
+  },
+  "kaResultCooldown": {
+    "message": "10 分以内に試行済みです。あとで再試行します"
+  },
+  "kaResultPaused": {
+    "message": "3 回連続で失敗したため一時停止中"
+  },
+  "kaResultQueueBusy": {
+    "message": "キューのメッセージを送信中のため、それで新しいセッションを開始します"
+  },
+  "kaResultAlreadyQueued": {
+    "message": "自動リセットのメッセージはすでに処理中です"
+  },
+  "kaResultDisabled": {
+    "message": "自動リセットはオフです"
+  },
+  "kaResultUnknown": {
+    "message": "{result}"
+  },
+  "toastQueuedWithFiles": {
+    "message": "利用上限に達したため、メッセージと {count} 件の添付ファイルをキューに追加しました。{time} にリセット予定です"
+  },
+  "toastAttachmentTooLarge": {
+    "message": "30 MB を超える添付ファイルがあるため、キューに追加できません（通常どおり処理しました）"
+  },
+  "toastAttachmentTooMany": {
+    "message": "添付ファイルが 20 件を超えるため、キューに追加できません（通常どおり処理しました）"
+  },
+  "toastAttachmentStorageFull": {
+    "message": "キュー内の添付ファイルが上限の 300 MB に達したため、このメッセージはキューに追加していません（内容は入力欄に残っています）"
+  },
+  "toastAttachmentSaveFailed": {
+    "message": "添付ファイルをキューに保存できなかったため、このメッセージはキューに追加していません（内容は入力欄に残っています）"
+  },
+  "toastAttachmentsNotRemoved": {
+    "message": "メッセージはキューに追加しましたが、入力エリアの添付ファイルを自動で削除できませんでした。手動で削除してください"
+  },
+  "toastAttaching": {
+    "message": "{count} 件の添付ファイルを入力エリアに戻しています…"
+  },
+  "toastAttachmentsNotReady": {
+    "message": "添付ファイルがアップロード中か、件数が一致しません。キューに残しました"
+  },
+  "barFilesSuffix": {
+    "message": "　＋添付ファイル {count} 件"
+  },
+  "barComposerHasAttachments": {
+    "message": "入力エリアにすでに添付ファイルがあります。先に削除しますか？それともキューのメッセージと一緒に送信しますか？"
+  },
+  "btnRecheckAttachments": {
+    "message": "削除したので再確認"
+  },
+  "btnSendTogether": {
+    "message": "一緒に送信"
+  },
+  "barAttachmentsMissing": {
+    "message": "このメッセージの添付ファイルが見つかりません（消去された可能性があります）。"
+  },
+  "btnSendTextOnly": {
+    "message": "テキストのみ送信"
+  },
+  "barAttachFailed": {
+    "message": "添付ファイルを入力エリアに自動で戻せませんでした。添付ファイルをダウンロードして自分で追加してから「追加したので続行」を押してください。"
+  },
+  "btnDownloadAttachments": {
+    "message": "添付ファイルをダウンロード"
+  },
+  "btnAttachedManually": {
+    "message": "追加したので続行"
+  },
+  "reasonAttachFailed": {
+    "message": "添付ファイルを入力エリアに戻せないか、アップロードがタイムアウトしました"
+  },
+  "reasonAttachmentsMissing": {
+    "message": "このメッセージの添付ファイルが見つかりません"
+  },
+  "reasonComposerHasAttachments": {
+    "message": "入力エリアに別の添付ファイルがあるため、一緒に送信されるのを避けて停止しました"
+  },
+  "popupFiles": {
+    "message": "📎 添付ファイル {count} 件（{size}）：{names}"
+  },
+  "notifyUpdateTitle": {
+    "message": "Gemini Queue の新しいバージョンがあります"
+  },
+  "notifyUpdateBody": {
+    "message": "新しいバージョン v{version} が公開されました（現在 v{current}）。ここをクリックすると更新手順を表示します。"
+  },
+  "updateAvailable": {
+    "message": "新しいバージョン v{version} があります"
+  },
+  "updateHowTo": {
+    "message": "更新方法"
+  },
+  "updateDone": {
+    "message": "v{version} に更新しました"
+  },
+  "updateChanges": {
+    "message": "更新内容を見る"
+  },
+  "btnDismiss": {
+    "message": "今後表示しない"
+  },
+  "optSectionUpdate": {
+    "message": "更新"
+  },
+  "optUpdateCheck": {
+    "message": "新しいバージョンを自動で確認"
+  },
+  "optUpdateCheckDesc": {
+    "message": "1 日 1 回、GitHub 上のバージョン番号のみを読み取り、データは一切送信しません。新しいバージョンがあると 1 回だけ通知し、ツールバーのポップアップにも表示します。Chrome ウェブストアからインストールした場合は確認しません（ストアが自動で更新します）。"
+  },
+  "optUpdateNever": {
+    "message": "まだ確認していません"
+  },
+  "optUpdateLatest": {
+    "message": "最終確認：{time}、最新バージョンです（v{version}）"
+  },
+  "optUpdateNewer": {
+    "message": "最終確認：{time}、新しいバージョン v{version} があります"
+  },
+  "optUpdateError": {
+    "message": "最終確認：{time}、確認に失敗しました（{error}）。明日再試行します"
+  },
+  "optUpdateStore": {
+    "message": "ストアからインストールされているため、Chrome が自動で更新します。確認は不要です"
+  },
+  "optGuide": {
+    "message": "使い方"
+  },
+  "optGuideLink": {
+    "message": "入門ガイド：インストールから使い方まで"
+  },
+  "usageUnknownOpenGemini": {
+    "message": "使用量データがありません。右上の ⟳ で gemini.google.com/usage を読み込んでください"
+  },
+  "usageDomStandby": {
+    "message": "ページ検出モード · 現在上限の通知はありません"
+  },
+  "convGem": {
+    "message": "Gem の新しいチャット"
+  },
+  "optModelHydrogen": {
+    "message": "4 Hydrogen（利用枠を最も節約）"
+  },
+  "optModelAuto": {
+    "message": "自動（必要に応じて調整）"
+  },
+  "optModelNeon": {
+    "message": "4 Neon（詳細な分析）"
+  },
+  "optModelCarbon": {
+    "message": "4 Carbon（コーディングと複雑なタスク）"
+  },
+  "usageFetchingPage": {
+    "message": "gemini.google.com/usage を読み込んでいます…"
+  }
+}

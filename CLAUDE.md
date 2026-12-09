@@ -6,7 +6,7 @@
 
 **Gemini Queue**：給 `https://gemini.google.com/*` 使用的 Chrome MV3 擴充功能，純 JavaScript（零依賴、不需建置），改編自原專案 Claude Queue。當 Gemini 的 5 小時算力循環或每週額度達上限時，攔截送出的訊息（含本機附件），存入本機佇列，並在額度重置後協助還原或自動送出。
 
-介面預設語言為繁體中文（`_locales/zh_TW`）。請以繁體中文與使用者溝通。
+介面支援繁體中文（`_locales/zh_TW`，文字基準）、简体中文（`zh_CN`）、日本語（`ja`）、English（`en`，`manifest.json` 的 `default_locale`），依 Chrome 介面語言自動切換。請以繁體中文與使用者溝通。
 
 ## 常用指令
 
@@ -41,4 +41,5 @@ python3 -m http.server 8765                         # 開啟 http://localhost:87
 - 最小權限：`storage`、`alarms`、`notifications`，host 權限僅 `https://gemini.google.com/*`。
 - 絕不偽造或重放 `gemini.google.com` 的內部聊天請求；一律透過填入編輯器並點擊真實送出按鈕完成。
 - Debug log 嚴禁記錄訊息內文或附件檔名。
-- 所有新增介面文字放入 `_locales/zh_TW/messages.json`（使用 `{placeholder}` 具名佔位符）。
+- 所有新增介面文字必須同時加入 `_locales/` 下四個語系的 `messages.json`（使用 `{placeholder}` 具名佔位符）；`test/gemini-adapt.test.js` 會檢查各語系鍵值與佔位符一致。
+- 頁面偵測（選擇器 aria-label、上限提示、`/usage` 與時間解析）需同時涵蓋英文、繁中、簡中、日文，因為 Gemini 介面語言跟隨 Google 帳號而非 Chrome。

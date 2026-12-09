@@ -24,6 +24,9 @@
 
   // 套用到 HTML：data-i18n（textContent）、data-i18n-title、data-i18n-placeholder
   function applyI18n(doc) {
+    // 依目前語系設定 <html lang>（各語系的 htmlLang 訊息，例如 zh-Hant / en / ja / zh-Hans）
+    const lang = t('htmlLang');
+    if (doc.documentElement && lang && lang !== 'htmlLang') doc.documentElement.lang = lang;
     doc.querySelectorAll('[data-i18n]').forEach((el) => {
       el.textContent = t(el.getAttribute('data-i18n'));
     });

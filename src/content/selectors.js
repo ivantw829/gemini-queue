@@ -22,7 +22,8 @@
       'div[contenteditable="true"][role="textbox"]',
       'div[contenteditable="true"][aria-label*="Gemini" i]',
       'div[contenteditable="true"][aria-label*="prompt" i]',
-      'div[contenteditable="true"][aria-label*="提示" i]'
+      'div[contenteditable="true"][aria-label*="提示" i]',
+      'div[contenteditable="true"][aria-label*="プロンプト"]'
     ],
 
     // 包住輸入框、附件、送出按鈕的容器（用來限縮其他選擇器的搜尋範圍）
@@ -49,8 +50,15 @@
       'button[aria-label="傳送"]',
       'button[aria-label="送出"]',
       'button[aria-label="提交"]',
+      'button[aria-label="发送消息"]',
+      'button[aria-label="发送"]',
+      'button[aria-label="メッセージを送信"]',
+      'button[aria-label="プロンプトを送信"]',
+      'button[aria-label="送信"]',
       'button[mattooltip*="Send" i]',
       'button[mattooltip*="傳送"]',
+      'button[mattooltip*="发送"]',
+      'button[mattooltip*="送信"]',
       'button[type="submit"]'
     ],
 
@@ -61,6 +69,7 @@
       'button[aria-label="Stop generating" i]',
       'button[aria-label*="Stop" i]',
       'button[aria-label*="停止"]',
+      'button[aria-label*="中止"]',
       'button:has(mat-icon[fonticon="stop"])',
       'button[data-test-id="stop-button"]'
     ],
@@ -76,7 +85,8 @@
       '.attachment-preview',
       'img[src^="blob:"]',
       'button[aria-label^="Remove" i]',
-      'button[aria-label*="移除"]'
+      'button[aria-label*="移除"]',
+      'button[aria-label*="削除"]'
     ],
 
     // 輸入區中「每個附件一張」的卡片（用來計數、比對檔名）。
@@ -100,8 +110,12 @@
       'button[aria-label^="Remove" i]',
       'button[aria-label*="移除"]',
       'button[aria-label*="刪除"]',
+      'button[aria-label*="删除"]',
+      'button[aria-label*="削除"]',
       'button[aria-label*="Cancel upload" i]',
       'button[aria-label*="取消上傳"]',
+      'button[aria-label*="取消上传"]',
+      'button[aria-label*="アップロードをキャンセル"]',
       'button[data-test-id*="remove" i]',
       'button[data-testid*="remove" i]'
     ],
@@ -132,6 +146,7 @@
       '[data-test-id="bard-mode-menu-button"]',
       'button.input-area-switch',
       'button[aria-haspopup="menu"][aria-label*="模型"]',
+      'button[aria-haspopup="menu"][aria-label*="モデル"]',
       'button[aria-haspopup="menu"][aria-label*="Model" i]',
       'button[aria-haspopup="menu"][aria-label*="mode" i]',
       'button[aria-haspopup="listbox"][aria-label*="模型"]',
@@ -191,7 +206,7 @@
     if (!el) return false;
     if (el.classList && el.classList.contains('stop')) return true;
     const lbl = `${el.getAttribute('aria-label') || ''} ${el.getAttribute('mattooltip') || ''}`;
-    if (/\bstop\b|停止/i.test(lbl)) return true;
+    if (/\bstop\b|停止|中止/i.test(lbl)) return true;
     try {
       if (el.querySelector && el.querySelector('mat-icon[fonticon="stop"]')) return true;
     } catch (_) {}

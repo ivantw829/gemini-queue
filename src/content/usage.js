@@ -112,14 +112,14 @@
   function parseUsageCardSlice(slice, { isSession = false } = {}, now = Date.now()) {
     if (!slice) return null;
     const pm =
-      slice.match(/已使用\s*(\d+(?:\.\d+)?)\s*%/i) ||
-      slice.match(/(\d+(?:\.\d+)?)\s*%\s*(?:已使用|used)/i) ||
+      slice.match(/(?:已使用|使用済み|使用量)\s*[:：]?\s*(\d+(?:\.\d+)?)\s*%/i) ||
+      slice.match(/(\d+(?:\.\d+)?)\s*%\s*(?:已使用|使用済み|を使用|used)/i) ||
       slice.match(/\b(\d{1,3}(?:\.\d+)?)\s*%/);
     if (!pm) return null;
     const pct = Math.max(0, Math.min(100, Number(pm[1])));
 
     const rm =
-      slice.match(/(?:重[設置]時間|重[設置]於|將於)\s*[:：]?\s*([\s\S]+?)(?=\s*(?:已使用|\d+(?:\.\d+)?\s*%|$))/i) ||
+      slice.match(/(?:重[設置][時时]間|重[設置][时時]间|重[設置][於于]|[將将][於于]|リセット(?:日時|時刻|時間)?)\s*[:：]?\s*([\s\S]+?)(?=\s*(?:已使用|使用済み|\d+(?:\.\d+)?\s*%|$))/i) ||
       slice.match(/\bresets?(?:\s+time|\s+at|\s+on)?\s*[:：]?\s*([\s\S]+?)(?=\s*(?:\d+(?:\.\d+)?\s*%\s*used|$))/i);
 
     let resetsAt = null;
@@ -146,14 +146,14 @@
     const s = String(rawText || '').replace(/\u00a0/g, ' ');
     if (!s.trim()) return null;
 
-    const sm = s.match(/目前用量|当前用量|\bcurrent\s+usage\b/i);
-    const wm = s.match(/每週上限|每周上限|\bweekly\s+limit\b/i);
+    const sm = s.match(/目前用量|当前用量|現在の使用量|\bcurrent\s+usage\b/i);
+    const wm = s.match(/每週上限|每周上限|週間上限|週の上限|毎週の上限|\bweekly\s+limit\b/i);
     if (!sm && !wm) return null;
 
     const anchorEnd = Math.max(sm ? sm.index : 0, wm ? wm.index : 0);
     const tail = s.slice(anchorEnd);
     const fm = tail.match(
-      /訂閱\s*AI|订阅\s*AI|用量設定|用量设置|額外用量|额外用量|\b(?:subscribe|upgrade)\s+to\b|\busage\s+settings\b|\bextra\s+usage\b/i
+      /訂閱\s*AI|订阅\s*AI|用量設定|用量设置|額外用量|额外用量|AI\s*\S*\s*に登録|使用量の設定|追加の使用量|\b(?:subscribe|upgrade)\s+to\b|\busage\s+settings\b|\bextra\s+usage\b/i
     );
     const endIdx = fm ? anchorEnd + fm.index : s.length;
 
@@ -205,7 +205,15 @@
     /\bquota\s+(exceeded|reached)\b/i,
     /(已達|達到|到達).{0,18}(上限|限制|限額|額度)/,
     /(用量|額度|訊息|對話|次數|算力).{0,8}(上限|已滿|用完|用盡|達上限)/,
-    /暫時達到.{0,15}(上限|限制)/
+    /暫時達到.{0,15}(上限|限制)/,
+    // 簡體中文
+    /(已达|达到|到达).{0,18}(上限|限制|限额|额度)/,
+    /(用量|额度|消息|对话|次数|算力).{0,8}(上限|已满|用完|用尽|达上限)/,
+    /暂时达到.{0,15}(上限|限制)/,
+    // 日本語
+    /(上限|制限)に達し/,
+    /(使用量|利用|メッセージ|プロンプト).{0,8}(上限|制限)/,
+    /(上限|制限).{0,4}(到達|超過)/
   ];
 
   function isLimitText(text) {
@@ -243,6 +251,7 @@
 
   const WEEKDAYS_EN = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
   const WEEKDAYS_ZH = ['日', '一', '二', '三', '四', '五', '六'];
+  const WEEKDAYS_JA = ['日', '月', '火', '水', '木', '金', '土'];
   const MONTHS_EN = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
   /**
@@ -260,9 +269,9 @@
     if (m) return { resetAt: now + (+m[1] * 60 + (+m[3] || 0)) * 60000, estimated: false };
     m = s.match(/\bin\s+(\d+)\s*(minutes?|mins?)\b/i);
     if (m) return { resetAt: now + +m[1] * 60000, estimated: false };
-    m = s.match(/(\d+)\s*小時(?:\s*(\d+)\s*分(?:鐘)?)?\s*後/);
+    m = s.match(/(\d+)\s*(?:小[時时]|時間)(?:\s*(\d+)\s*分(?:[鐘钟])?)?\s*[後后]/);
     if (m) return { resetAt: now + (+m[1] * 60 + (+m[2] || 0)) * 60000, estimated: false };
-    m = s.match(/(\d+)\s*分(?:鐘)?\s*後/);
+    m = s.match(/(\d+)\s*分(?:[鐘钟])?\s*[後后]/);
     if (m) return { resetAt: now + +m[1] * 60000, estimated: false };
 
     // 明確月日（例如 "Nov 25" / "12月1日"）與「明天 / tomorrow」
@@ -275,7 +284,7 @@
       explicitMonth = MONTHS_EN.indexOf(mdEn[1].toLowerCase());
       explicitDay = +mdEn[2];
     }
-    const mdZh = s.match(/(\d{1,2})\s*月\s*(\d{1,2})\s*[日號]/);
+    const mdZh = s.match(/(\d{1,2})\s*月\s*(\d{1,2})\s*[日號号]/);
     if (mdZh) {
       explicitMonth = +mdZh[1] - 1;
       explicitDay = +mdZh[2];
@@ -288,8 +297,10 @@
       /\b(sun|mon|tue|wed|thu|fri|sat)(?:day|s|nesday|sday|urday|rsday|r|rs)?\b\.?/i
     );
     if (wdEn) weekday = WEEKDAYS_EN.indexOf(wdEn[1].toLowerCase());
-    const wdZh = s.match(/(?:週|周|星期|禮拜)([日天一二三四五六])/);
+    const wdZh = s.match(/(?:週|周|星期|禮拜|礼拜)([日天一二三四五六])/);
     if (wdZh) weekday = WEEKDAYS_ZH.indexOf(wdZh[1] === '天' ? '日' : wdZh[1]);
+    const wdJa = s.match(/([日月火水木金土])曜/);
+    if (wdJa) weekday = WEEKDAYS_JA.indexOf(wdJa[1]);
 
     // 時刻
     let hour = null;
@@ -300,14 +311,14 @@
       minute = +(m[2] || 0);
       if (/^p/i.test(m[3])) hour += 12;
     } else {
-      m = s.match(/(上午|早上|凌晨|中午|下午|傍晚|晚上)?\s*(\d{1,2})\s*[:：點点時]\s*(\d{1,2})?/);
+      m = s.match(/(上午|早上|凌晨|中午|下午|傍晚|晚上|午前|午後)?\s*(\d{1,2})\s*[:：點点時时]\s*(\d{1,2})?/);
       if (m) {
         hour = +m[2];
         minute = +(m[3] || 0);
         const period = m[1];
-        if (period && /下午|傍晚|晚上/.test(period) && hour < 12) hour += 12;
+        if (period && /下午|傍晚|晚上|午後/.test(period) && hour < 12) hour += 12;
         if (period && /中午/.test(period) && hour < 11) hour += 12;
-        if (period && /上午|早上|凌晨/.test(period) && hour === 12) hour = 0;
+        if (period && /上午|早上|凌晨|午前/.test(period) && hour === 12) hour = 0;
       } else {
         m = s.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
         if (m) {

@@ -177,7 +177,10 @@ Gemini 的 5 小時算力循環在歸零後，要等你**送出下一則訊息**
 ```
 manifest.json
 _locales/
-  zh_TW/messages.json        繁體中文（預設語系，所有介面文字）
+  zh_TW/messages.json        繁體中文（所有介面文字的基準）
+  zh_CN/messages.json        简体中文
+  ja/messages.json           日本語
+  en/messages.json           English（default_locale，不支援的語言會退回英文）
   en/messages.json           英文（名稱與描述，示範 i18n 結構）
 icons/                       16/32/48/128 px 原創藍紫佇列圖示
 src/
@@ -246,7 +249,7 @@ Chrome 關閉時無法執行排程。下次打開 Chrome 時會自動重建排�
 歡迎各種形式的貢獻：
 - **回報問題**：開 [GitHub Issue](https://github.com/ivantw829/gemini-queue/issues)，說明 Chrome 版本、重現步驟，並附上設定頁「複製 log」的內容
 - **`gemini.google.com` 改版修正**：請參考上方[改版對照表](#geminigooglecom-改版時最容易壞的地方)，通常只需修改 `selectors.js`、`usage.js` 或 `model.js`
-- **翻譯**：複製 `_locales/zh_TW/messages.json` 到 `_locales/<語系>/messages.json` 翻譯 `message` 欄位（保留 `{name}` 具名佔位符）
+- **翻譯**：複製 `_locales/zh_TW/messages.json` 到 `_locales/<語系>/messages.json` 翻譯 `message` 欄位（保留 `{name}` 具名佔位符）；新增介面文字時四個語系都要補上，測試會檢查鍵值一致
 
 開 PR 前請保持：零外部依賴與免建置、不新增權限、不偽造聊天 API 請求、介面文字放入 `_locales`，並通過 `test/` 測試。
 

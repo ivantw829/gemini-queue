@@ -1,0 +1,719 @@
+{
+  "extName": {
+    "message": "Gemini Queue"
+  },
+  "extDescription": {
+    "message": "gemini.google.com 用量达到上限时保存你要发送的消息，额度重置后协助你发送。"
+  },
+  "htmlLang": {
+    "message": "zh-Hans"
+  },
+  "estimatedSuffix": {
+    "message": "（时间为估计）"
+  },
+  "countdownDone": {
+    "message": "时间已到"
+  },
+  "countdownDays": {
+    "message": "{days} 天 {rest}"
+  },
+  "toastQueued": {
+    "message": "用量已满，消息已加入队列，预计 {time} 重置"
+  },
+  "toastHasAttachment": {
+    "message": "这条消息含有无法保存的附件（例如 Google 云端硬盘文件、扩展程序加载前已添加的文件），无法加入队列，已按原方式处理"
+  },
+  "toastSaveFailed": {
+    "message": "消息保存失败，文字仍保留在输入框，请勿关闭标签页"
+  },
+  "toastClearFailed": {
+    "message": "消息已存入队列，但无法清空输入框，请手动清除"
+  },
+  "toastEditorChangedNotCleared": {
+    "message": "消息已存入队列；等待期间输入框内容有变化，因此没有清空"
+  },
+  "toastUsageRecovered": {
+    "message": "重新检查后额度似乎已恢复，请再点一次发送"
+  },
+  "toastManualSendDetected": {
+    "message": "检测到你已手动发送队列中的相同内容，已从队列移除"
+  },
+  "toastSelectorMissing": {
+    "message": "Gemini Queue 找不到页面元素“{name}”，gemini.google.com 界面可能已改版。请到设置页开启 debug 日志并反馈。"
+  },
+  "toastExtensionReloaded": {
+    "message": "Gemini Queue 已更新或重新加载，请刷新此页面"
+  },
+  "toastRestoreError": {
+    "message": "恢复消息时发生错误，消息仍保留在队列"
+  },
+  "toastStillFull": {
+    "message": "用量尚未重置，预计 {time} 重置，消息继续保留在队列"
+  },
+  "toastMarkedSent": {
+    "message": "已标记为已发送并从队列移除"
+  },
+  "toastCopied": {
+    "message": "已复制"
+  },
+  "toastCopyFailed": {
+    "message": "复制失败，请从弹出窗口打开编辑手动复制"
+  },
+  "toastCancelled": {
+    "message": "已从队列移除，文字保留在输入框"
+  },
+  "toastKeptInQueue": {
+    "message": "消息保留在队列，可稍后从工具栏图标重试"
+  },
+  "toastAlreadyHandled": {
+    "message": "这条消息已经被处理（已发送或已删除）"
+  },
+  "toastClaimRejected": {
+    "message": "这条消息正在其他标签页发送，或已发送，为避免重复已跳过"
+  },
+  "toastEditorEmpty": {
+    "message": "输入框是空的，未发送；消息仍保留在队列"
+  },
+  "toastSent": {
+    "message": "队列消息已发送"
+  },
+  "toastSentWeak": {
+    "message": "队列消息应已发送（无法确认消息气泡，界面可能已改版）"
+  },
+  "toastSendFailed": {
+    "message": "无法确认消息已发送，已保留在队列并标记为失败，请检查对话"
+  },
+  "toastWaitingForResponse": {
+    "message": "同一对话还有排队的消息，等当前回复完成后继续"
+  },
+  "barRestored": {
+    "message": "已恢复消息，要发送吗？"
+  },
+  "barAutoSendCountdown": {
+    "message": "已恢复消息，将在 {seconds} 秒后自动发送"
+  },
+  "barConversationMissing": {
+    "message": "原对话可能已不存在或网址已变更，要在当前对话发送吗？"
+  },
+  "barDuplicate": {
+    "message": "对话中已有相同内容，可能已经发送过。"
+  },
+  "barEditorNotEmpty": {
+    "message": "输入框已有其他内容，恢复会覆盖它。"
+  },
+  "barFillFailed": {
+    "message": "无法自动填入输入框（界面可能已改版）。可复制文字后手动粘贴，消息仍保留在队列。"
+  },
+  "btnSend": {
+    "message": "发送"
+  },
+  "btnSendNow": {
+    "message": "立即发送"
+  },
+  "btnCancel": {
+    "message": "取消"
+  },
+  "btnCancelAutoSend": {
+    "message": "取消自动发送"
+  },
+  "btnKeepInQueue": {
+    "message": "保留在队列"
+  },
+  "btnSendHere": {
+    "message": "在此对话发送"
+  },
+  "btnMarkSent": {
+    "message": "标记为已发送"
+  },
+  "btnRestoreAnyway": {
+    "message": "仍要恢复"
+  },
+  "btnOverwrite": {
+    "message": "覆盖"
+  },
+  "btnCopyText": {
+    "message": "复制文字"
+  },
+  "btnClose": {
+    "message": "关闭"
+  },
+  "notifyReadyTitle": {
+    "message": "Gemini 额度已重置"
+  },
+  "notifyReadyBody": {
+    "message": "队列中有 {count} 条消息可以发送，点此打开原对话。"
+  },
+  "notifyReadyBodyUnverified": {
+    "message": "预计已重置（尚未确认），队列中有 {count} 条消息，点此打开原对话。"
+  },
+  "notifyAutoSendBody": {
+    "message": "正在自动发送队列中的 {count} 条消息。"
+  },
+  "notifyCheckFailedTitle": {
+    "message": "Gemini Queue：无法确认额度已重置"
+  },
+  "notifyCheckFailedBody": {
+    "message": "已重试 10 次仍显示用量已满。消息仍保留在队列，打开 gemini.google.com 时会再自动检查。"
+  },
+  "popupRefresh": {
+    "message": "重新查询用量"
+  },
+  "popupOptions": {
+    "message": "设置"
+  },
+  "popupAutoSendOn": {
+    "message": "⚠ 已开启“重置后自动发送”"
+  },
+  "popupSaveFailed": {
+    "message": "保存失败（消息可能正在发送）"
+  },
+  "usageSession": {
+    "message": "当前用量（5 小时）"
+  },
+  "usageWeekly": {
+    "message": "每周上限"
+  },
+  "usageResetAt": {
+    "message": "{time} 重置 · 剩 {countdown}"
+  },
+  "usageFullUntil": {
+    "message": "用量已满 · {time} 重置（剩 {countdown}）"
+  },
+  "usageAvailable": {
+    "message": "额度可用"
+  },
+  "usageUnknown": {
+    "message": "无法判断用量状态"
+  },
+  "usageSourceLine": {
+    "message": "来源：{source} · {ago} 分钟前更新"
+  },
+  "usageEndpointError": {
+    "message": "读取 /usage 失败"
+  },
+  "usageNeedTab": {
+    "message": "无法读取 gemini.google.com/usage（请确认已在 Chrome 登录 Gemini）"
+  },
+  "sourceApi": {
+    "message": "gemini.google.com/usage"
+  },
+  "sourceApiDom": {
+    "message": "gemini.google.com/usage＋页面提示"
+  },
+  "sourceDom": {
+    "message": "页面提示检测"
+  },
+  "sourceSimulated": {
+    "message": "模拟（debug）"
+  },
+  "sourceNone": {
+    "message": "无"
+  },
+  "queueTitle": {
+    "message": "队列"
+  },
+  "queueEmpty": {
+    "message": "目前没有排队的消息"
+  },
+  "statusWaiting": {
+    "message": "等待重置"
+  },
+  "statusReady": {
+    "message": "可发送"
+  },
+  "statusFailed": {
+    "message": "失败"
+  },
+  "statusSending": {
+    "message": "发送中"
+  },
+  "convNew": {
+    "message": "新对话"
+  },
+  "metaResetAt": {
+    "message": "预计 {time} 重置（剩 {countdown}）"
+  },
+  "metaReady": {
+    "message": "额度已重置，点击“立即尝试”或通知发送"
+  },
+  "metaReadyUnverified": {
+    "message": "预计已重置（尚未确认）"
+  },
+  "metaGaveUp": {
+    "message": "多次确认仍未重置"
+  },
+  "errTabClosed": {
+    "message": "发送过程中标签页被关闭，请确认对话中是否已发送"
+  },
+  "errInterrupted": {
+    "message": "发送过程中断，请确认对话中是否已发送"
+  },
+  "errNotDetected": {
+    "message": "点击发送后没有在对话中看到消息"
+  },
+  "errSendButton": {
+    "message": "找不到可用的发送按钮"
+  },
+  "errGeneric": {
+    "message": "错误：{code}"
+  },
+  "btnEdit": {
+    "message": "编辑"
+  },
+  "btnSave": {
+    "message": "保存"
+  },
+  "btnTryNow": {
+    "message": "立即尝试"
+  },
+  "btnDelete": {
+    "message": "删除"
+  },
+  "btnDeleteConfirm": {
+    "message": "确定删除？"
+  },
+  "btnRefresh": {
+    "message": "刷新"
+  },
+  "optionsTitle": {
+    "message": "Gemini Queue 设置"
+  },
+  "optionsIntro": {
+    "message": "所有数据只保存在本机（chrome.storage.local），不会上传到任何服务器。"
+  },
+  "optSectionSend": {
+    "message": "发送"
+  },
+  "optAutoSend": {
+    "message": "重置后自动发送（无需确认）"
+  },
+  "optAutoSendDesc": {
+    "message": "额度重置后自动打开原对话、填入文字，并在 3 秒倒计时后发送。"
+  },
+  "optAutoSendWarning": {
+    "message": "⚠ 警告：开启后，排队的消息会在你不在电脑前时自动发送到 gemini.google.com，并可能自动打开或切换标签页。若对话情境已改变，发送的内容可能不再合适。发送后无法撤回。默认关闭，建议只在你确定需要时开启。"
+  },
+  "optAutoSendConfirm": {
+    "message": "确定要开启“重置后自动发送”吗？\n\n排队的消息会在额度重置后自动发送，不再询问你。"
+  },
+  "optNotifications": {
+    "message": "桌面通知"
+  },
+  "optNotificationsDesc": {
+    "message": "额度重置时发出通知，点击通知打开原对话。关闭后只会在工具栏图标显示数量。"
+  },
+  "optPollMinutes": {
+    "message": "用量轮询频率（分钟）"
+  },
+  "optPollMinutesDesc": {
+    "message": "打开 gemini.google.com 标签页时多久检查一次状态（1–30，默认 2）。多个标签页会共享结果。"
+  },
+  "optSectionDebug": {
+    "message": "调试"
+  },
+  "optDebugLog": {
+    "message": "记录 debug 日志"
+  },
+  "optDebugLogDesc": {
+    "message": "记录检测、排队、发送等事件，方便反馈问题。"
+  },
+  "optSimulate": {
+    "message": "模拟“用量已满”"
+  },
+  "optSimulateDesc": {
+    "message": "无需真的用完额度即可测试：开启后发送会被排队，并在指定分钟数后视为已重置。"
+  },
+  "optSimulateActive": {
+    "message": "模拟中：{time} 重置（剩 {countdown}）"
+  },
+  "optSimulateEnded": {
+    "message": "模拟的重置时间已到，目前视为额度可用；关闭再开启可重新开始。"
+  },
+  "optMinutes": {
+    "message": "分钟后重置"
+  },
+  "optLogs": {
+    "message": "Debug 日志"
+  },
+  "optLogCount": {
+    "message": "{count} 条"
+  },
+  "optLogsPrivacy": {
+    "message": "日志只记录事件、id、文字长度与状态，不记录消息内容。"
+  },
+  "btnCopyLogs": {
+    "message": "复制日志"
+  },
+  "btnClearLogs": {
+    "message": "清除日志"
+  },
+  "optSectionData": {
+    "message": "数据"
+  },
+  "optClearAllDesc": {
+    "message": "删除队列中的所有消息、用量缓存、日志与设置，并取消所有计划任务。"
+  },
+  "btnClearAll": {
+    "message": "清除所有数据"
+  },
+  "optClearAllConfirm": {
+    "message": "确定要清除所有数据吗？队列中尚未发送的消息会被永久删除。"
+  },
+  "optCleared": {
+    "message": "已清除所有数据"
+  },
+  "optSaved": {
+    "message": "已保存"
+  },
+  "toastDraftSaved": {
+    "message": "输入框原有的草稿已存入队列（标记为草稿，不会自动发送）"
+  },
+  "toastRetryReload": {
+    "message": "页面状态尚未更新，刷新后再试一次"
+  },
+  "toastWrongConversation": {
+    "message": "当前不是原来的对话，改为打开原对话再发送"
+  },
+  "toastAutoSendGaveUp": {
+    "message": "无法自动发送，消息已保留在队列并标记为失败"
+  },
+  "notifyAutoFailedTitle": {
+    "message": "Gemini Queue：自动发送未完成"
+  },
+  "notifyAutoFailedBody": {
+    "message": "有 1 条消息无法自动发送（{reason}），仍保留在队列。点此打开原对话。"
+  },
+  "reasonConversationMissing": {
+    "message": "原对话已不存在"
+  },
+  "reasonSendButton": {
+    "message": "找不到可用的发送按钮"
+  },
+  "reasonNotSent": {
+    "message": "点击发送后没有反应"
+  },
+  "reasonUncertain": {
+    "message": "无法确认是否已发送，为避免重复不再自动重试"
+  },
+  "reasonFillFailed": {
+    "message": "无法填入输入框"
+  },
+  "reasonEditor": {
+    "message": "找不到输入框"
+  },
+  "reasonStaleLimit": {
+    "message": "页面持续显示用量上限"
+  },
+  "reasonGeneric": {
+    "message": "发生意外错误"
+  },
+  "popupDraftTag": {
+    "message": "草稿"
+  },
+  "reasonDuplicate": {
+    "message": "对话中已有相同内容，可能已经发送过"
+  },
+  "reasonNewChatUrl": {
+    "message": "无法获取新对话的网址，为避免发送到其他对话已停止"
+  },
+  "optSectionAbout": {
+    "message": "关于"
+  },
+  "optVersion": {
+    "message": "版本"
+  },
+  "optGithub": {
+    "message": "GitHub 项目"
+  },
+  "optDeveloper": {
+    "message": "开发者"
+  },
+  "optSectionAutoReset": {
+    "message": "自动重置"
+  },
+  "optAutoReset": {
+    "message": "会话归零时自动发送一条消息"
+  },
+  "optAutoResetDesc": {
+    "message": "Gemini 的 5 小时算力周期归零后，开启此选项会自动通过 /usage 确认归零，并在专用对话发送一条短消息（默认 4 Hydrogen／低），让下一个会话立刻开始倒计时。"
+  },
+  "optAutoResetWarning": {
+    "message": "⚠ 注意：需要 Chrome 保持打开、电脑不能睡眠（macOS 可在终端执行 caffeinate -i，或在“电池／节能”设置中避免睡眠）、gemini.google.com 保持登录。发送时会自动打开或切换到专用对话，并把 Chrome 窗口带到最前面（白天也会）。每次发送会用掉少量额度。每周上限已满时不会发送。连续失败 3 次会暂停，直到你再次使用 Gemini 或重新开启此设置。"
+  },
+  "optAutoResetConfirm": {
+    "message": "确定要开启“自动重置”吗？\n\n每次 5 小时会话结束时，会自动在专用对话发送一条消息，并把 Chrome 窗口带到最前面。"
+  },
+  "optAutoResetText": {
+    "message": "要发送的消息"
+  },
+  "optAutoResetTextDesc": {
+    "message": "越短越省额度（最多 200 字）"
+  },
+  "optAutoResetModel": {
+    "message": "使用的模型"
+  },
+  "optAutoResetModelDesc": {
+    "message": "发送前尝试在专用对话的模型菜单切换。专用对话刚创建的那一条会用当前的模型发送，之后才会切换。切换失败或界面无此选项时，会照样用当前的模型发送。"
+  },
+  "optModelNone": {
+    "message": "不切换"
+  },
+  "optAutoResetEffort": {
+    "message": "思考程度"
+  },
+  "optAutoResetEffortDesc": {
+    "message": "对应 Gemini 模型菜单底部的“思考程度”（默认“低”最快速省额度）"
+  },
+  "optEffortLow": {
+    "message": "低（快速高效）"
+  },
+  "optEffortMedium": {
+    "message": "中等（适中）"
+  },
+  "optEffortHigh": {
+    "message": "高（详尽）"
+  },
+  "optEffortNone": {
+    "message": "不调整"
+  },
+  "kaModelOk": {
+    "message": "模型：{model}"
+  },
+  "kaModelNewChat": {
+    "message": "模型：新的专用对话先用当前模型发送，下次切换"
+  },
+  "kaModelFailed": {
+    "message": "模型切换失败（{reason}），已用当前模型发送"
+  },
+  "popupKeepaliveTag": {
+    "message": "自动重置"
+  },
+  "popupKeepaliveNext": {
+    "message": "自动重置：开启 · 约 {time} 发送"
+  },
+  "popupKeepalivePaused": {
+    "message": "自动重置：连续失败，已暂停（再次使用 Gemini 或重新开启设置后恢复）"
+  },
+  "popupKeepaliveLastError": {
+    "message": "上次失败：{reason}"
+  },
+  "toastKeepalive": {
+    "message": "自动重置：发送消息让下一个会话开始倒计时"
+  },
+  "notifyKeepaliveFailedTitle": {
+    "message": "Gemini Queue：自动重置未完成"
+  },
+  "notifyKeepaliveFailedBody": {
+    "message": "无法发送自动重置消息（{reason}），稍后会再试一次。"
+  },
+  "notifyKeepalivePausedBody": {
+    "message": "自动重置连续失败（{reason}），已暂停。再次使用 Gemini 或重新开启设置后会恢复。"
+  },
+  "popupKeepaliveWeeklyFull": {
+    "message": "自动重置：每周上限已满，{time} 重置后再发送"
+  },
+  "popupKeepaliveNoData": {
+    "message": "自动重置：尚未读取到 /usage 用量数据，点击右上角 ⟳ 更新"
+  },
+  "popupKeepaliveSoon": {
+    "message": "自动重置：开启 · 会话已归零，约 {time} 发送"
+  },
+  "popupKeepaliveSoonNoTime": {
+    "message": "自动重置：开启 · 会话已归零，即将发送"
+  },
+  "popupKeepaliveCooldown": {
+    "message": "自动重置：10 分钟内刚尝试过，约 {time} 再发送"
+  },
+  "popupKeepaliveSending": {
+    "message": "自动重置：正在发送"
+  },
+  "popupKeepaliveQueueBusy": {
+    "message": "自动重置：队列的消息正在发送，由它开始新的会话"
+  },
+  "usageResetPassed": {
+    "message": "已到重置时间，正在更新用量…"
+  },
+  "kaLastCheckNone": {
+    "message": "最后一次检查：暂无记录（打开 gemini.google.com 标签页几分钟后就会有）"
+  },
+  "kaLastCheck": {
+    "message": "最后一次检查：{time} · {result}"
+  },
+  "kaSessionEnd": {
+    "message": "会话 {time} 结束"
+  },
+  "kaLastSent": {
+    "message": "上次发送：{time}"
+  },
+  "kaResultTriggered": {
+    "message": "已发送自动重置消息"
+  },
+  "kaResultSessionActive": {
+    "message": "会话进行中，结束后发送"
+  },
+  "kaResultRecentlySent": {
+    "message": "刚发送过，等这个会话结束"
+  },
+  "kaResultWeeklyFull": {
+    "message": "每周上限已满，不发送"
+  },
+  "kaResultNoUsageData": {
+    "message": "尚未读取到 /usage 用量数据，暂时无法判断"
+  },
+  "kaResultCooldown": {
+    "message": "10 分钟内刚尝试过，稍后再试"
+  },
+  "kaResultPaused": {
+    "message": "连续失败 3 次，已暂停"
+  },
+  "kaResultQueueBusy": {
+    "message": "队列的消息正在发送，由它开始新的会话"
+  },
+  "kaResultAlreadyQueued": {
+    "message": "自动重置消息已在处理中"
+  },
+  "kaResultDisabled": {
+    "message": "自动重置已关闭"
+  },
+  "kaResultUnknown": {
+    "message": "{result}"
+  },
+  "toastQueuedWithFiles": {
+    "message": "用量已满，消息与 {count} 个附件已加入队列，预计 {time} 重置"
+  },
+  "toastAttachmentTooLarge": {
+    "message": "有附件超过 30MB，无法排队（已按原方式处理）"
+  },
+  "toastAttachmentTooMany": {
+    "message": "附件超过 20 个，无法排队（已按原方式处理）"
+  },
+  "toastAttachmentStorageFull": {
+    "message": "队列中的附件已达 300MB 上限，这条消息没有排队（内容仍在输入框）"
+  },
+  "toastAttachmentSaveFailed": {
+    "message": "附件无法存入队列，这条消息没有排队（内容仍在输入框）"
+  },
+  "toastAttachmentsNotRemoved": {
+    "message": "消息已排队，但输入区的附件无法自动移除，请手动移除"
+  },
+  "toastAttaching": {
+    "message": "正在把 {count} 个附件加回输入区…"
+  },
+  "toastAttachmentsNotReady": {
+    "message": "附件还在上传或数量不符，已保留在队列"
+  },
+  "barFilesSuffix": {
+    "message": "　＋{count} 个附件"
+  },
+  "barComposerHasAttachments": {
+    "message": "输入区已经有附件。要先移除，还是和队列中的消息一起发送？"
+  },
+  "btnRecheckAttachments": {
+    "message": "我已移除，重新检查"
+  },
+  "btnSendTogether": {
+    "message": "一起发送"
+  },
+  "barAttachmentsMissing": {
+    "message": "找不到这条消息的附件（可能已被清除）。"
+  },
+  "btnSendTextOnly": {
+    "message": "只发送文字"
+  },
+  "barAttachFailed": {
+    "message": "附件无法自动加回输入区。可以先下载附件、自己添加后再点击“我已添加，继续”。"
+  },
+  "btnDownloadAttachments": {
+    "message": "下载附件"
+  },
+  "btnAttachedManually": {
+    "message": "我已添加，继续"
+  },
+  "reasonAttachFailed": {
+    "message": "附件无法加回输入区或上传超时"
+  },
+  "reasonAttachmentsMissing": {
+    "message": "找不到这条消息的附件"
+  },
+  "reasonComposerHasAttachments": {
+    "message": "输入区已有其他附件，为避免一起发送已停止"
+  },
+  "popupFiles": {
+    "message": "📎 {count} 个附件（{size}）：{names}"
+  },
+  "notifyUpdateTitle": {
+    "message": "Gemini Queue 有新版本"
+  },
+  "notifyUpdateBody": {
+    "message": "新版本 v{version} 已发布（当前 v{current}）。点击这里查看更新步骤。"
+  },
+  "updateAvailable": {
+    "message": "有新版本 v{version}"
+  },
+  "updateHowTo": {
+    "message": "如何更新"
+  },
+  "updateDone": {
+    "message": "已更新到 v{version}"
+  },
+  "updateChanges": {
+    "message": "查看更新内容"
+  },
+  "btnDismiss": {
+    "message": "不再提示"
+  },
+  "optSectionUpdate": {
+    "message": "更新"
+  },
+  "optUpdateCheck": {
+    "message": "自动检查新版本"
+  },
+  "optUpdateCheckDesc": {
+    "message": "每天一次，只读取 GitHub 上的版本号，不会发送任何数据。有新版本时发一次通知，工具栏弹出窗口也会显示提示。从 Chrome 应用商店安装时不会检查（商店会自动更新）。"
+  },
+  "optUpdateNever": {
+    "message": "还没检查过"
+  },
+  "optUpdateLatest": {
+    "message": "最后检查：{time}，已是最新版本（v{version}）"
+  },
+  "optUpdateNewer": {
+    "message": "最后检查：{time}，有新版本 v{version}"
+  },
+  "optUpdateError": {
+    "message": "最后检查：{time}，检查失败（{error}），明天会再试"
+  },
+  "optUpdateStore": {
+    "message": "从商店安装，Chrome 会自动更新，无需检查"
+  },
+  "optGuide": {
+    "message": "使用教程"
+  },
+  "optGuideLink": {
+    "message": "新手教程：从安装到使用"
+  },
+  "usageUnknownOpenGemini": {
+    "message": "暂无用量数据，点击右上角 ⟳ 读取 gemini.google.com/usage"
+  },
+  "usageDomStandby": {
+    "message": "页面检测模式 · 目前未见上限提示"
+  },
+  "convGem": {
+    "message": "Gem 新对话"
+  },
+  "optModelHydrogen": {
+    "message": "4 Hydrogen（最省额度）"
+  },
+  "optModelAuto": {
+    "message": "自动（按需调整）"
+  },
+  "optModelNeon": {
+    "message": "4 Neon（深入分析）"
+  },
+  "optModelCarbon": {
+    "message": "4 Carbon（编程与复杂任务）"
+  },
+  "usageFetchingPage": {
+    "message": "正在读取 gemini.google.com/usage…"
+  }
+}

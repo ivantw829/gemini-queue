@@ -19,14 +19,14 @@
   const log = GQ.logger.createLogger('model');
 
   const MODELS = {
-    auto: { name: '自動', itemRe: /^\s*(自動(?:\s|$)|Auto\b)/i, labelRe: /\bauto\b|自動/i },
+    auto: { name: '自動', itemRe: /^\s*([自][動动](?:\s|$)|Auto\b)/i, labelRe: /\bauto\b|[自][動动]/i },
     hydrogen: { name: '4 Hydrogen', itemRe: /\bhydrogen\b/i, labelRe: /\bhydrogen\b/i },
     neon: { name: '4 Neon', itemRe: /\bneon\b/i, labelRe: /\bneon\b/i },
     carbon: { name: '4 Carbon', itemRe: /\bcarbon\b/i, labelRe: /\bcarbon\b/i }
   };
   const EFFORTS = ['low', 'medium', 'high'];
-  const ANY_MODEL_RE = /\b(hydrogen|neon|carbon)\b|^\s*(自動(?:\s|$)|Auto\b)/i;
-  const THINKING_TRIGGER_RE = /思考程度|thinking|effort/i;
+  const ANY_MODEL_RE = /\b(hydrogen|neon|carbon)\b|^\s*([自][動动](?:\s|$)|Auto\b)/i;
+  const THINKING_TRIGGER_RE = /思考程度|思考レベル|thinking|effort/i;
   const STEP_TIMEOUT_MS = 3000;
   const SETTLE_MS = 800;
 
@@ -105,8 +105,8 @@
     return (
       btns.find((b) => {
         const txt = `${b.getAttribute('aria-label') || ''} ${textOf(b)}`;
-        if (/上傳|upload|add files|新增檔案|麥克風|microphone|傳送|send|stop|停止/i.test(txt)) return false;
-        return /\b(hydrogen|neon|carbon|auto)\b|自動|模型|model/i.test(txt);
+        if (/上傳|上传|アップロード|upload|add files|新增檔案|添加文件|ファイルを追加|麥克風|麦克风|マイク|microphone|傳送|发送|送信|send|stop|停止|中止/i.test(txt)) return false;
+        return /\b(hydrogen|neon|carbon|auto)\b|自動|自动|模型|モデル|model/i.test(txt);
       }) || null
     );
   }
@@ -156,7 +156,7 @@
     try {
       if (
         el.querySelector(
-          'mat-icon[fonticon*="lock" i], [data-mat-icon-name*="lock" i], .lock-icon, [aria-label*="鎖" i], [aria-label*="lock" i], [aria-label*="upgrade" i], [aria-label*="升級"]'
+          'mat-icon[fonticon*="lock" i], [data-mat-icon-name*="lock" i], .lock-icon, [aria-label*="鎖" i], [aria-label*="lock" i], [aria-label*="upgrade" i], [aria-label*="升級"], [aria-label*="锁"], [aria-label*="升级"], [aria-label*="ロック"], [aria-label*="アップグレード"]'
         )
       ) {
         return true;

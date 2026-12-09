@@ -4,5 +4,716 @@
   },
   "extDescription": {
     "message": "Saves messages you try to send when gemini.google.com usage reaches its limit, and helps you send them after the quota resets."
+  },
+  "htmlLang": {
+    "message": "en"
+  },
+  "estimatedSuffix": {
+    "message": " (estimated time)"
+  },
+  "countdownDone": {
+    "message": "Time's up"
+  },
+  "countdownDays": {
+    "message": "{days}d {rest}"
+  },
+  "toastQueued": {
+    "message": "Usage limit reached. Message queued; expected reset at {time}"
+  },
+  "toastHasAttachment": {
+    "message": "This message has attachments that can't be saved (e.g. Google Drive files, or files added before the extension loaded), so it can't be queued and was handled as usual"
+  },
+  "toastSaveFailed": {
+    "message": "Failed to save the message. The text is still in the input box — please don't close this tab"
+  },
+  "toastClearFailed": {
+    "message": "Message queued, but the input box couldn't be cleared. Please clear it manually"
+  },
+  "toastEditorChangedNotCleared": {
+    "message": "Message queued. The input box changed while saving, so it was not cleared"
+  },
+  "toastUsageRecovered": {
+    "message": "After rechecking, your quota seems to be available again. Please press send once more"
+  },
+  "toastManualSendDetected": {
+    "message": "Detected that you already sent the same content manually; removed it from the queue"
+  },
+  "toastSelectorMissing": {
+    "message": "Gemini Queue can't find the page element \"{name}\". The gemini.google.com interface may have changed. Please enable the debug log in Settings and report it."
+  },
+  "toastExtensionReloaded": {
+    "message": "Gemini Queue was updated or reloaded. Please refresh this page"
+  },
+  "toastRestoreError": {
+    "message": "An error occurred while restoring the message. It remains in the queue"
+  },
+  "toastStillFull": {
+    "message": "Usage hasn't reset yet (expected at {time}). The message stays in the queue"
+  },
+  "toastMarkedSent": {
+    "message": "Marked as sent and removed from the queue"
+  },
+  "toastCopied": {
+    "message": "Copied"
+  },
+  "toastCopyFailed": {
+    "message": "Copy failed. Open Edit from the popup to copy manually"
+  },
+  "toastCancelled": {
+    "message": "Removed from the queue; the text is kept in the input box"
+  },
+  "toastKeptInQueue": {
+    "message": "The message stays in the queue. You can retry later from the toolbar icon"
+  },
+  "toastAlreadyHandled": {
+    "message": "This message has already been handled (sent or deleted)"
+  },
+  "toastClaimRejected": {
+    "message": "This message is being sent in another tab or was already sent. Skipped to avoid duplicates"
+  },
+  "toastEditorEmpty": {
+    "message": "The input box is empty, nothing was sent. The message remains in the queue"
+  },
+  "toastSent": {
+    "message": "Queued message sent"
+  },
+  "toastSentWeak": {
+    "message": "Queued message should have been sent (couldn't confirm the message bubble; the interface may have changed)"
+  },
+  "toastSendFailed": {
+    "message": "Couldn't confirm the message was sent. It was kept in the queue and marked as failed — please check the conversation"
+  },
+  "toastWaitingForResponse": {
+    "message": "More messages are queued for this conversation. Continuing once the current response finishes"
+  },
+  "barRestored": {
+    "message": "Message restored. Send it now?"
+  },
+  "barAutoSendCountdown": {
+    "message": "Message restored. Sending automatically in {seconds} s"
+  },
+  "barConversationMissing": {
+    "message": "The original conversation may no longer exist or its URL changed. Send in the current conversation instead?"
+  },
+  "barDuplicate": {
+    "message": "The conversation already contains the same content. It may have been sent already."
+  },
+  "barEditorNotEmpty": {
+    "message": "The input box already has other content. Restoring will overwrite it."
+  },
+  "barFillFailed": {
+    "message": "Couldn't fill the input box automatically (the interface may have changed). You can copy the text and paste it manually; the message stays in the queue."
+  },
+  "btnSend": {
+    "message": "Send"
+  },
+  "btnSendNow": {
+    "message": "Send now"
+  },
+  "btnCancel": {
+    "message": "Cancel"
+  },
+  "btnCancelAutoSend": {
+    "message": "Cancel auto-send"
+  },
+  "btnKeepInQueue": {
+    "message": "Keep in queue"
+  },
+  "btnSendHere": {
+    "message": "Send in this conversation"
+  },
+  "btnMarkSent": {
+    "message": "Mark as sent"
+  },
+  "btnRestoreAnyway": {
+    "message": "Restore anyway"
+  },
+  "btnOverwrite": {
+    "message": "Overwrite"
+  },
+  "btnCopyText": {
+    "message": "Copy text"
+  },
+  "btnClose": {
+    "message": "Close"
+  },
+  "notifyReadyTitle": {
+    "message": "Gemini quota has reset"
+  },
+  "notifyReadyBody": {
+    "message": "{count} queued message(s) are ready to send. Click to open the original conversation."
+  },
+  "notifyReadyBodyUnverified": {
+    "message": "Probably reset (not yet confirmed). {count} message(s) in the queue. Click to open the original conversation."
+  },
+  "notifyAutoSendBody": {
+    "message": "Automatically sending {count} queued message(s)."
+  },
+  "notifyCheckFailedTitle": {
+    "message": "Gemini Queue: couldn't confirm the quota reset"
+  },
+  "notifyCheckFailedBody": {
+    "message": "Usage still shows as full after 10 retries. Messages remain in the queue and will be checked again when you open gemini.google.com."
+  },
+  "popupRefresh": {
+    "message": "Refresh usage"
+  },
+  "popupOptions": {
+    "message": "Settings"
+  },
+  "popupAutoSendOn": {
+    "message": "⚠ \"Auto-send after reset\" is on"
+  },
+  "popupSaveFailed": {
+    "message": "Save failed (the message may be sending)"
+  },
+  "usageSession": {
+    "message": "Current usage (5 hours)"
+  },
+  "usageWeekly": {
+    "message": "Weekly limit"
+  },
+  "usageResetAt": {
+    "message": "Resets at {time} · {countdown} left"
+  },
+  "usageFullUntil": {
+    "message": "Limit reached · resets at {time} ({countdown} left)"
+  },
+  "usageAvailable": {
+    "message": "Quota available"
+  },
+  "usageUnknown": {
+    "message": "Can't determine usage status"
+  },
+  "usageSourceLine": {
+    "message": "Source: {source} · updated {ago} min ago"
+  },
+  "usageEndpointError": {
+    "message": "Failed to read /usage"
+  },
+  "usageNeedTab": {
+    "message": "Can't read gemini.google.com/usage (make sure you're signed in to Gemini in Chrome)"
+  },
+  "sourceApi": {
+    "message": "gemini.google.com/usage"
+  },
+  "sourceApiDom": {
+    "message": "gemini.google.com/usage + page notice"
+  },
+  "sourceDom": {
+    "message": "Page notice detection"
+  },
+  "sourceSimulated": {
+    "message": "Simulated (debug)"
+  },
+  "sourceNone": {
+    "message": "None"
+  },
+  "queueTitle": {
+    "message": "Queue"
+  },
+  "queueEmpty": {
+    "message": "No queued messages"
+  },
+  "statusWaiting": {
+    "message": "Waiting for reset"
+  },
+  "statusReady": {
+    "message": "Ready"
+  },
+  "statusFailed": {
+    "message": "Failed"
+  },
+  "statusSending": {
+    "message": "Sending"
+  },
+  "convNew": {
+    "message": "New chat"
+  },
+  "metaResetAt": {
+    "message": "Expected reset at {time} ({countdown} left)"
+  },
+  "metaReady": {
+    "message": "Quota has reset. Click \"Try now\" or the notification to send"
+  },
+  "metaReadyUnverified": {
+    "message": "Probably reset (not yet confirmed)"
+  },
+  "metaGaveUp": {
+    "message": "Still not reset after multiple checks"
+  },
+  "errTabClosed": {
+    "message": "The tab was closed while sending. Please check whether the message was sent"
+  },
+  "errInterrupted": {
+    "message": "Sending was interrupted. Please check whether the message was sent"
+  },
+  "errNotDetected": {
+    "message": "The message didn't appear in the conversation after pressing send"
+  },
+  "errSendButton": {
+    "message": "Couldn't find a usable send button"
+  },
+  "errGeneric": {
+    "message": "Error: {code}"
+  },
+  "btnEdit": {
+    "message": "Edit"
+  },
+  "btnSave": {
+    "message": "Save"
+  },
+  "btnTryNow": {
+    "message": "Try now"
+  },
+  "btnDelete": {
+    "message": "Delete"
+  },
+  "btnDeleteConfirm": {
+    "message": "Delete?"
+  },
+  "btnRefresh": {
+    "message": "Refresh"
+  },
+  "optionsTitle": {
+    "message": "Gemini Queue Settings"
+  },
+  "optionsIntro": {
+    "message": "All data is stored only on this device (chrome.storage.local) and is never uploaded to any server."
+  },
+  "optSectionSend": {
+    "message": "Sending"
+  },
+  "optAutoSend": {
+    "message": "Auto-send after reset (no confirmation)"
+  },
+  "optAutoSendDesc": {
+    "message": "After the quota resets, automatically open the original conversation, fill in the text, and send after a 3-second countdown."
+  },
+  "optAutoSendWarning": {
+    "message": "⚠ Warning: when enabled, queued messages will be sent to gemini.google.com automatically while you're away, and tabs may be opened or switched automatically. If the conversation context has changed, the content may no longer be appropriate. Sent messages can't be undone. Off by default; only enable it if you're sure you need it."
+  },
+  "optAutoSendConfirm": {
+    "message": "Turn on \"Auto-send after reset\"?\n\nQueued messages will be sent automatically after the quota resets, without asking you."
+  },
+  "optNotifications": {
+    "message": "Desktop notifications"
+  },
+  "optNotificationsDesc": {
+    "message": "Notify when the quota resets; click the notification to open the original conversation. When off, only the count on the toolbar icon is shown."
+  },
+  "optPollMinutes": {
+    "message": "Usage polling interval (minutes)"
+  },
+  "optPollMinutesDesc": {
+    "message": "How often to check status while a gemini.google.com tab is open (1–30, default 2). Multiple tabs share the result."
+  },
+  "optSectionDebug": {
+    "message": "Debugging"
+  },
+  "optDebugLog": {
+    "message": "Record debug log"
+  },
+  "optDebugLogDesc": {
+    "message": "Records detection, queuing, and sending events to help with bug reports."
+  },
+  "optSimulate": {
+    "message": "Simulate \"limit reached\""
+  },
+  "optSimulateDesc": {
+    "message": "Test without actually using up your quota: when on, sent messages are queued and treated as reset after the given number of minutes."
+  },
+  "optSimulateActive": {
+    "message": "Simulating: resets at {time} ({countdown} left)"
+  },
+  "optSimulateEnded": {
+    "message": "The simulated reset time has passed; quota is now treated as available. Turn it off and on again to restart."
+  },
+  "optMinutes": {
+    "message": "minutes until reset"
+  },
+  "optLogs": {
+    "message": "Debug log"
+  },
+  "optLogCount": {
+    "message": "{count} entries"
+  },
+  "optLogsPrivacy": {
+    "message": "The log records only events, IDs, text length, and status — never message content."
+  },
+  "btnCopyLogs": {
+    "message": "Copy log"
+  },
+  "btnClearLogs": {
+    "message": "Clear log"
+  },
+  "optSectionData": {
+    "message": "Data"
+  },
+  "optClearAllDesc": {
+    "message": "Delete all queued messages, usage cache, logs, and settings, and cancel all scheduled tasks."
+  },
+  "btnClearAll": {
+    "message": "Clear all data"
+  },
+  "optClearAllConfirm": {
+    "message": "Clear all data? Unsent messages in the queue will be permanently deleted."
+  },
+  "optCleared": {
+    "message": "All data cleared"
+  },
+  "optSaved": {
+    "message": "Saved"
+  },
+  "toastDraftSaved": {
+    "message": "The existing draft in the input box was saved to the queue (marked as a draft; it won't be auto-sent)"
+  },
+  "toastRetryReload": {
+    "message": "The page state hasn't updated yet. Refresh and try again"
+  },
+  "toastWrongConversation": {
+    "message": "This isn't the original conversation. Opening the original conversation to send instead"
+  },
+  "toastAutoSendGaveUp": {
+    "message": "Couldn't send automatically. The message is kept in the queue and marked as failed"
+  },
+  "notifyAutoFailedTitle": {
+    "message": "Gemini Queue: auto-send didn't complete"
+  },
+  "notifyAutoFailedBody": {
+    "message": "1 message couldn't be sent automatically ({reason}) and remains in the queue. Click to open the original conversation."
+  },
+  "reasonConversationMissing": {
+    "message": "the original conversation no longer exists"
+  },
+  "reasonSendButton": {
+    "message": "couldn't find a usable send button"
+  },
+  "reasonNotSent": {
+    "message": "nothing happened after pressing send"
+  },
+  "reasonUncertain": {
+    "message": "couldn't confirm whether it was sent; won't retry automatically to avoid duplicates"
+  },
+  "reasonFillFailed": {
+    "message": "couldn't fill the input box"
+  },
+  "reasonEditor": {
+    "message": "couldn't find the input box"
+  },
+  "reasonStaleLimit": {
+    "message": "the page keeps showing the usage limit"
+  },
+  "reasonGeneric": {
+    "message": "an unexpected error occurred"
+  },
+  "popupDraftTag": {
+    "message": "Draft"
+  },
+  "reasonDuplicate": {
+    "message": "the conversation already contains the same content; it may have been sent already"
+  },
+  "reasonNewChatUrl": {
+    "message": "couldn't get the new chat's URL; stopped to avoid sending to the wrong conversation"
+  },
+  "optSectionAbout": {
+    "message": "About"
+  },
+  "optVersion": {
+    "message": "Version"
+  },
+  "optGithub": {
+    "message": "GitHub project"
+  },
+  "optDeveloper": {
+    "message": "Developer"
+  },
+  "optSectionAutoReset": {
+    "message": "Auto reset"
+  },
+  "optAutoReset": {
+    "message": "Automatically send a message when the session resets"
+  },
+  "optAutoResetDesc": {
+    "message": "When Gemini's 5-hour compute cycle resets, this option confirms the reset via /usage and sends a short message in a dedicated conversation (default: 4 Hydrogen / Low), so the next session's countdown starts right away."
+  },
+  "optAutoResetWarning": {
+    "message": "⚠ Note: Chrome must stay open, the computer must not sleep (on macOS run caffeinate -i in Terminal, or prevent sleep in Battery / Energy settings), and you must stay signed in to gemini.google.com. When sending, it will open or switch to the dedicated conversation and bring the Chrome window to the front (even during the day). Each send uses a small amount of quota. Nothing is sent when the weekly limit is full. After 3 consecutive failures it pauses until you use Gemini again or turn this setting back on."
+  },
+  "optAutoResetConfirm": {
+    "message": "Turn on \"Auto reset\"?\n\nEach time a 5-hour session ends, a message will be sent automatically in a dedicated conversation and the Chrome window will be brought to the front."
+  },
+  "optAutoResetText": {
+    "message": "Message to send"
+  },
+  "optAutoResetTextDesc": {
+    "message": "Shorter uses less quota (max 200 characters)"
+  },
+  "optAutoResetModel": {
+    "message": "Model"
+  },
+  "optAutoResetModelDesc": {
+    "message": "Tries to switch the model in the dedicated conversation's model menu before sending. The first message in a newly created dedicated conversation uses the current model; switching happens afterwards. If switching fails or the option isn't available, the current model is used."
+  },
+  "optModelNone": {
+    "message": "Don't switch"
+  },
+  "optAutoResetEffort": {
+    "message": "Thinking level"
+  },
+  "optAutoResetEffortDesc": {
+    "message": "Matches the \"thinking level\" at the bottom of Gemini's model menu (default \"Low\" is fastest and uses the least quota)"
+  },
+  "optEffortLow": {
+    "message": "Low (fast and efficient)"
+  },
+  "optEffortMedium": {
+    "message": "Medium (balanced)"
+  },
+  "optEffortHigh": {
+    "message": "High (thorough)"
+  },
+  "optEffortNone": {
+    "message": "Don't change"
+  },
+  "kaModelOk": {
+    "message": "Model: {model}"
+  },
+  "kaModelNewChat": {
+    "message": "Model: the new dedicated conversation sent with the current model; will switch next time"
+  },
+  "kaModelFailed": {
+    "message": "Model switch failed ({reason}); sent with the current model"
+  },
+  "popupKeepaliveTag": {
+    "message": "Auto reset"
+  },
+  "popupKeepaliveNext": {
+    "message": "Auto reset: on · sends around {time}"
+  },
+  "popupKeepalivePaused": {
+    "message": "Auto reset: paused after repeated failures (resumes when you use Gemini again or turn the setting back on)"
+  },
+  "popupKeepaliveLastError": {
+    "message": "Last failure: {reason}"
+  },
+  "toastKeepalive": {
+    "message": "Auto reset: sending a message to start the next session's countdown"
+  },
+  "notifyKeepaliveFailedTitle": {
+    "message": "Gemini Queue: auto reset didn't complete"
+  },
+  "notifyKeepaliveFailedBody": {
+    "message": "Couldn't send the auto reset message ({reason}). Will try again later."
+  },
+  "notifyKeepalivePausedBody": {
+    "message": "Auto reset failed repeatedly ({reason}) and is paused. It resumes when you use Gemini again or turn the setting back on."
+  },
+  "popupKeepaliveWeeklyFull": {
+    "message": "Auto reset: weekly limit reached; will send after it resets at {time}"
+  },
+  "popupKeepaliveNoData": {
+    "message": "Auto reset: no /usage data yet. Click ⟳ in the top right to refresh"
+  },
+  "popupKeepaliveSoon": {
+    "message": "Auto reset: on · session has reset, sending around {time}"
+  },
+  "popupKeepaliveSoonNoTime": {
+    "message": "Auto reset: on · session has reset, sending shortly"
+  },
+  "popupKeepaliveCooldown": {
+    "message": "Auto reset: tried within the last 10 minutes; will retry around {time}"
+  },
+  "popupKeepaliveSending": {
+    "message": "Auto reset: sending"
+  },
+  "popupKeepaliveQueueBusy": {
+    "message": "Auto reset: a queued message is being sent and will start the new session"
+  },
+  "usageResetPassed": {
+    "message": "Reset time has passed. Updating usage…"
+  },
+  "kaLastCheckNone": {
+    "message": "Last check: none yet (appears a few minutes after a gemini.google.com tab is open)"
+  },
+  "kaLastCheck": {
+    "message": "Last check: {time} · {result}"
+  },
+  "kaSessionEnd": {
+    "message": "Session ends at {time}"
+  },
+  "kaLastSent": {
+    "message": "Last sent: {time}"
+  },
+  "kaResultTriggered": {
+    "message": "Auto reset message sent"
+  },
+  "kaResultSessionActive": {
+    "message": "Session in progress; will send when it ends"
+  },
+  "kaResultRecentlySent": {
+    "message": "Just sent; waiting for this session to end"
+  },
+  "kaResultWeeklyFull": {
+    "message": "Weekly limit reached; not sending"
+  },
+  "kaResultNoUsageData": {
+    "message": "No /usage data yet; can't decide for now"
+  },
+  "kaResultCooldown": {
+    "message": "Tried within the last 10 minutes; will retry later"
+  },
+  "kaResultPaused": {
+    "message": "Paused after 3 consecutive failures"
+  },
+  "kaResultQueueBusy": {
+    "message": "A queued message is being sent and will start the new session"
+  },
+  "kaResultAlreadyQueued": {
+    "message": "Auto reset message is already in progress"
+  },
+  "kaResultDisabled": {
+    "message": "Auto reset is off"
+  },
+  "kaResultUnknown": {
+    "message": "{result}"
+  },
+  "toastQueuedWithFiles": {
+    "message": "Usage limit reached. Message and {count} attachment(s) queued; expected reset at {time}"
+  },
+  "toastAttachmentTooLarge": {
+    "message": "An attachment is over 30 MB and can't be queued (handled as usual)"
+  },
+  "toastAttachmentTooMany": {
+    "message": "More than 20 attachments can't be queued (handled as usual)"
+  },
+  "toastAttachmentStorageFull": {
+    "message": "Queued attachments have reached the 300 MB limit. This message wasn't queued (its content is still in the input box)"
+  },
+  "toastAttachmentSaveFailed": {
+    "message": "Attachments couldn't be saved to the queue. This message wasn't queued (its content is still in the input box)"
+  },
+  "toastAttachmentsNotRemoved": {
+    "message": "Message queued, but the attachments in the input area couldn't be removed automatically. Please remove them manually"
+  },
+  "toastAttaching": {
+    "message": "Adding {count} attachment(s) back to the input area…"
+  },
+  "toastAttachmentsNotReady": {
+    "message": "Attachments are still uploading or the count doesn't match. Kept in the queue"
+  },
+  "barFilesSuffix": {
+    "message": "  + {count} attachment(s)"
+  },
+  "barComposerHasAttachments": {
+    "message": "The input area already has attachments. Remove them first, or send them together with the queued message?"
+  },
+  "btnRecheckAttachments": {
+    "message": "I removed them, recheck"
+  },
+  "btnSendTogether": {
+    "message": "Send together"
+  },
+  "barAttachmentsMissing": {
+    "message": "Couldn't find this message's attachments (they may have been cleared)."
+  },
+  "btnSendTextOnly": {
+    "message": "Send text only"
+  },
+  "barAttachFailed": {
+    "message": "Attachments couldn't be added back to the input area automatically. You can download them, add them yourself, then press \"Done, continue\"."
+  },
+  "btnDownloadAttachments": {
+    "message": "Download attachments"
+  },
+  "btnAttachedManually": {
+    "message": "Done, continue"
+  },
+  "reasonAttachFailed": {
+    "message": "attachments couldn't be added back or the upload timed out"
+  },
+  "reasonAttachmentsMissing": {
+    "message": "couldn't find this message's attachments"
+  },
+  "reasonComposerHasAttachments": {
+    "message": "the input area already has other attachments; stopped to avoid sending them together"
+  },
+  "popupFiles": {
+    "message": "📎 {count} attachment(s) ({size}): {names}"
+  },
+  "notifyUpdateTitle": {
+    "message": "A new version of Gemini Queue is available"
+  },
+  "notifyUpdateBody": {
+    "message": "Version v{version} is out (you have v{current}). Click here for update steps."
+  },
+  "updateAvailable": {
+    "message": "New version v{version} available"
+  },
+  "updateHowTo": {
+    "message": "How to update"
+  },
+  "updateDone": {
+    "message": "Updated to v{version}"
+  },
+  "updateChanges": {
+    "message": "What's new"
+  },
+  "btnDismiss": {
+    "message": "Don't show again"
+  },
+  "optSectionUpdate": {
+    "message": "Updates"
+  },
+  "optUpdateCheck": {
+    "message": "Check for new versions automatically"
+  },
+  "optUpdateCheckDesc": {
+    "message": "Once a day, reads only the version number from GitHub and sends no data. When a new version is available you'll get one notification, and the toolbar popup shows a hint. Not checked when installed from the Chrome Web Store (the store updates automatically)."
+  },
+  "optUpdateNever": {
+    "message": "Not checked yet"
+  },
+  "optUpdateLatest": {
+    "message": "Last checked: {time}, up to date (v{version})"
+  },
+  "optUpdateNewer": {
+    "message": "Last checked: {time}, new version v{version} available"
+  },
+  "optUpdateError": {
+    "message": "Last checked: {time}, check failed ({error}); will try again tomorrow"
+  },
+  "optUpdateStore": {
+    "message": "Installed from the store; Chrome updates it automatically, no check needed"
+  },
+  "optGuide": {
+    "message": "Guide"
+  },
+  "optGuideLink": {
+    "message": "Getting started: from install to use"
+  },
+  "usageUnknownOpenGemini": {
+    "message": "No usage data yet. Click ⟳ in the top right to read gemini.google.com/usage"
+  },
+  "usageDomStandby": {
+    "message": "Page detection mode · no limit notice seen"
+  },
+  "convGem": {
+    "message": "New Gem chat"
+  },
+  "optModelHydrogen": {
+    "message": "4 Hydrogen (least quota)"
+  },
+  "optModelAuto": {
+    "message": "Auto (adjusts as needed)"
+  },
+  "optModelNeon": {
+    "message": "4 Neon (in-depth analysis)"
+  },
+  "optModelCarbon": {
+    "message": "4 Carbon (coding and complex tasks)"
+  },
+  "usageFetchingPage": {
+    "message": "Reading gemini.google.com/usage…"
   }
 }
