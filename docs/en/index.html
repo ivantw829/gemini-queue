@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en" data-copied-label="Copied ✓">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gemini Queue — Queue Messages at Gemini Usage Limits | Chrome</title>
+  <meta name="description" content="Free Chrome extension for the Gemini usage limit: queue messages and attachments locally, track 5-hour and weekly usage, and send after the rate limit resets.">
+  <meta name="author" content="ivantw829">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#1a73e8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://ivantw829.github.io/gemini-queue/en/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://ivantw829.github.io/gemini-queue/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://ivantw829.github.io/gemini-queue/zh-CN/">
+  <link rel="alternate" hreflang="en" href="https://ivantw829.github.io/gemini-queue/en/">
+  <link rel="alternate" hreflang="ja" href="https://ivantw829.github.io/gemini-queue/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://ivantw829.github.io/gemini-queue/en/">
+
+  <!-- Open Graph / Facebook / LINE / Discord / LinkedIn -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ivantw829.github.io/gemini-queue/en/">
+  <meta property="og:site_name" content="Gemini Queue">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:title" content="Gemini Queue — Out of quota? Press send anyway">
+  <meta property="og:description" content="When gemini.google.com hits its 5-hour or weekly limit, your message and local attachments are saved automatically. Track both usage bars live and get notified to restore and send in one click after the reset. 100% local, free and MIT open source.">
+  <meta property="og:image" content="https://ivantw829.github.io/gemini-queue/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gemini Queue — automatically queues messages and attachments locally when gemini.google.com usage is full, and notifies you to send after the quota resets">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gemini Queue — Out of quota? Press send anyway">
+  <meta name="twitter:description" content="When gemini.google.com hits its 5-hour or weekly usage limit, your text and image/PDF attachments are saved to a local queue. Track usage bars live and restore and send after the reset.">
+  <meta name="twitter:image" content="https://ivantw829.github.io/gemini-queue/og-image.jpg">
+  <meta name="twitter:image:alt" content="Gemini Queue Chrome extension preview: 5-hour and weekly usage bars with a local message queue">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon32.png">
+  <link rel="icon" type="image/png" sizes="128x128" href="../assets/icon128.png">
+  <link rel="apple-touch-icon" href="../assets/icon128.png">
+
+  <link rel="stylesheet" href="../styles.css">
+
+  <!-- Prevent flash of wrong theme -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('gq-docs-theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (dark ? 'dark' : 'light'));
+    })();
+  </script>
+
+  <!-- JSON-LD Structured Data: WebSite + WebPage + SoftwareApplication + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://ivantw829.github.io/gemini-queue/en/#website",
+        "name": "Gemini Queue",
+        "url": "https://ivantw829.github.io/gemini-queue/en/",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://ivantw829.github.io/gemini-queue/en/#author"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://ivantw829.github.io/gemini-queue/en/#webpage",
+        "url": "https://ivantw829.github.io/gemini-queue/en/",
+        "name": "Gemini Queue — Queue Messages When You Hit the Gemini Usage Limit",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://ivantw829.github.io/gemini-queue/en/#website"
+        },
+        "about": {
+          "@id": "https://ivantw829.github.io/gemini-queue/en/#app"
+        },
+        "primaryImageOfPage": "https://ivantw829.github.io/gemini-queue/og-image.jpg"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://ivantw829.github.io/gemini-queue/en/#app",
+        "name": "Gemini Queue",
+        "alternateName": "Gemini usage limit queue extension",
+        "applicationCategory": "BrowserApplication",
+        "applicationSubCategory": "Chrome Extension",
+        "operatingSystem": "Chrome 116+, Edge, Brave, Arc",
+        "softwareVersion": "0.2.2",
+        "inLanguage": "en",
+        "availableLanguage": [
+          "zh-Hant",
+          "zh-Hans",
+          "en",
+          "ja"
+        ],
+        "url": "https://ivantw829.github.io/gemini-queue/en/",
+        "downloadUrl": "https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei",
+        "installUrl": "https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei",
+        "sameAs": [
+          "https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei",
+          "https://github.com/ivantw829/gemini-queue"
+        ],
+        "codeRepository": "https://github.com/ivantw829/gemini-queue",
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": true,
+        "image": "https://ivantw829.github.io/gemini-queue/og-image.jpg",
+        "screenshot": "https://ivantw829.github.io/gemini-queue/og-image.jpg",
+        "description": "Free, open-source Chrome extension. When gemini.google.com reaches its 5-hour usage limit or weekly limit, it saves the message you were about to send, along with local attachments, into a queue. Once the quota resets, it sends a desktop notification and helps you fill everything back into the original conversation to send.",
+        "featureList": [
+          "Automatically intercepts and queues messages when you hit the Gemini usage limit",
+          "5-hour and weekly usage bars",
+          "Queues local image and PDF attachments",
+          "Supports multiple Google accounts (/u/n) and Gems",
+          "Desktop notification and one-click restore and send after the quota resets",
+          "Optional auto reset for the session",
+          "100% local storage, no server"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "@id": "https://ivantw829.github.io/gemini-queue/en/#author",
+          "name": "ivantw829",
+          "url": "https://github.com/ivantw829"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://ivantw829.github.io/gemini-queue/en/#faq",
+        "inLanguage": "en",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does this use extra quota or bypass Google's limits?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It simply saves your message when you're blocked and sends it through the page's own send button once your quota is back. It's exactly the same as coming back later and pasting it in yourself."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where are my messages and attachments sent?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nowhere. Queued text is stored only in your own Chrome's chrome.storage.local, and attachments in the extension's own local IndexedDB (gq-files). Both are cleared as soon as the message is sent or deleted."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do I sometimes see a gemini.google.com/usage tab flash open in the background and close right away?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "gemini.google.com blocks iframe embedding (X-Frame-Options: DENY) and renders the usage percentages on the client side, so the extension quietly opens a /usage tab in the background, without stealing focus, to read the latest percentages, and closes it automatically once done (about 1–2 seconds). If you don't want it opening and closing tabs, you can adjust the \"Usage polling interval\" on the settings page (up to 30 minutes), or pin a /usage tab in your browser yourself and the extension will reuse it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I send image or PDF attachments?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes! Files you pick from your computer, drag and drop, or paste from the clipboard are queued together with the text. After the reset they're added back to the input area automatically, and the message is sent only once the upload finishes. Attachments linked from Google Drive can't be saved; when that happens you'll be told and it's handled as usual."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it support switching between multiple Google accounts (/u/0, /u/1) or Gems?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. When queuing, it fully preserves the /u/<n> account path and /gem/<id>, and when checking /usage it automatically uses the matching /u/<n>/usage for the same account, so it never sends from the wrong account or reads the wrong quota."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if several messages are queued for the same conversation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "They're handled one at a time in queue order: after the first is sent, it waits for Gemini to finish generating its response (the stop button disappears), then automatically restores the next one."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when my computer sleeps or Chrome is closed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Scheduled tasks can't run while Chrome is closed. The next time you open Chrome, the schedule is rebuilt automatically; if the reset time has already passed, it checks right away and notifies you."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it support the Gemini mobile app or Google AI Studio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Currently only the https://gemini.google.com/* web app in a desktop browser is supported."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Header & Sticky Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Gemini Queue home">
+        <img src="../assets/icon32.png" alt="Gemini Queue icon" width="30" height="30">
+        <span>Gemini Queue</span>
+        <span class="version-tag">v0.2.2</span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#workflow">How It Works</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#advanced">Advanced</a></li>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <details class="lang-menu">
+          <summary class="icon-btn lang-btn" aria-label="Change language" title="Change language">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          </summary>
+          <ul class="lang-list">
+            <li><a href="../" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+            <li><a href="../zh-CN/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+            <li><a href="./" hreflang="en" lang="en" aria-current="page">English</a></li>
+            <li><a href="../ja/" hreflang="ja" lang="ja">日本語</a></li>
+          </ul>
+        </details>
+
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
+          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a class="btn btn-primary btn-sm nav-cta-desktop" href="https://github.com/ivantw829/gemini-queue" target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Chrome Extension · Manifest V3 · Free &amp; MIT open source
+          </div>
+          <h1>
+            <span class="h1-kicker">Gemini Queue · Auto-queue for Gemini usage limits</span>
+            Out of quota?<br>
+            <span class="gradient-text">Press send anyway.</span>
+          </h1>
+          <p class="hero-desc">
+            When <code>gemini.google.com</code> hits its <strong>5-hour usage limit</strong> or <strong>weekly limit</strong>, Gemini Queue safely saves your long prompt and local attachments into a queue, tracks your usage bars in real time, and notifies you to restore and send in one click once the quota resets.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">
+              Add to Chrome (free)
+            </a>
+            <a class="btn btn-secondary" href="#install">
+              Installation guide
+            </a>
+            <a class="btn btn-ghost" href="https://discord.gg/yEpS7vSJtv" target="_blank" rel="noopener noreferrer">
+              Join the Discord community
+            </a>
+          </div>
+          <ul class="trust-list" aria-label="Core guarantees">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              100% local storage, zero servers
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Queues image/PDF attachments
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Full multi-account and Gems support
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Plain JS, zero dependencies, no forged requests
+            </li>
+          </ul>
+        </div>
+
+        <!-- Interactive Popup Preview -->
+        <div class="demo-shell" aria-label="Gemini Queue interactive preview">
+          <div class="demo-topbar">
+            <div class="demo-title">
+              <img src="../assets/icon32.png" alt="" width="22" height="22">
+              <span>Gemini Queue</span>
+            </div>
+            <span class="demo-status-pill" id="demoStatus">Limit reached</span>
+          </div>
+
+          <div class="demo-card">
+            <div class="meter">
+              <div class="meter-head">
+                <span>Current usage (5 hours)</span>
+                <span id="demoFivePct">100%</span>
+              </div>
+              <div class="meter-bar">
+                <div class="meter-fill full" id="demoFiveFill" style="width: 100%"></div>
+              </div>
+              <div class="meter-meta" id="demoFiveMeta">Expected reset at 15:30 (1 h 12 min left)</div>
+            </div>
+            <div class="meter">
+              <div class="meter-head">
+                <span>Weekly limit</span>
+                <span id="demoWeekPct">42%</span>
+              </div>
+              <div class="meter-bar">
+                <div class="meter-fill" id="demoWeekFill" style="width: 42%"></div>
+              </div>
+              <div class="meter-meta" id="demoWeekMeta">Resets Sunday 08:00</div>
+            </div>
+          </div>
+
+          <div class="demo-queue-head">
+            <span id="demoQueueCount">Queue (1)</span>
+            <span>/u/0/app/a8f2...</span>
+          </div>
+
+          <div class="demo-queue-item" id="demoQueueCard">
+            <div class="demo-item-top">
+              <span class="badge badge-waiting" id="demoBadge">Waiting for reset</span>
+              <span class="meter-meta" id="demoItemTime">Reminder expected at 15:30</span>
+            </div>
+            <p class="demo-item-text">Please summarize the key API changes in this spec and list any potential compatibility risks...</p>
+            <div class="demo-item-files">📎 spec-v2.pdf · diagram.png</div>
+          </div>
+
+          <div class="demo-controls" role="group" aria-label="Switch demo state">
+            <button class="demo-btn active" type="button" data-demo-state="full" aria-pressed="true">1. Limit reached</button>
+            <button class="demo-btn" type="button" data-demo-state="reset" aria-pressed="false">2. Quota reset</button>
+            <button class="demo-btn" type="button" data-demo-state="sent" aria-pressed="false">3. Sent</button>
+          </div>
+          <p class="demo-hint" id="demoHint">Current state: "Limit reached". After you press send, the message and attachments are safely saved to the local queue.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section section-alt" id="workflow">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">How It Works</span>
+          <h2>Copying text, noting the time, finding the chat: all automated</h2>
+          <p>While you're under the limit it stays completely out of the way, as if it weren't installed. When you hit the limit, it takes over in four seamless steps.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-num">1</div>
+            <h3>Press send as usual</h3>
+            <p>When the 5-hour or weekly usage is detected as full, it intercepts the send and saves the text, local attachments, conversation URL and reset time to the local queue, and clears the input box <strong>only after the save succeeds</strong>.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">2</div>
+            <h3>Automatically confirms the reset</h3>
+            <p>At the reset time (+30 s buffer), it checks <code>/usage</code> to verify the quota is really back; if not yet, it retries every 2 minutes (up to 10 times).</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">3</div>
+            <h3>Sends a desktop notification</h3>
+            <p>Once confirmed, a "Gemini quota has reset" desktop notification pops up, and the toolbar icon's count turns green to show it's ready to send.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">4</div>
+            <h3>Restore and send in one click</h3>
+            <p>Clicking the notification opens the original conversation tab, fills the text and attachments back in, and shows a confirmation bar so you can press "Send" (or enable a 3-second auto-send countdown on the settings page).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Features</span>
+          <h2>Careful safeguards built for heavy Gemini users</h2>
+          <p>From dual usage monitoring and local attachment storage to multi-account isolation and duplicate-send protection, every edge case is already thought through.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">📊</div>
+            <h3>Live dual usage bars</h3>
+            <p>Automatically reads the <strong>Current usage (5 hours)</strong> and <strong>Weekly limit</strong> percentages and reset countdowns from <code>gemini.google.com/usage</code>. One click on the toolbar icon shows everything at a glance.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">📎</div>
+            <h3>Queue images and PDFs too</h3>
+            <p>Local files you pick, drag and drop, or paste from the clipboard are stored in a dedicated IndexedDB (30 MB per file / 20 files per message / 300 MB total). After restoring, it waits for uploads to finish before sending, and cleans up automatically once sent.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">👥</div>
+            <h3>Full multi-account and Gems support</h3>
+            <p>Strictly preserves Google multi-account paths such as <code>/u/0</code> and <code>/u/1</code>, as well as <code>/gem/&lt;id&gt;</code>. Checks of <code>/usage</code> automatically match the same account, so it never sends from the wrong account.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🛡️</div>
+            <h3>Never lose a message</h3>
+            <p>The input box is cleared only after the save succeeds. If filling fails during restore because Gemini's editor changed, the message stays in the queue with a one-click "Copy text" fallback.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🌙</div>
+            <h3>Bedtime "Auto reset" for the session</h3>
+            <p>Optional: when the 5-hour session resets, it automatically sends a short message in a dedicated conversation (by default switching to the least-quota <strong>4 Hydrogen / Low</strong>), so you wake up ready to chain two sessions back to back.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🔒</div>
+            <h3>Duplicate-send and draft protection</h3>
+            <p>Built-in multi-tab claim-token mutex, automatic exclusion of the stop button during generation, and detection of content you already sent manually. If the input box has a draft, auto mode backs it up before overwriting.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">⚡</div>
+            <h3>Zero interference, zero dependencies, no build</h3>
+            <p>Plain JavaScript + Manifest V3, installed in one click from the Chrome Web Store. When you're under the limit it intercepts nothing and doesn't affect your typing or keyboard shortcuts.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🧩</div>
+            <h3>Edit anytime, retry instantly</h3>
+            <p>In the toolbar popup you can edit queued prompts at any time, press "Try now" to restore manually, or delete safely with a two-step confirmation. Multiple messages for the same conversation are sent in order.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🔔</div>
+            <h3>Automatic updates</h3>
+            <p>Installed from the Chrome Web Store, so Chrome updates it automatically when a new version is out. Your queue and settings are kept.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Installation Guide -->
+    <section class="section section-alt" id="install">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Install</span>
+          <h2>Install in Chrome in 1 minute</h2>
+          <p>Install from the Chrome Web Store; it updates automatically after that.</p>
+        </div>
+
+        <div class="prereq-bar">
+          <span><strong>Supported browsers: </strong>Google Chrome 116+ (Chromium-based browsers such as Edge, Brave and Arc also work)</span>
+          <span><strong>Works on: </strong>the <code>https://gemini.google.com/*</code> web app</span>
+        </div>
+
+        <div class="tabs-wrap">
+          <div class="tab-panel">
+            <ol class="install-steps">
+              <li><span>Go to the <a href="https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">Gemini Queue page on the Chrome Web Store</a>, click <strong>"Add to Chrome"</strong>, then <strong>"Add extension"</strong>.</span></li>
+              <li><span>Click the puzzle icon 🧩 in the top-right of the toolbar and pin 📌 <strong>Gemini Queue</strong> to the toolbar.</span></li>
+              <li><span><strong>Reload any open <code>gemini.google.com</code> tabs</strong> (press <code>⌘ R</code> or <code>Ctrl R</code>), and make sure your system allows Google Chrome to show desktop notifications.</span></li>
+            </ol>
+          </div>
+
+          <div class="callout-grid">
+            <div class="callout callout-tip">
+              <h4>🧪 Try it now, no need to use up your quota!</h4>
+              <p>Open the extension's settings page (⚙ in the popup's top-right) → "Debugging" → check <strong>Simulate "limit reached"</strong> and enter <code>2</code> minutes, then send a test message on Gemini to experience the full queue, notification and restore flow! (Remember to turn the simulation off afterward.)</p>
+            </div>
+            <div class="callout callout-info">
+              <h4>📖 Need more detailed, illustrated steps?</h4>
+              <p>We've also prepared a full <a href="https://github.com/ivantw829/gemini-queue/blob/main/GUIDE.md" target="_blank" rel="noopener noreferrer">beginner's guide (GUIDE.md)</a>, covering desktop notification settings, how to keep your queue when updating, and complete troubleshooting.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Advanced Features & Settings -->
+    <section class="section" id="advanced">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Advanced Features &amp; Settings</span>
+          <h2>"Auto reset" at bedtime, two sessions in a row in the morning</h2>
+          <p>Beyond passive queuing, Gemini Queue offers fine-grained automation options to get the most out of the 5-hour usage cycle.</p>
+        </div>
+
+        <div class="split-grid">
+          <article class="panel-card">
+            <h3>🌙 What is "Auto reset" (optional)?</h3>
+            <p>After Gemini's 5-hour session resets, a new cycle only starts counting once you <strong>send your next message</strong>. With auto reset on, when the session resets (+90 s buffer) and the weekly limit isn't reached, the extension automatically sends a short message in a dedicated conversation (by default switching to the least-quota <strong>4 Hydrogen / thinking level "Low"</strong>, and automatically skipping locked 🔒 models you haven't unlocked).</p>
+            <div class="timeline">
+              <div class="timeline-row">
+                <span class="timeline-time">03:00 AM</span>
+                <span>The previous cycle resets; <code>Hello World!</code> is sent automatically to start a new 5-hour countdown (resets at 08:00).</span>
+              </div>
+              <div class="timeline-row">
+                <span class="timeline-time">07:00 AM</span>
+                <span>You wake up and start working, with an hour of this cycle's full quota available right away.</span>
+              </div>
+              <div class="timeline-row">
+                <span class="timeline-time">08:00 AM</span>
+                <span>The quota resets seamlessly, and a second brand-new 5-hour session begins immediately!</span>
+              </div>
+            </div>
+            <ul class="bullet-list">
+              <li>Requires Chrome to stay open, <strong>the computer not to sleep</strong> (on macOS you can run <code>caffeinate -i</code> in Terminal), and you to stay signed in.</li>
+              <li>If a queued message is already being auto-sent, no extra message is sent; after 3 consecutive failures it pauses automatically and notifies you.</li>
+            </ul>
+          </article>
+
+          <article class="panel-card">
+            <h3>🛡️ Reliable protection across edge cases</h3>
+            <p>Chat web apps are complicated, so Gemini Queue implements rigorous safeguards between the background Service Worker and the Content Script:</p>
+            <ul class="bullet-list">
+              <li><strong>Tab closed while waiting</strong>: no effect at all; a new tab is opened to restore at reset time.</li>
+              <li><strong>Tab closed mid-send</strong>: marked as "Failed (please check whether it was sent)" and <strong>never resent automatically</strong>, to avoid using quota twice.</li>
+              <li><strong>Several messages queued in a new <code>/app</code> chat</strong>: after the first is sent and gets its <code>/app/&lt;id&gt;</code>, the rest of the group are automatically rebound and sent in order into that same conversation.</li>
+              <li><strong>Browser restart</strong>: on <code>onStartup</code> and every Service Worker wake-up, the schedule is rebuilt from the queue and leftover temporary tabs are cleaned up.</li>
+              <li><strong>Original conversation deleted or URL changed</strong>: manual mode asks whether to send in the current conversation instead; auto mode retries once, and if it still doesn't match, it stops safely and notifies you.</li>
+              <li><strong>Easy to maintain across redesigns</strong>: DOM selectors and <code>/usage</code> parsing are each kept in a single file, with clear messages when an element can't be found.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="table-wrap" role="region" aria-label="Settings page options overview" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Setting</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Auto-send after reset</strong></td>
+                <td>Off</td>
+                <td>A confirmation dialog appears before turning it on. When enabled, at reset time it opens the original conversation, fills the text and attachments back in, and sends after a 3-second countdown.</td>
+              </tr>
+              <tr>
+                <td><strong>Auto reset (dedicated conversation)</strong></td>
+                <td>Off</td>
+                <td>Automatically sends a short message when the 5-hour session resets (default <code>Hello World!</code>, customizable) to start the next countdown early.</td>
+              </tr>
+              <tr>
+                <td><strong>Auto reset model and thinking level</strong></td>
+                <td><code>4 Hydrogen</code> / <code>Low</code></td>
+                <td>Choose <code>4 Hydrogen</code>, <code>Auto</code>, <code>4 Neon</code>, <code>4 Carbon</code>, or don't switch; thinking level can be Low / Medium / High / Don't change.</td>
+              </tr>
+              <tr>
+                <td><strong>Desktop notifications</strong></td>
+                <td>On</td>
+                <td>Sends system desktop notifications when the quota resets, for auto-send status, or when manual confirmation is needed.</td>
+              </tr>
+              <tr>
+                <td><strong>Usage polling interval</strong></td>
+                <td>Every 2 minutes</td>
+                <td>Controls how often <code>/usage</code> is refreshed in the background (up to 30 minutes). Multiple tabs share the latest snapshot without fetching it again.</td>
+              </tr>
+              <tr>
+                <td><strong>Check for new versions automatically</strong></td>
+                <td>On</td>
+                <td>The store version is updated automatically by Chrome, so no separate check is made.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy & Architecture -->
+    <section class="section section-alt" id="privacy">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Privacy, Security &amp; Principles</span>
+          <h2>Your conversations and files never leave your own computer</h2>
+          <p>The code is 100% open and transparent. It collects no personal data and never sends forged API requests to Google.</p>
+        </div>
+
+        <div class="privacy-grid">
+          <article class="privacy-card">
+            <h3>💾 Local storage only</h3>
+            <p>Queued text and settings are stored only in Chrome's <code>chrome.storage.local</code>, and attachments in the extension's own local IndexedDB (<code>gq-files</code>). They're cleared as soon as the message is sent or deleted. There is no developer server at all.</p>
+          </article>
+          <article class="privacy-card">
+            <h3>🔑 Least privilege</h3>
+            <p>Requests only three basic permissions, <code>storage</code>, <code>alarms</code> and <code>notifications</code>, with site access strictly limited to <code>https://gemini.google.com/*</code>. It never touches your other tabs or sites.</p>
+          </article>
+          <article class="privacy-card">
+            <h3>🤝 Respects platform rules</h3>
+            <p>It never replays or forges internal chat APIs; every send goes through the real input box and send button on the page. It does not and cannot bypass Google's usage limits; it just helps you safely send your message later.</p>
+          </article>
+        </div>
+
+        <p style="text-align:center; margin-top:24px; font-size:15px;">
+          Want the full details? See the <a href="https://github.com/ivantw829/gemini-queue/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">bilingual (Chinese/English) privacy policy (PRIVACY.md) →</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">FAQ</span>
+          <h2>Things you might want to know before you start</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Does this use extra quota or bypass Google's limits?</summary>
+            <div class="faq-body">
+              <p>No. It simply saves your message when you're blocked and sends it through the page's own send button once your quota is back. It's exactly the same as coming back later and pasting it in yourself.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Where are my messages and attachments sent?</summary>
+            <div class="faq-body">
+              <p>Nowhere. Queued text is stored only in your own Chrome's <code>chrome.storage.local</code>, and attachments in the extension's own local IndexedDB (<code>gq-files</code>). Both are cleared as soon as the message is sent or deleted. See <a href="https://github.com/ivantw829/gemini-queue/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md</a> for details.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why do I sometimes see a gemini.google.com/usage tab flash open in the background and close right away?</summary>
+            <div class="faq-body">
+              <p><code>gemini.google.com</code> blocks <code>iframe</code> embedding (<code>X-Frame-Options: DENY</code>) and renders the usage percentages on the client side, so the extension quietly opens a <code>/usage</code> tab in the background, without stealing focus, to read the latest percentages, and closes it automatically once done (about 1–2 seconds). If you don't want it opening and closing tabs, you can adjust the "Usage polling interval" on the settings page (up to 30 minutes), or pin a <code>/usage</code> tab in your browser yourself and the extension will reuse it.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I send image or PDF attachments?</summary>
+            <div class="faq-body">
+              <p>Yes! Files you pick from your computer, drag and drop, or paste from the clipboard are queued together with the text. After the reset they're added back to the input area automatically, and the message is sent only once the upload finishes. Attachments linked from Google Drive can't be saved; when that happens you'll be told and it's handled as usual.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does it support switching between multiple Google accounts (/u/0, /u/1) or Gems?</summary>
+            <div class="faq-body">
+              <p>Yes. When queuing, it fully preserves the <code>/u/&lt;n&gt;</code> account path and <code>/gem/&lt;id&gt;</code>, and when checking <code>/usage</code> it automatically uses the matching <code>/u/&lt;n&gt;/usage</code> for the same account, so it never sends from the wrong account or reads the wrong quota.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What happens if several messages are queued for the same conversation?</summary>
+            <div class="faq-body">
+              <p>They're handled one at a time in queue order: after the first is sent, it waits for Gemini to finish generating its response (the stop button disappears), then automatically restores the next one.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What happens when my computer sleeps or Chrome is closed?</summary>
+            <div class="faq-body">
+              <p>Scheduled tasks can't run while Chrome is closed. The next time you open Chrome, the schedule is rebuilt automatically; if the reset time has already passed, it checks right away and notifies you.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does it support the Gemini mobile app or Google AI Studio?</summary>
+            <div class="faq-body">
+              <p>No. Currently only the <code>https://gemini.google.com/*</code> web app in a desktop browser is supported.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community CTA -->
+    <section class="section" style="padding-top: 20px;">
+      <div class="container">
+        <div class="cta-banner">
+          <h2>Ready to stop letting usage limits break your flow?</h2>
+          <p>Free, open source, and fully local. For questions, feature ideas, or fixes needed after a Gemini redesign, join the community or open an issue and help maintain it!</p>
+          <div class="cta-actions">
+            <a class="btn btn-white" href="https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">
+              Add to Chrome
+            </a>
+            <a class="btn btn-outline-white" href="https://github.com/ivantw829/gemini-queue" target="_blank" rel="noopener noreferrer">
+              View on GitHub
+            </a>
+            <a class="btn btn-outline-white" href="https://discord.gg/yEpS7vSJtv" target="_blank" rel="noopener noreferrer">
+              Join the Discord server
+            </a>
+            <a class="btn btn-outline-white" href="https://github.com/ivantw829/claude-queue" target="_blank" rel="noopener noreferrer">
+              Sister project: Claude Queue
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="brand">
+          <img src="../assets/icon32.png" alt="Gemini Queue" width="26" height="26">
+          <span>Gemini Queue</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/ivantw829/gemini-queue" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/ivantw829/gemini-queue/blob/main/GUIDE.md" target="_blank" rel="noopener noreferrer">Beginner's guide</a>
+          <a href="https://github.com/ivantw829/gemini-queue/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy policy</a>
+          <a href="https://github.com/ivantw829/gemini-queue/issues" target="_blank" rel="noopener noreferrer">Report an issue</a>
+          <a href="https://discord.gg/yEpS7vSJtv" target="_blank" rel="noopener noreferrer">Discord</a>
+          <a href="https://github.com/ivantw829/claude-queue" target="_blank" rel="noopener noreferrer">Claude Queue</a>
+          <a href="https://github.com/ivantw829/gemini-queue/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+        </div>
+      </div>
+      <p class="disclaimer">
+        ⚠️ <strong>Disclaimer: </strong>Gemini Queue is an unofficial, community open-source project (MIT License) and is not affiliated with, partnered with, sponsored by, or endorsed by Google in any way. "Gemini" is a trademark of Google LLC and is used on this page only to describe the website this tool works with.
+      </p>
+    </div>
+  </footer>
+
+  <script type="application/json" id="demoStrings">
+  {
+    "full": {
+      "statusText": "Limit reached",
+      "fiveMeta": "Expected reset at 15:30 (1 h 12 min left)",
+      "weekMeta": "Resets Sunday 08:00",
+      "queueCount": "Queue (1)",
+      "badgeText": "Waiting for reset",
+      "itemTime": "Reminder expected at 15:30",
+      "hint": "Current state: \"Limit reached\". After you press send, the message and attachments are safely saved to the local queue."
+    },
+    "reset": {
+      "statusText": "Quota has reset",
+      "fiveMeta": "The 5-hour session has reset; ready to send anytime",
+      "weekMeta": "Resets Sunday 08:00",
+      "queueCount": "Queue (1)",
+      "badgeText": "Ready",
+      "itemTime": "Desktop notification sent",
+      "hint": "The quota has been confirmed via /usage: click the desktop notification to open the original conversation and fill the text and attachments back in automatically!"
+    },
+    "sent": {
+      "statusText": "Running normally",
+      "fiveMeta": "New session counting down (expected reset at 20:30)",
+      "weekMeta": "Resets Sunday 08:00",
+      "queueCount": "Queue (0)",
+      "badgeText": "Sent and cleared",
+      "itemTime": "Local attachments cleared automatically",
+      "hint": "Once the message is confirmed in the conversation, the queue and locally stored attachments are cleared immediately and it goes back to staying out of your way."
+    }
+  }
+  </script>
+  <script src="../script.js" defer></script>
+</body>
+</html>

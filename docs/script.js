@@ -44,6 +44,20 @@
     });
   }
 
+  /* ---------- Language Menu ---------- */
+  const langMenu = document.querySelector('.lang-menu');
+  if (langMenu) {
+    document.addEventListener('click', (e) => {
+      if (langMenu.open && !langMenu.contains(e.target)) langMenu.open = false;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && langMenu.open) {
+        langMenu.open = false;
+        langMenu.querySelector('summary').focus();
+      }
+    });
+  }
+
   /* ---------- Interactive Hero Demo ---------- */
   const demoStates = {
     full: {
@@ -89,6 +103,17 @@
       hint: '訊息確認出現在對話後，佇列與本機暫存附件立即清除，回到零干擾模式。'
     }
   };
+
+  // Per-language demo text lives in each page's <script id="demoStrings">.
+  try {
+    const stringsEl = document.getElementById('demoStrings');
+    const strings = stringsEl ? JSON.parse(stringsEl.textContent) : {};
+    Object.keys(strings).forEach((key) => {
+      if (demoStates[key]) Object.assign(demoStates[key], strings[key]);
+    });
+  } catch {
+    // Keep the built-in fallback text
+  }
 
   const els = {
     status: document.getElementById('demoStatus'),
@@ -158,6 +183,7 @@
   });
 
   /* ---------- Copy Code Buttons ---------- */
+  const copiedLabel = root.getAttribute('data-copied-label') || '✓';
   document.querySelectorAll('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const text = btn.getAttribute('data-copy');
@@ -165,7 +191,7 @@
       try {
         await navigator.clipboard.writeText(text);
         const orig = btn.textContent;
-        btn.textContent = '已複製 ✓';
+        btn.textContent = copiedLabel;
         setTimeout(() => {
           btn.textContent = orig;
         }, 1600);
@@ -178,7 +204,7 @@
         document.execCommand('copy');
         ta.remove();
         const orig = btn.textContent;
-        btn.textContent = '已複製 ✓';
+        btn.textContent = copiedLabel;
         setTimeout(() => {
           btn.textContent = orig;
         }, 1600);

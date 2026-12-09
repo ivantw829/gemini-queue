@@ -205,6 +205,7 @@ code {
   font-size: 14.5px;
   font-weight: 600;
   padding: 7px 11px;
+  white-space: nowrap;
   border-radius: var(--radius-sm);
   transition: color 0.15s, background-color 0.15s;
 }
@@ -1190,7 +1191,7 @@ tr:last-child td {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   .nav-links {
     display: none;
     position: absolute;
@@ -1213,6 +1214,9 @@ tr:last-child td {
   .nav-cta-desktop {
     display: none;
   }
+}
+
+@media (max-width: 760px) {
   .hero {
     padding: 48px 0 60px;
   }
@@ -1229,5 +1233,78 @@ tr:last-child td {
   }
   .cta-banner {
     padding: 32px 20px;
+  }
+}
+
+/* ---------- Language Menu ---------- */
+.lang-menu {
+  position: relative;
+}
+
+.lang-menu > summary {
+  list-style: none;
+}
+
+.lang-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.lang-list {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 60;
+  min-width: 140px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-elevated);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+}
+
+.lang-list a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.lang-list a:hover,
+.lang-list a[aria-current="page"] {
+  background: var(--bg-alt);
+  color: var(--brand-blue);
+}
+
+/* ---------- Hero keyword line ---------- */
+.hero h1 .h1-kicker {
+  display: block;
+  margin-bottom: 10px;
+  font-size: clamp(14px, 1.4vw, 16px);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 420px) {
+  .site-header .version-tag {
+    display: none;
+  }
+  .nav-actions {
+    gap: 6px;
+  }
+}
+
+@media (min-width: 961px) and (max-width: 1120px) {
+  .nav-links {
+    gap: 2px;
+  }
+  .nav-links a {
+    font-size: 13.5px;
+    padding: 7px 7px;
   }
 }

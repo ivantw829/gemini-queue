@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Gemini Queue</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" sizes="32x32" href="/gemini-queue/assets/icon32.png">
+  <link rel="stylesheet" href="/gemini-queue/styles.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('gq-docs-theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (dark ? 'dark' : 'light'));
+    })();
+  </script>
+</head>
+<body>
+  <main class="section">
+    <div class="container" style="text-align:center; max-width:640px;">
+      <img src="/gemini-queue/assets/icon128.png" alt="Gemini Queue" width="72" height="72">
+      <h1>404</h1>
+      <p>找不到這個頁面。<span lang="en">Page not found.</span> <span lang="ja">ページが見つかりません。</span> <span lang="zh-Hans">找不到该页面。</span></p>
+      <p class="cta-actions" style="justify-content:center; display:flex; flex-wrap:wrap; gap:12px; margin-top:24px;">
+        <a class="btn btn-primary" href="/gemini-queue/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+        <a class="btn btn-secondary" href="/gemini-queue/zh-CN/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+        <a class="btn btn-secondary" href="/gemini-queue/en/" hreflang="en" lang="en">English</a>
+        <a class="btn btn-secondary" href="/gemini-queue/ja/" hreflang="ja" lang="ja">日本語</a>
+      </p>
+    </div>
+  </main>
+</body>
+</html>

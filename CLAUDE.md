@@ -59,10 +59,10 @@ scripts/package.sh            # 檢查並產生商店用的 dist/gemini-queue-<�
 推送會影響擴充功能行為的改動時，要同步升版號（修 bug 升 patch，新功能升 minor），三處要一致：
 
 - `manifest.json` 的 `version`
-- `docs/index.html` 的 `softwareVersion` 與 `version-tag`
+- `docs/index.html` 與 `docs/{en,zh-CN,ja}/index.html` 的 `softwareVersion` 與 `version-tag`（四個語系頁都要改）
 - `store/STORE_LISTING.md` 的版本列
 
-升版另開一個「Release x.y.z」commit。要上架商店時執行 `scripts/package.sh`，它會先檢查三處版本號是否一致並跑完測試，再打包；上架表單要填的內容在 `store/STORE_LISTING.md`。`docs/` 是 GitHub Pages 官網，推送到 `main` 且改到 `docs/**` 時，會由 `.github/workflows/pages.yml` 自動部署。
+升版另開一個「Release x.y.z」commit。要上架商店時執行 `scripts/package.sh`，它會先檢查三處版本號是否一致並跑完測試，再打包；上架表單要填的內容在 `store/STORE_LISTING.md`。`docs/` 是 GitHub Pages 官網，推送到 `main` 且改到 `docs/**` 時，會由 `.github/workflows/pages.yml` 自動部署。官網有繁中（根目錄）、`zh-CN/`、`en/`、`ja/` 四頁，以 hreflang 互相標註；改內容時四頁要同步，hero 示範動畫的文字放在各頁的 `<script id="demoStrings">`，新增或移除頁面時也要更新 `docs/sitemap.xml`。
 
 ## 設計約束
 

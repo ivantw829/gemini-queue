@@ -1,27 +1,33 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-copied-label="已複製 ✓">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gemini Queue — Gemini 用量達上限時自動排隊，額度重置後提醒送出 | 開源 Chrome 擴充功能</title>
   <meta name="description" content="免費開源的 Chrome 擴充功能。當 gemini.google.com 達到 5 小時算力或每週用量上限時，自動將你的訊息與圖片、PDF 附件存入本機佇列，即時追蹤雙用量進度條，並在額度重置後通知你一鍵還原送出。完全本機運作、零伺服器。">
-  <meta name="keywords" content="Gemini Queue, Gemini Chrome 擴充功能, Gemini 用量上限, Gemini 額度重置, gemini.google.com, 自動排隊, 訊息佇列, 自動重設, 5小時額度, 開源專案, Chrome Extension">
   <meta name="author" content="ivantw829">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#1a73e8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://ivantw829.github.io/gemini-queue/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://ivantw829.github.io/gemini-queue/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://ivantw829.github.io/gemini-queue/zh-CN/">
+  <link rel="alternate" hreflang="en" href="https://ivantw829.github.io/gemini-queue/en/">
+  <link rel="alternate" hreflang="ja" href="https://ivantw829.github.io/gemini-queue/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://ivantw829.github.io/gemini-queue/en/">
 
   <!-- Open Graph / Facebook / LINE / Discord / LinkedIn -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ivantw829.github.io/gemini-queue/">
   <meta property="og:site_name" content="Gemini Queue">
   <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
   <meta property="og:title" content="Gemini Queue — 額度滿了，照樣按送出">
   <meta property="og:description" content="gemini.google.com 達 5 小時或每週額度上限時，自動保存訊息與本機附件，即時追蹤雙用量進度條，重置後通知你一鍵還原送出。100% 本機運作、MIT 開源免費。">
-  <meta property="og:image" content="https://ivantw829.github.io/gemini-queue/og-image.png">
-  <meta property="og:image:secure_url" content="https://ivantw829.github.io/gemini-queue/og-image.png">
-  <meta property="og:image:type" content="image/png">
+  <meta property="og:image" content="https://ivantw829.github.io/gemini-queue/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Gemini Queue — 在 gemini.google.com 用量滿時自動將訊息與附件排入本機佇列，額度重置後通知送出">
@@ -30,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Gemini Queue — 額度滿了，照樣按送出">
   <meta name="twitter:description" content="gemini.google.com 達 5 小時或每週用量上限時，自動保存文字與圖片／PDF 附件至本機佇列，即時追蹤用量條，重置後通知還原送出。">
-  <meta name="twitter:image" content="https://ivantw829.github.io/gemini-queue/og-image.png">
+  <meta name="twitter:image" content="https://ivantw829.github.io/gemini-queue/og-image.jpg">
   <meta name="twitter:image:alt" content="Gemini Queue Chrome 擴充功能預覽：5 小時與每週雙用量進度條與本機訊息佇列">
 
   <!-- Favicons -->
@@ -49,38 +55,89 @@
     })();
   </script>
 
-  <!-- JSON-LD Structured Data: SoftwareApplication + FAQPage -->
+  <!-- JSON-LD Structured Data: WebSite + WebPage + SoftwareApplication + FAQPage -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebSite",
+        "@id": "https://ivantw829.github.io/gemini-queue/#website",
+        "name": "Gemini Queue",
+        "url": "https://ivantw829.github.io/gemini-queue/",
+        "inLanguage": "zh-Hant",
+        "publisher": {
+          "@id": "https://ivantw829.github.io/gemini-queue/#author"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://ivantw829.github.io/gemini-queue/#webpage",
+        "url": "https://ivantw829.github.io/gemini-queue/",
+        "name": "Gemini Queue — Gemini 用量達上限時自動排隊，額度重置後提醒送出",
+        "inLanguage": "zh-Hant",
+        "isPartOf": {
+          "@id": "https://ivantw829.github.io/gemini-queue/#website"
+        },
+        "about": {
+          "@id": "https://ivantw829.github.io/gemini-queue/#app"
+        },
+        "primaryImageOfPage": "https://ivantw829.github.io/gemini-queue/og-image.jpg"
+      },
+      {
         "@type": "SoftwareApplication",
+        "@id": "https://ivantw829.github.io/gemini-queue/#app",
         "name": "Gemini Queue",
         "alternateName": "Gemini 佇列擴充功能",
         "applicationCategory": "BrowserApplication",
+        "applicationSubCategory": "Chrome Extension",
         "operatingSystem": "Chrome 116+, Edge, Brave, Arc",
         "softwareVersion": "0.2.2",
         "inLanguage": "zh-Hant",
+        "availableLanguage": [
+          "zh-Hant",
+          "zh-Hans",
+          "en",
+          "ja"
+        ],
         "url": "https://ivantw829.github.io/gemini-queue/",
-        "downloadUrl": "https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb",
+        "downloadUrl": "https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei",
+        "installUrl": "https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei",
+        "sameAs": [
+          "https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei",
+          "https://github.com/ivantw829/gemini-queue"
+        ],
         "codeRepository": "https://github.com/ivantw829/gemini-queue",
         "license": "https://opensource.org/licenses/MIT",
-        "image": "https://ivantw829.github.io/gemini-queue/og-image.png",
+        "isAccessibleForFree": true,
+        "image": "https://ivantw829.github.io/gemini-queue/og-image.jpg",
+        "screenshot": "https://ivantw829.github.io/gemini-queue/og-image.jpg",
         "description": "免費開源的 Chrome 擴充功能。當 gemini.google.com 達到 5 小時算力循環上限或每週上限時，自動把你要送出的訊息與本機附件存入佇列，等額度重置後發出桌面通知並協助填回原對話送出。",
+        "featureList": [
+          "Gemini 用量達上限時自動攔截並排隊訊息",
+          "5 小時與每週雙用量進度條",
+          "圖片與 PDF 本機附件排隊",
+          "多 Google 帳號（/u/n）與 Gems 支援",
+          "額度重置後桌面通知與一鍵還原送出",
+          "選用的自動重設工作階段",
+          "100% 本機儲存、無伺服器"
+        ],
         "offers": {
           "@type": "Offer",
           "price": "0",
-          "priceCurrency": "TWD"
+          "priceCurrency": "USD"
         },
         "author": {
           "@type": "Person",
+          "@id": "https://ivantw829.github.io/gemini-queue/#author",
           "name": "ivantw829",
           "url": "https://github.com/ivantw829"
         }
       },
       {
         "@type": "FAQPage",
+        "@id": "https://ivantw829.github.io/gemini-queue/#faq",
+        "inLanguage": "zh-Hant",
         "mainEntity": [
           {
             "@type": "Question",
@@ -100,10 +157,18 @@
           },
           {
             "@type": "Question",
+            "name": "為什麼偶爾會看到背景閃過一個 gemini.google.com/usage 分頁又馬上關掉？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "因為 gemini.google.com 禁止 iframe 內嵌（X-Frame-Options: DENY）且用量百分比由前端動態渲染，擴充功能會在背景靜默開一個不搶焦點的 /usage 分頁讀取最新百分比，讀完（約 1–2 秒）立刻自動關閉。如果你不想讓它開關分頁，可以調整設定頁的「用量輪詢頻率」（最長 30 分鐘），或自己把一個 /usage 分頁釘選在瀏覽器裡，擴充功能就會直接複用它。"
+            }
+          },
+          {
+            "@type": "Question",
             "name": "可以傳圖片或 PDF 附件嗎？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "可以。從電腦選取、拖放或剪貼簿貼上的檔案都會連同文字一起排隊（單檔上限 30MB、每則 20 個、佇列總量 300MB），重置後自動加回輸入區並等上傳完成才送出。Google 雲端硬碟連結的附件無法保存，遇到時會提示並照原本方式處理。"
+              "text": "可以！從電腦選取、拖放或剪貼簿貼上的檔案都會連同文字一起排隊，重置後自動加回輸入區並等上傳完成才送出。Google 雲端硬碟連結的附件無法保存，遇到時會提示並照原本方式處理。"
             }
           },
           {
@@ -116,10 +181,10 @@
           },
           {
             "@type": "Question",
-            "name": "為什麼偶爾會看到背景閃過一個 gemini.google.com/usage 分頁又馬上關掉？",
+            "name": "同一個對話排了好幾則訊息會怎樣？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "因為 gemini.google.com 禁止 iframe 內嵌（X-Frame-Options: DENY）且用量百分比由前端動態渲染，擴充功能會在背景靜默開一個不搶焦點的 /usage 分頁讀取最新百分比，讀完（約 1–2 秒）立刻自動關閉。你也可以調整輪詢頻率，或自己釘選一個 /usage 分頁讓擴充功能直接複用。"
+              "text": "會依排隊順序一則一則處理：送出第一則後，等 Gemini 回應生成完畢（停止按鈕消失），再自動還原下一則。"
             }
           },
           {
@@ -128,6 +193,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Chrome 關閉時無法執行排程。下次打開 Chrome 時會自動重建排程；若重置時間已經過了，會立刻檢查並通知你。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "支援 Gemini 手機 App 或 Google AI Studio 嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不支援，目前僅支援桌面瀏覽器的 https://gemini.google.com/* 網頁版。"
             }
           }
         ]
@@ -158,6 +231,18 @@
       </nav>
 
       <div class="nav-actions">
+        <details class="lang-menu">
+          <summary class="icon-btn lang-btn" aria-label="切換語言" title="切換語言">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          </summary>
+          <ul class="lang-list">
+            <li><a href="./" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a></li>
+            <li><a href="zh-CN/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+            <li><a href="en/" hreflang="en" lang="en">English</a></li>
+            <li><a href="ja/" hreflang="ja" lang="ja">日本語</a></li>
+          </ul>
+        </details>
+
         <button class="icon-btn" id="themeToggle" type="button" aria-label="切換深淺色主題" title="切換深淺色主題">
           <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -191,6 +276,7 @@
             Chrome 擴充功能 · Manifest V3 · MIT 開源免費
           </div>
           <h1>
+            <span class="h1-kicker">Gemini Queue｜Gemini 用量上限自動排隊</span>
             額度滿了，<br>
             <span class="gradient-text">照樣按送出。</span>
           </h1>
@@ -663,6 +749,37 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script type="application/json" id="demoStrings">
+  {
+    "full": {
+      "statusText": "用量已滿",
+      "fiveMeta": "預計 15:30 重置（剩餘 1 小時 12 分）",
+      "weekMeta": "週日 08:00 重置",
+      "queueCount": "待送出佇列（1）",
+      "badgeText": "等待重置",
+      "itemTime": "預計 15:30 提醒",
+      "hint": "目前為「用量已滿」狀態：按下送出後訊息與附件已安全存入本機佇列。"
+    },
+    "reset": {
+      "statusText": "額度已重置",
+      "fiveMeta": "5 小時工作階段已歸零，隨時可送出",
+      "weekMeta": "週日 08:00 重置",
+      "queueCount": "待送出佇列（1）",
+      "badgeText": "可送出",
+      "itemTime": "已發出桌面通知",
+      "hint": "額度已透過 /usage 確認恢復：點桌面通知就會自動開啟原對話並填回文字與附件！"
+    },
+    "sent": {
+      "statusText": "正常運作中",
+      "fiveMeta": "新工作階段倒數中（預計 20:30 重置）",
+      "weekMeta": "週日 08:00 重置",
+      "queueCount": "待送出佇列（0）",
+      "badgeText": "已送出並清除",
+      "itemTime": "本機附件已自動清除",
+      "hint": "訊息確認出現在對話後，佇列與本機暫存附件立即清除，回到零干擾模式。"
+    }
+  }
+  </script>
+  <script src="script.js" defer></script>
 </body>
 </html>

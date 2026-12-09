@@ -31,10 +31,12 @@ command -v zip >/dev/null || fail "找不到 zip"
 VERSION="$(node -p "require('./manifest.json').version")"
 
 # ── 1. 版本號三處一致 ────────────────────────────────────────────
-grep -q "\"softwareVersion\": \"$VERSION\"" docs/index.html \
-  || fail "docs/index.html 的 softwareVersion 不是 $VERSION"
-grep -q "version-tag[^>]*>v\?$VERSION<" docs/index.html \
-  || fail "docs/index.html 的 version-tag 不是 $VERSION"
+for page in docs/index.html docs/en/index.html docs/zh-CN/index.html docs/ja/index.html; do
+  grep -q "\"softwareVersion\": \"$VERSION\"" "$page" \
+    || fail "$page 的 softwareVersion 不是 $VERSION"
+  grep -q "version-tag[^>]*>v\?$VERSION<" "$page" \
+    || fail "$page 的 version-tag 不是 $VERSION"
+done
 grep -q "| 版本 | $VERSION" store/STORE_LISTING.md \
   || fail "store/STORE_LISTING.md 的版本列不是 $VERSION"
 ok "版本號一致：$VERSION"
