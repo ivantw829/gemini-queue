@@ -21,7 +21,7 @@ python3 -m http.server 8765   # 再開 http://localhost:8765/test/harness/index.
 scripts/package.sh            # 檢查並產生商店用的 dist/gemini-queue-<版本>.zip
 ```
 
-沒有建置步驟與 linter。要在 Chrome 實測時，到 `chrome://extensions` 用「載入未封裝項目」選擇專案根目錄，手動測試清單在 `TESTING.md`（設定頁的「模擬用量已滿」開關不必真的用完額度）。
+沒有建置步驟與 linter。推送到 `main` 或開 PR 時，`.github/workflows/test.yml` 會跑全部測試與 `scripts/package.sh --skip-tests` 的打包前檢查。要在 Chrome 實測時，到 `chrome://extensions` 用「載入未封裝項目」選擇專案根目錄，手動測試清單在 `TESTING.md`（設定頁的「模擬用量已滿」開關不必真的用完額度）。
 
 - 測試用 Node `vm` 載入真正的原始碼，再搭配記憶體版的 `chrome.*` stub（`test/helpers/sw-env.js`）。`chrome.i18n.getMessage` 的 stub 讀的是 `_locales/zh_TW`，所以斷言訊息內容時要用繁中字串。
 - `test/gemini-adapt.test.js` 涵蓋路由、`/usage` 頁面解析、多語系上限提示與時間解析，以及各語系 `messages.json` 的鍵值與佔位符一致性。
