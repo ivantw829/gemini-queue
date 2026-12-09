@@ -1,18 +1,12 @@
 # Gemini Queue
 
-> 🌐 **說明網頁**：<https://ivantw829.github.io/gemini-queue/>
->
-> 💬 **討論群組（Discord）：<https://discord.gg/yEpS7vSJtv>** 有問題、建議或想分享用法都歡迎來聊。
->
-> 🔗 **姊妹專案**：如果你也使用 Claude，歡迎參考 [Claude Queue](https://github.com/ivantw829/claude-queue)。
+[說明網頁](https://ivantw829.github.io/gemini-queue/) ・ [Discord 討論群組](https://discord.gg/yEpS7vSJtv) ・ [姊妹專案 Claude Queue](https://github.com/ivantw829/claude-queue)
 
-`gemini.google.com` 用量達上限（5 小時算力循環上限或每週上限）時，把你按下送出的訊息（含從電腦加入的附件）先存起來，等額度重置後通知你，並協助把訊息與附件填回原對話、由你確認後送出。平時也會自動從 `gemini.google.com/usage` 讀取 5 小時與每週用量進度條。
+Gemini Queue 是 Chrome 擴充功能，`gemini.google.com` 用量達上限（5 小時算力循環上限或每週上限）時，把你按下送出的訊息（含從電腦加入的附件）先存起來，等額度重置後通知你，並協助把訊息與附件填回原對話、由你確認後送出。平時也會自動從 `gemini.google.com/usage` 讀取 5 小時與每週用量進度條。
 
-> ⚠️ 這是**非官方**的社群開源專案，與 Google 沒有隸屬、合作或背書關係。「Gemini」是 Google LLC 的商標，這裡僅用來說明本工具適用的網站。
+> 這是**非官方**的社群開源專案，與 Google 沒有隸屬、合作或背書關係。「Gemini」是 Google LLC 的商標，這裡僅用來說明本工具適用的網站。
 
----
-
-### 為什麼需要它？
+## 為什麼需要它？
 
 用量滿的時候，常常是你正想到一個好問題、或剛打完一大段 prompt（甚至還附了好幾個檔案）。這時通常只能：把文字複製到別處、記住要在幾點回來、到時候再找回原本的對話重新上傳與貼上。Gemini Queue 把這些步驟自動化：
 
@@ -28,7 +22,7 @@
                                                   你按「送出」（或開啟自動送出）
 ```
 
-### 特色
+## 功能
 
 - **零干擾**：用量沒滿時完全不攔截，跟沒裝一樣
 - **即時雙進度條**：自動從 `gemini.google.com/usage` 讀取 **目前用量（5 小時）** 與 **每週上限** 百分比及重置時間，在工具列小視窗一目了然
@@ -42,15 +36,13 @@
 - **改版時好修**：DOM 選擇器與用量解析各自集中在單一檔案，找不到元素會明確提示
 - **繁體中文介面**，已預留 i18n 多語系結構
 
-### 基本原則
+## 基本原則
 
 - Manifest V3、純 JavaScript，**零依賴、不需要建置**
 - 只在 `https://gemini.google.com/*` 運作；權限只有 `storage`、`alarms`、`notifications`
 - 沒有自己的伺服器、不上傳任何資料、不載入遠端程式碼；唯一的外部連線是每天讀一次 GitHub 上的 `manifest.json` 版本號（不帶參數與 cookie，可關閉，商店版不會連）
 - 不重放或偽造 `gemini.google.com` 的內部請求：送出一律透過頁面上的輸入框與送出按鈕，跟你自己操作完全一樣
 - 不會繞過任何用量限制，只是幫你**延後**送出
-
----
 
 ## 安裝（載入未封裝項目）
 
@@ -64,8 +56,6 @@
 6. **已經開著的 `gemini.google.com` 分頁要重新整理一次**，content script 才會載入
 
 更新程式碼後：在 `chrome://extensions` 按 Gemini Queue 的重新整理鈕 `↻`，再重新整理 `gemini.google.com` 分頁。
-
----
 
 ## 使用方式
 
@@ -113,8 +103,6 @@ Gemini 的 5 小時算力循環在歸零後，要等你**送出下一則訊息**
 - 桌面通知開關、用量輪詢頻率（預設 2 分鐘，多分頁共用結果）、新版本自動檢查開關
 - debug log 開關與檢視／複製／清除、模擬「用量已滿」（測試用，見 [TESTING.md](TESTING.md)）、清除所有資料
 
----
-
 ## 運作方式
 
 ### 用量偵測（`src/content/usage.js` ＋ `src/background/service-worker.js`）
@@ -153,8 +141,6 @@ Gemini 的 5 小時算力循環在歸零後，要等你**送出下一則訊息**
 | 你已經手動送出相同內容 | 偵測到後自動從佇列移除；還原時若對話最後 3 則已有相同文字也會先詢問 |
 | 輸入框已有草稿 | 手動模式詢問是否覆蓋；自動模式會先把原草稿存進佇列（標記「草稿」不自動送）再覆蓋 |
 
----
-
 ## gemini.google.com 改版時最容易壞的地方
 
 | 症狀 | 原因 | 要改的檔案 |
@@ -169,8 +155,6 @@ Gemini 的 5 小時算力循環在歸零後，要等你**送出下一則訊息**
 | 設定頁「最後一次檢查」顯示「模型切換失敗」 | 模型選單按鈕或選項名稱（如 `4 Hydrogen`／`思考程度`）改版了 | `src/content/selectors.js` 的 `modelSelector`；`src/content/model.js` |
 
 回報問題時，請在設定頁開啟 debug log、重現問題，再按「複製 log」附上（log 不含訊息內容與檔名）。
-
----
 
 ## 專案結構
 
@@ -214,8 +198,6 @@ TESTING.md                   手動測試清單
 PRIVACY.md                   中英雙語隱私權政策
 ```
 
----
-
 ## 常見問題（FAQ）
 
 **Q：這會讓我多用額度或繞過 Google 的限制嗎？**
@@ -241,8 +223,6 @@ Chrome 關閉時無法執行排程。下次打開 Chrome 時會自動重建排�
 
 **Q：支援 Gemini 手機 App 或 Google AI Studio 嗎？**
 不支援，目前只支援 `https://gemini.google.com/*` 網頁版。
-
----
 
 ## 參與貢獻
 
