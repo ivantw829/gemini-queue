@@ -7,8 +7,8 @@
   <meta name="description" content="Gemini の使用量上限（5 時間・週間の制限）に達しても、メッセージと画像・PDF 添付を自動でキューに保存。利用枠のリセット後に通知し、ワンクリックで送信できる無料の Chrome 拡張機能です。完全ローカル動作。">
   <meta name="author" content="ivantw829">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#1a73e8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://ivantw829.github.io/gemini-queue/ja/">
   <link rel="alternate" hreflang="zh-Hant" href="https://ivantw829.github.io/gemini-queue/">
   <link rel="alternate" hreflang="zh-Hans" href="https://ivantw829.github.io/gemini-queue/zh-CN/">
@@ -210,11 +210,13 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#top">メインコンテンツへ移動</a>
+
   <!-- Header & Sticky Navigation -->
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="#top" aria-label="Gemini Queue ホーム">
-        <img src="../assets/icon32.png" alt="Gemini Queue アイコン" width="30" height="30">
+        <img src="../assets/icon32.png" alt="Gemini Queue アイコン" width="28" height="28">
         <span>Gemini Queue</span>
         <span class="version-tag">v0.2.2</span>
       </a>
@@ -253,9 +255,8 @@
           </svg>
         </button>
 
-        <a class="btn btn-primary btn-sm nav-cta-desktop" href="https://github.com/ivantw829/gemini-queue" target="_blank" rel="noopener noreferrer">
-          GitHub
-        </a>
+        <a class="btn btn-ghost btn-sm nav-cta" href="https://github.com/ivantw829/gemini-queue" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn-primary btn-sm nav-cta" href="https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">Chrome に追加</a>
 
         <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="ナビゲーションメニューを開く" aria-expanded="false" aria-controls="navLinks">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -270,101 +271,98 @@
     <!-- Hero Section -->
     <section class="hero">
       <div class="container hero-grid">
-        <div>
-          <div class="hero-badge">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            Chrome 拡張機能 · Manifest V3 · MIT ライセンスで無料・オープンソース
-          </div>
+        <div class="hero-copy">
+          <p class="hero-badge">Chrome 拡張機能 · Manifest V3 · MIT ライセンスで無料・オープンソース</p>
           <h1>
             <span class="h1-kicker">Gemini Queue｜Gemini の使用量上限で自動キュー</span>
             上限に達しても、<br>
-            <span class="gradient-text">いつもどおり送信。</span>
+            <span class="accent-text">いつもどおり送信。</span>
           </h1>
           <p class="hero-desc">
             <code>gemini.google.com</code> が<strong>5 時間の計算リソースのサイクル</strong>または<strong>週間の利用上限</strong>に達したとき、Gemini Queue は入力済みの長文メッセージとローカルの添付ファイルを安全にキューへ保存します。使用量バーをリアルタイムで確認でき、利用枠がリセットされたら通知からワンクリックで復元・送信できます。
           </p>
           <div class="hero-cta">
-            <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">
-              Chrome に追加（無料）
-            </a>
-            <a class="btn btn-secondary" href="#install">
-              インストール方法
-            </a>
-            <a class="btn btn-ghost" href="https://discord.gg/yEpS7vSJtv" target="_blank" rel="noopener noreferrer">
-              Discord コミュニティに参加
-            </a>
+            <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">Chrome に追加（無料）</a>
+            <a class="btn btn-secondary" href="#install">インストール方法</a>
+            <a class="btn btn-ghost" href="https://discord.gg/yEpS7vSJtv" target="_blank" rel="noopener noreferrer">Discord コミュニティに参加</a>
           </div>
           <ul class="trust-list" aria-label="主な約束">
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              100% ローカル保存、サーバーなし
-            </li>
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              画像／PDF 添付もキューに保存
-            </li>
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              複数アカウントと Gems に完全対応
-            </li>
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              純粋な JS で依存なし、リクエストを偽造しない
-            </li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>100% ローカル保存、サーバーなし</span></li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>画像／PDF 添付もキューに保存</span></li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>複数アカウントと Gems に完全対応</span></li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>純粋な JS で依存なし、リクエストを偽造しない</span></li>
           </ul>
         </div>
 
         <!-- Interactive Popup Preview -->
-        <div class="demo-shell" aria-label="Gemini Queue インタラクティブプレビュー">
-          <div class="demo-topbar">
-            <div class="demo-title">
-              <img src="../assets/icon32.png" alt="" width="22" height="22">
-              <span>Gemini Queue</span>
+        <div class="demo" aria-label="Gemini Queue インタラクティブプレビュー">
+          <div class="demo-browser">
+            <div class="demo-toolbar" aria-hidden="true">
+              <span class="tb-dots"><i></i><i></i><i></i></span>
+              <span class="tb-url">gemini.google.com/u/0/app/a8f2…</span>
+              <span class="tb-ext">
+                <img src="../assets/icon32.png" alt="" width="22" height="22">
+                <span class="tb-badge" id="demoToolbarBadge">1</span>
+              </span>
             </div>
-            <span class="demo-status-pill" id="demoStatus">上限に達しました</span>
+
+            <div class="demo-stage">
+              <div class="demo-popup">
+                <div class="demo-topbar">
+                  <div class="demo-title">
+                    <img src="../assets/icon32.png" alt="" width="20" height="20">
+                    <span>Gemini Queue</span>
+                  </div>
+                  <span class="demo-status-pill" id="demoStatus">上限に達しました</span>
+                </div>
+
+                <div class="demo-card">
+                  <div class="meter">
+                    <div class="meter-head">
+                      <span>現在の使用量（5 時間）</span>
+                      <span id="demoFivePct">100%</span>
+                    </div>
+                    <div class="meter-bar">
+                      <div class="meter-fill full" id="demoFiveFill" style="width: 100%"></div>
+                    </div>
+                    <div class="meter-meta" id="demoFiveMeta">15:30 にリセット予定（残り 1 時間 12 分）</div>
+                  </div>
+                  <div class="meter">
+                    <div class="meter-head">
+                      <span>週間上限</span>
+                      <span id="demoWeekPct">42%</span>
+                    </div>
+                    <div class="meter-bar">
+                      <div class="meter-fill" id="demoWeekFill" style="width: 42%"></div>
+                    </div>
+                    <div class="meter-meta" id="demoWeekMeta">日曜 08:00 にリセット</div>
+                  </div>
+                </div>
+
+                <div class="demo-queue-head">
+                  <span id="demoQueueCount">送信待ちキュー（1）</span>
+                  <span>/u/0/app/a8f2…</span>
+                </div>
+
+                <div class="demo-queue-item" id="demoQueueCard">
+                  <div class="demo-item-top">
+                    <span class="badge badge-waiting" id="demoBadge">リセット待ち</span>
+                    <span class="meter-meta" id="demoItemTime">15:30 に通知予定</span>
+                  </div>
+                  <p class="demo-item-text">この仕様書の API 変更点を整理して、互換性に関する潜在的なリスクを挙げてください...</p>
+                  <div class="demo-item-files">
+                    <span class="file-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"></path></svg>spec-v2.pdf</span>
+                    <span class="file-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"></path></svg>diagram.png</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div class="demo-card">
-            <div class="meter">
-              <div class="meter-head">
-                <span>現在の使用量（5 時間）</span>
-                <span id="demoFivePct">100%</span>
-              </div>
-              <div class="meter-bar">
-                <div class="meter-fill full" id="demoFiveFill" style="width: 100%"></div>
-              </div>
-              <div class="meter-meta" id="demoFiveMeta">15:30 にリセット予定（残り 1 時間 12 分）</div>
-            </div>
-            <div class="meter">
-              <div class="meter-head">
-                <span>週間上限</span>
-                <span id="demoWeekPct">42%</span>
-              </div>
-              <div class="meter-bar">
-                <div class="meter-fill" id="demoWeekFill" style="width: 42%"></div>
-              </div>
-              <div class="meter-meta" id="demoWeekMeta">日曜 08:00 にリセット</div>
-            </div>
-          </div>
-
-          <div class="demo-queue-head">
-            <span id="demoQueueCount">送信待ちキュー（1）</span>
-            <span>/u/0/app/a8f2...</span>
-          </div>
-
-          <div class="demo-queue-item" id="demoQueueCard">
-            <div class="demo-item-top">
-              <span class="badge badge-waiting" id="demoBadge">リセット待ち</span>
-              <span class="meter-meta" id="demoItemTime">15:30 に通知予定</span>
-            </div>
-            <p class="demo-item-text">この仕様書の API 変更点を整理して、互換性に関する潜在的なリスクを挙げてください...</p>
-            <div class="demo-item-files">📎 spec-v2.pdf · diagram.png</div>
-          </div>
-
-          <div class="demo-controls" role="group" aria-label="デモの状態を切り替え">
-            <button class="demo-btn active" type="button" data-demo-state="full" aria-pressed="true">1. 上限到達</button>
-            <button class="demo-btn" type="button" data-demo-state="reset" aria-pressed="false">2. 利用枠リセット</button>
-            <button class="demo-btn" type="button" data-demo-state="sent" aria-pressed="false">3. 送信完了</button>
+          <div class="demo-rail" role="group" aria-label="デモの状態を切り替え">
+            <button class="demo-stop active" type="button" data-demo-state="full" aria-pressed="true"><span class="stop-time">14:18</span><span class="stop-label">上限到達</span></button>
+            <button class="demo-stop" type="button" data-demo-state="reset" aria-pressed="false"><span class="stop-time">15:30</span><span class="stop-label">利用枠リセット</span></button>
+            <button class="demo-stop" type="button" data-demo-state="sent" aria-pressed="false"><span class="stop-time">15:31</span><span class="stop-label">送信完了</span></button>
           </div>
           <p class="demo-hint" id="demoHint">現在は「上限到達」の状態です。送信ボタンを押したメッセージと添付ファイルは、ローカルのキューに安全に保存されました。</p>
         </div>
@@ -374,97 +372,110 @@
     <!-- How It Works -->
     <section class="section section-alt" id="workflow">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">しくみ</span>
+        <div class="section-head">
+          <p class="eyebrow">しくみ</p>
           <h2>「テキストをコピーして、時刻を覚えて、会話を探す」をすべて自動化</h2>
-          <p>上限に達していないときはまったく干渉せず、インストールしていないのと同じです。上限に達したときは、4 つのステップでシームレスに引き継ぎます。</p>
+          <p class="lead">上限に達していないときはまったく干渉せず、インストールしていないのと同じです。上限に達したときは、4 つのステップでシームレスに引き継ぎます。</p>
         </div>
 
-        <div class="steps-grid">
-          <article class="step-card">
-            <div class="step-num">1</div>
+        <ol class="flow">
+          <li class="flow-step">
+            <span class="flow-num" aria-hidden="true">01</span>
             <h3>いつもどおり送信</h3>
             <p>5 時間または週間の使用量が上限に達していることを検出すると、その送信を捕捉し、テキスト、ローカルの添付ファイル、会話の URL、リセット時刻をローカルのキューに保存します。<strong>保存の成功を確認してから</strong>入力欄を空にします。</p>
-          </article>
-          <article class="step-card">
-            <div class="step-num">2</div>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num" aria-hidden="true">02</span>
             <h3>利用枠のリセットを自動確認</h3>
             <p>リセット時刻（＋30 秒の余裕）になると、<code>/usage</code> で利用枠が本当に回復したかを自動で確認します。まだリセットされていなければ、2 分ごとに自動で再試行します（最大 10 回）。</p>
-          </article>
-          <article class="step-card">
-            <div class="step-num">3</div>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num" aria-hidden="true">03</span>
             <h3>デスクトップ通知</h3>
             <p>回復を確認するとすぐに「Gemini の利用枠がリセットされました」というデスクトップ通知を表示し、ツールバーのアイコンの数字も緑色に変わって送信できることを知らせます。</p>
-          </article>
-          <article class="step-card">
-            <div class="step-num">4</div>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num" aria-hidden="true">04</span>
             <h3>ワンクリックで復元・送信</h3>
             <p>通知をクリックすると元の会話タブが自動で開き、テキストと添付ファイルを入力して確認バーを表示します。「送信」を押すのはあなたです（設定ページで 3 秒のカウントダウン後に自動送信するようにもできます）。</p>
-          </article>
-        </div>
+          </li>
+        </ol>
       </div>
     </section>
 
     <!-- Core Features -->
     <section class="section" id="features">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">主な特長</span>
+        <div class="section-head">
+          <p class="eyebrow">主な特長</p>
           <h2>Gemini のヘビーユーザーのための細やかな保護</h2>
-          <p>2 つの使用量の監視、ローカルの添付ファイル保存から、複数アカウントの分離、重複送信の防止まで、あらゆるエッジケースをあらかじめ考慮しています。</p>
+          <p class="lead">2 つの使用量の監視、ローカルの添付ファイル保存から、複数アカウントの分離、重複送信の防止まで、あらゆるエッジケースをあらかじめ考慮しています。</p>
         </div>
 
-        <div class="features-grid">
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">📊</div>
-            <h3>リアルタイムの 2 つの使用量バー</h3>
-            <p><code>gemini.google.com/usage</code> から<strong>現在の使用量（5 時間）</strong>と<strong>週間上限</strong>のパーセンテージ、リセットまでのカウントダウンを自動で読み取ります。ツールバーのアイコンをクリックすればひと目でわかります。</p>
+        <div class="lead-grid">
+          <article class="lead-card">
+            <div class="lead-visual" aria-hidden="true">
+              <div class="mini-meter is-full" style="--v:100%"><span>5h</span><i></i><b>100%</b></div>
+              <div class="mini-meter" style="--v:42%"><span>7d</span><i></i><b>42%</b></div>
+              <div class="mini-note">↻ 15:30 · 1h 12m</div>
+            </div>
+            <div class="lead-body">
+              <h3>リアルタイムの 2 つの使用量バー</h3>
+              <p><code>gemini.google.com/usage</code> から<strong>現在の使用量（5 時間）</strong>と<strong>週間上限</strong>のパーセンテージ、リセットまでのカウントダウンを自動で読み取ります。ツールバーのアイコンをクリックすればひと目でわかります。</p>
+            </div>
           </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">📎</div>
-            <h3>画像や PDF の添付ファイルもキューに</h3>
-            <p>ファイル選択、ドラッグ＆ドロップ、クリップボードからの貼り付けで追加したローカルファイルは専用の IndexedDB に保存されます（1 ファイル 30MB／1 件あたり 20 ファイル／合計 300MB）。復元後はアップロードの完了を待ってから送信し、送信と同時に自動で削除します。</p>
+          <article class="lead-card">
+            <div class="lead-visual" aria-hidden="true">
+              <div class="mini-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"></path></svg><span>spec-v2.pdf</span><span class="mini-end">2.4 MB</span></div>
+              <div class="mini-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"></path></svg><span>diagram.png</span><span class="mini-end">812 KB</span></div>
+              <div class="mini-note">IndexedDB · gq-files</div>
+            </div>
+            <div class="lead-body">
+              <h3>画像や PDF の添付ファイルもキューに</h3>
+              <p>ファイル選択、ドラッグ＆ドロップ、クリップボードからの貼り付けで追加したローカルファイルは専用の IndexedDB に保存されます（1 ファイル 30MB／1 件あたり 20 ファイル／合計 300MB）。復元後はアップロードの完了を待ってから送信し、送信と同時に自動で削除します。</p>
+            </div>
           </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">👥</div>
-            <h3>複数アカウントと Gems に完全対応</h3>
-            <p><code>/u/0</code>、<code>/u/1</code> などの Google 複数アカウントのパスや <code>/gem/&lt;id&gt;</code> を厳密に保持し、<code>/usage</code> の確認も同じアカウントに自動で対応させます。別のアカウントに誤って送信することはありません。</p>
+          <article class="lead-card">
+            <div class="lead-visual" aria-hidden="true">
+              <div class="mini-row"><span class="acct-dot">A</span><span>/u/0/app/a8f2…</span></div>
+              <div class="mini-row"><span class="acct-dot alt">B</span><span>/u/1/gem/3c9d…/71be…</span></div>
+              <div class="mini-note">/u/0/usage ≠ /u/1/usage</div>
+            </div>
+            <div class="lead-body">
+              <h3>複数アカウントと Gems に完全対応</h3>
+              <p><code>/u/0</code>、<code>/u/1</code> などの Google 複数アカウントのパスや <code>/gem/&lt;id&gt;</code> を厳密に保持し、<code>/usage</code> の確認も同じアカウントに自動で対応させます。別のアカウントに誤って送信することはありません。</p>
+            </div>
           </article>
+        </div>
 
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">🛡️</div>
+        <div class="feature-list">
+          <article class="feature-item">
+            <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-2.9 8.2-7 9.5-4.1-1.3-7-5.1-7-9.5V6l7-3z"></path><polyline points="9 12 11.2 14.2 15.2 10"></polyline></svg>
             <h3>メッセージを 1 件も失わない</h3>
             <p>保存の成功を確認してから入力欄を空にします。復元時に Gemini のエディタの変更で入力に失敗しても、メッセージはキューに残り、最後の手段としてワンクリックの「テキストをコピー」を用意しています。</p>
           </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">🌙</div>
+          <article class="feature-item">
+            <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"></path></svg>
             <h3>寝る前の「自動リセット」</h3>
             <p>オプション機能：5 時間のセッションがリセットされたとき、専用の会話で短いメッセージを自動送信します（初期設定では利用枠を最も節約できる <strong>4 Hydrogen／低</strong>に切り替え）。起きたらすぐに 2 つのセッションを続けて使えます。</p>
           </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">🔒</div>
+          <article class="feature-item">
+            <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path></svg>
             <h3>重複送信の防止と下書きの保護</h3>
             <p>複数タブ間の claim token による排他ロック、生成中の停止ボタンの自動除外、手動で送信済みの内容の検出を備えています。入力欄に下書きがある場合、自動モードは先に下書きをバックアップしてから上書きします。</p>
           </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">⚡</div>
+          <article class="feature-item">
+            <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2.5 4.5 13.5 11 13.5 10 21.5 19.5 10 13 10 13 2.5"></polygon></svg>
             <h3>干渉ゼロ、依存なし、ビルド不要</h3>
             <p>純粋な JavaScript + Manifest V3 で、Chrome ウェブストアからワンクリックでインストールできます。上限に達していないときは一切の操作を捕捉せず、普段の入力やショートカットキーにも影響しません。</p>
           </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">🧩</div>
+          <article class="feature-item">
+            <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"></path><path d="M13.5 6.5l4 4"></path></svg>
             <h3>いつでも編集・すぐに再試行</h3>
             <p>ツールバーのポップアップから、キュー内のプロンプトをいつでも編集したり、「今すぐ試す」で手動復元したり、2 段階の確認で安全に削除したりできます。同じ会話の複数メッセージを順番に送信することにも対応しています。</p>
           </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">🔔</div>
+          <article class="feature-item">
+            <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5"></path><polyline points="4 4 4 8.5 8.5 8.5"></polyline><path d="M4 13a8 8 0 0 0 14.3 4.3L20 15.5"></path><polyline points="20 20 20 15.5 15.5 15.5"></polyline></svg>
             <h3>自動更新</h3>
             <p>Chrome ウェブストアからインストールすると、新しいバージョンが出たときに Chrome が自動で更新します。キューと設定はそのまま保持されます。</p>
           </article>
@@ -475,33 +486,32 @@
     <!-- Installation Guide -->
     <section class="section section-alt" id="install">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">インストール</span>
+        <div class="section-head">
+          <p class="eyebrow">インストール</p>
           <h2>1 分で Chrome にインストール</h2>
-          <p>Chrome ウェブストアからインストールすれば、以降は自動で更新されます。</p>
+          <p class="lead">Chrome ウェブストアからインストールすれば、以降は自動で更新されます。</p>
         </div>
 
-        <div class="prereq-bar">
-          <span><strong>対応ブラウザ：</strong>Google Chrome 116+（Edge、Brave、Arc などの Chromium ベースのブラウザでも可）</span>
-          <span><strong>対象サイト：</strong><code>https://gemini.google.com/*</code> のウェブ版</span>
-        </div>
-
-        <div class="tabs-wrap">
-          <div class="tab-panel">
+        <div class="install-grid">
+          <div>
             <ol class="install-steps">
               <li><span><a href="https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">Chrome ウェブストアの Gemini Queue のページ</a>を開き、<strong>「Chrome に追加」</strong>をクリックしてから<strong>「拡張機能を追加」</strong>をクリックします。</span></li>
               <li><span>ツールバー右上のパズルアイコン 🧩 をクリックし、<strong>Gemini Queue</strong> をツールバーに固定 📌 します。</span></li>
               <li><span><strong>開いている <code>gemini.google.com</code> のタブを再読み込み</strong>し（<code>⌘ R</code> または <code>Ctrl R</code>）、Google Chrome のデスクトップ通知が OS で許可されていることを確認します。</span></li>
             </ol>
+            <div class="prereq">
+              <span><strong>対応ブラウザ：</strong>Google Chrome 116+（Edge、Brave、Arc などの Chromium ベースのブラウザでも可）</span>
+              <span><strong>対象サイト：</strong><code>https://gemini.google.com/*</code> のウェブ版</span>
+            </div>
           </div>
 
-          <div class="callout-grid">
+          <div class="install-aside">
             <div class="callout callout-tip">
-              <h4>🧪 利用枠を使い切らなくても、すぐに試せます！</h4>
+              <h4>利用枠を使い切らなくても、すぐに試せます！</h4>
               <p>拡張機能の設定ページ（ポップアップ右上の ⚙）を開き、「デバッグ」で<strong>「上限到達」をシミュレート</strong>をオンにして <code>2</code> 分と入力します。Gemini でテストメッセージを送信すれば、キューへの追加、通知、復元の流れをひととおり体験できます！（試したあとはシミュレーションをオフにするのを忘れずに）</p>
             </div>
             <div class="callout callout-info">
-              <h4>📖 もっと詳しい手順が必要ですか？</h4>
+              <h4>もっと詳しい手順が必要ですか？</h4>
               <p>デスクトップ通知の設定、更新時にキューを保持する手順、トラブルシューティングをまとめた<a href="https://github.com/ivantw829/gemini-queue/blob/main/GUIDE.md" target="_blank" rel="noopener noreferrer">初心者向けガイド（GUIDE.md）</a>も用意しています。</p>
             </div>
           </div>
@@ -512,16 +522,34 @@
     <!-- Advanced Features & Settings -->
     <section class="section" id="advanced">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">高度な機能と設定</span>
+        <div class="section-head">
+          <p class="eyebrow">高度な機能と設定</p>
           <h2>寝る前の「自動リセット」で、朝から 2 つのセッションを続けて使う</h2>
-          <p>受け身のキュー保存だけでなく、Gemini Queue には 5 時間の計算リソースのサイクルを最大限に活かすための細かな自動化オプションもあります。</p>
+          <p class="lead">受け身のキュー保存だけでなく、Gemini Queue には 5 時間の計算リソースのサイクルを最大限に活かすための細かな自動化オプションもあります。</p>
         </div>
 
-        <div class="split-grid">
-          <article class="panel-card">
-            <h3>🌙「自動リセット」（オプション）とは？</h3>
+        <div class="auto-grid">
+          <article class="auto-copy">
+            <h3>「自動リセット」（オプション）とは？</h3>
             <p>Gemini の 5 時間のセッションは、リセット後に<strong>次のメッセージを送信</strong>するまで新しいサイクルのカウントが始まりません。自動リセットをオンにすると、セッションがリセットされ（＋90 秒の余裕）、週間上限に達していないときに、拡張機能が専用の会話で短いメッセージを自動送信します（初期設定では利用枠を最も節約できる <strong>4 Hydrogen／思考レベル「低」</strong>に切り替え、鍵 🔒 の付いた未解放のモデルは自動で避けます）。</p>
+            <ul class="bullet-list">
+              <li>Chrome を開いたまま、<strong>パソコンをスリープさせず</strong>（macOS ではターミナルで <code>caffeinate -i</code> を実行）、ログイン状態を保つ必要があります。</li>
+              <li>キューのメッセージを自動送信中の場合は、重複して追加送信しません。3 回連続で失敗すると自動で一時停止して通知します。</li>
+            </ul>
+          </article>
+
+          <div class="cycle-card">
+            <div class="cycle" aria-hidden="true">
+              <div class="cycle-track">
+                <span class="cycle-asleep">5h</span>
+                <span class="cycle-awake"></span>
+                <span class="cycle-next">5h</span>
+              </div>
+              <span class="cycle-wake">07:00</span>
+              <span class="cycle-tick start" style="left:0">03:00</span>
+              <span class="cycle-tick" style="left:50%">08:00</span>
+              <span class="cycle-tick end" style="left:100%">13:00</span>
+            </div>
             <div class="timeline">
               <div class="timeline-row">
                 <span class="timeline-time">午前 3:00</span>
@@ -536,24 +564,20 @@
                 <span>利用枠がシームレスにリセットされ、すぐに 2 つ目の新しい 5 時間のセッションへ！</span>
               </div>
             </div>
-            <ul class="bullet-list">
-              <li>Chrome を開いたまま、<strong>パソコンをスリープさせず</strong>（macOS ではターミナルで <code>caffeinate -i</code> を実行）、ログイン状態を保つ必要があります。</li>
-              <li>キューのメッセージを自動送信中の場合は、重複して追加送信しません。3 回連続で失敗すると自動で一時停止して通知します。</li>
-            </ul>
-          </article>
+          </div>
+        </div>
 
-          <article class="panel-card">
-            <h3>🛡️ さまざまなエッジケースへの確かな保護</h3>
-            <p>チャットのウェブページは環境が複雑なため、Gemini Queue はバックグラウンドの Service Worker と Content Script の間に厳格な安全策を実装しています。</p>
-            <ul class="bullet-list">
-              <li><strong>待機中にタブを閉じた</strong>：まったく問題ありません。リセット時に新しいタブを自動で開いて復元します。</li>
-              <li><strong>送信の途中でタブを閉じた</strong>：「失敗（送信済みか確認してください）」としてマークし、利用枠の二重消費を防ぐため<strong>自動で再送信することは絶対にありません</strong>。</li>
-              <li><strong><code>/app</code> の新しい会話で続けてキューに追加</strong>：最初の 1 件を送信して <code>/app/&lt;id&gt;</code> を取得したあと、同じグループの残りのメッセージを自動で再び関連付け、同じ会話に順番に送信します。</li>
-              <li><strong>ブラウザの再起動</strong>：<code>onStartup</code> と Service Worker が起動するたびに、キューに基づいてスケジュールを自動で再設定し、残った一時タブを片付けます。</li>
-              <li><strong>元の会話が削除された、または URL が変わった</strong>：手動モードでは現在の会話で送信するかを確認します。自動モードでは 1 回再試行しても一致しなければ、安全に停止して通知します。</li>
-              <li><strong>Gemini の変更に対応しやすい</strong>：DOM セレクタと <code>/usage</code> の解析はそれぞれ 1 つのファイルにまとめてあり、要素が見つからないときははっきりと表示します。</li>
-            </ul>
-          </article>
+        <div class="edge-block">
+          <h3>さまざまなエッジケースへの確かな保護</h3>
+          <p>チャットのウェブページは環境が複雑なため、Gemini Queue はバックグラウンドの Service Worker と Content Script の間に厳格な安全策を実装しています。</p>
+          <ul class="edge-list">
+            <li><strong>待機中にタブを閉じた</strong>：まったく問題ありません。リセット時に新しいタブを自動で開いて復元します。</li>
+            <li><strong>送信の途中でタブを閉じた</strong>：「失敗（送信済みか確認してください）」としてマークし、利用枠の二重消費を防ぐため<strong>自動で再送信することは絶対にありません</strong>。</li>
+            <li><strong><code>/app</code> の新しい会話で続けてキューに追加</strong>：最初の 1 件を送信して <code>/app/&lt;id&gt;</code> を取得したあと、同じグループの残りのメッセージを自動で再び関連付け、同じ会話に順番に送信します。</li>
+            <li><strong>ブラウザの再起動</strong>：<code>onStartup</code> と Service Worker が起動するたびに、キューに基づいてスケジュールを自動で再設定し、残った一時タブを片付けます。</li>
+            <li><strong>元の会話が削除された、または URL が変わった</strong>：手動モードでは現在の会話で送信するかを確認します。自動モードでは 1 回再試行しても一致しなければ、安全に停止して通知します。</li>
+            <li><strong>Gemini の変更に対応しやすい</strong>：DOM セレクタと <code>/usage</code> の解析はそれぞれ 1 つのファイルにまとめてあり、要素が見つからないときははっきりと表示します。</li>
+          </ul>
         </div>
 
         <div class="table-wrap" role="region" aria-label="設定ページのオプション一覧" tabindex="0">
@@ -605,121 +629,129 @@
     <!-- Privacy & Architecture -->
     <section class="section section-alt" id="privacy">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">プライバシー・セキュリティと方針</span>
+        <div class="section-head">
+          <p class="eyebrow">プライバシー・セキュリティと方針</p>
           <h2>あなたの会話とファイルは、ずっとあなたのパソコンの中だけに</h2>
-          <p>ソースコードは 100% 公開されており、個人データは一切収集せず、Google に偽造した API リクエストを送ることもありません。</p>
+          <p class="lead">ソースコードは 100% 公開されており、個人データは一切収集せず、Google に偽造した API リクエストを送ることもありません。</p>
         </div>
 
         <div class="privacy-grid">
-          <article class="privacy-card">
-            <h3>💾 完全なローカル保存</h3>
-            <p>キューのテキストと設定は Chrome の <code>chrome.storage.local</code> にのみ保存され、添付ファイルは拡張機能専用のローカル IndexedDB（<code>gq-files</code>）に保存されます。送信または削除するとすぐに消去されます。開発者のサーバーは一切ありません。</p>
-          </article>
-          <article class="privacy-card">
-            <h3>🔑 最小権限の原則</h3>
-            <p>要求する権限は <code>storage</code>、<code>alarms</code>、<code>notifications</code> の 3 つの基本権限だけで、サイトへのアクセス範囲も <code>https://gemini.google.com/*</code> に厳しく限定しています。ほかのタブやサイトには一切触れません。</p>
-          </article>
-          <article class="privacy-card">
-            <h3>🤝 プラットフォームのルールを尊重</h3>
-            <p>内部のチャット API を再送信したり偽造したりはせず、すべての送信はページ上の実際の入力欄と送信ボタンで行います。Google の利用上限を回避することはなく、そもそもできません。メッセージの送信を安全に先延ばしするだけです。</p>
-          </article>
-        </div>
+          <figure class="manifest-card" aria-hidden="true" style="margin:0">
+            <figcaption class="manifest-name">manifest.json</figcaption>
+<pre><span class="k">"manifest_version"</span>: 3,
+<span class="k">"permissions"</span>: [
+  <span class="s">"storage"</span>,
+  <span class="s">"alarms"</span>,
+  <span class="s">"notifications"</span>
+],
+<span class="k">"host_permissions"</span>: [
+  <span class="s">"https://gemini.google.com/*"</span>
+]</pre>
+          </figure>
 
-        <p style="text-align:center; margin-top:24px; font-size:15px;">
-          詳しくは<a href="https://github.com/ivantw829/gemini-queue/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">中国語・英語のプライバシーポリシー（PRIVACY.md）→</a>をご覧ください。
-        </p>
+          <div>
+            <div class="privacy-list">
+            <article class="privacy-item">
+              <h3>完全なローカル保存</h3>
+              <p>キューのテキストと設定は Chrome の <code>chrome.storage.local</code> にのみ保存され、添付ファイルは拡張機能専用のローカル IndexedDB（<code>gq-files</code>）に保存されます。送信または削除するとすぐに消去されます。開発者のサーバーは一切ありません。</p>
+            </article>
+            <article class="privacy-item">
+              <h3>最小権限の原則</h3>
+              <p>要求する権限は <code>storage</code>、<code>alarms</code>、<code>notifications</code> の 3 つの基本権限だけで、サイトへのアクセス範囲も <code>https://gemini.google.com/*</code> に厳しく限定しています。ほかのタブやサイトには一切触れません。</p>
+            </article>
+            <article class="privacy-item">
+              <h3>プラットフォームのルールを尊重</h3>
+              <p>内部のチャット API を再送信したり偽造したりはせず、すべての送信はページ上の実際の入力欄と送信ボタンで行います。Google の利用上限を回避することはなく、そもそもできません。メッセージの送信を安全に先延ばしするだけです。</p>
+            </article>
+            </div>
+            <p class="privacy-more">
+              詳しくは<a href="https://github.com/ivantw829/gemini-queue/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">中国語・英語のプライバシーポリシー（PRIVACY.md）→</a>をご覧ください。
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- FAQ Section -->
     <section class="section" id="faq">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">よくある質問</span>
+      <div class="container faq-grid">
+        <div class="faq-head">
+          <p class="eyebrow">よくある質問</p>
           <h2>使う前に知っておきたいこと</h2>
         </div>
 
         <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>利用枠を余分に消費したり、Google の制限を回避したりしますか？</summary>
-            <div class="faq-body">
-              <p>いいえ。送信がブロックされたときにメッセージを保存しておき、利用枠が回復してからページ上の送信ボタンで送信するだけです。あとで戻ってきて自分で貼り付けて送信するのとまったく同じです。</p>
-            </div>
-          </details>
+        <details class="faq-item" open>
+          <summary>利用枠を余分に消費したり、Google の制限を回避したりしますか？</summary>
+          <div class="faq-body">
+            <p>いいえ。送信がブロックされたときにメッセージを保存しておき、利用枠が回復してからページ上の送信ボタンで送信するだけです。あとで戻ってきて自分で貼り付けて送信するのとまったく同じです。</p>
+          </div>
+        </details>
 
-          <details class="faq-item">
-            <summary>メッセージや添付ファイルはどこに送られますか？</summary>
-            <div class="faq-body">
-              <p>どこにも送られません。キューのテキストはご自身の Chrome の <code>chrome.storage.local</code> にのみ保存され、添付ファイルは拡張機能専用のローカル IndexedDB（<code>gq-files</code>）に保存されます。メッセージを送信または削除すると、あわせて消去されます。詳しくは <a href="https://github.com/ivantw829/gemini-queue/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md</a> をご覧ください。</p>
-            </div>
-          </details>
+        <details class="faq-item">
+          <summary>メッセージや添付ファイルはどこに送られますか？</summary>
+          <div class="faq-body">
+            <p>どこにも送られません。キューのテキストはご自身の Chrome の <code>chrome.storage.local</code> にのみ保存され、添付ファイルは拡張機能専用のローカル IndexedDB（<code>gq-files</code>）に保存されます。メッセージを送信または削除すると、あわせて消去されます。詳しくは <a href="https://github.com/ivantw829/gemini-queue/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md</a> をご覧ください。</p>
+          </div>
+        </details>
 
-          <details class="faq-item">
-            <summary>ときどき gemini.google.com/usage のタブがバックグラウンドで一瞬開いてすぐ閉じるのはなぜですか？</summary>
-            <div class="faq-body">
-              <p><code>gemini.google.com</code> は <code>iframe</code> への埋め込みを禁止しており（<code>X-Frame-Options: DENY</code>）、使用量のパーセンテージもフロントエンドで動的に描画されるためです。拡張機能はフォーカスを奪わない <code>/usage</code> タブをバックグラウンドで静かに開いて最新のパーセンテージを読み取り、読み終わると（約 1〜2 秒）すぐに自動で閉じます。タブの開閉を避けたい場合は、設定ページの「使用量の確認間隔」を調整する（最長 30 分）か、<code>/usage</code> タブをブラウザに固定しておけば、拡張機能はそのタブをそのまま再利用します。</p>
-            </div>
-          </details>
+        <details class="faq-item">
+          <summary>ときどき gemini.google.com/usage のタブがバックグラウンドで一瞬開いてすぐ閉じるのはなぜですか？</summary>
+          <div class="faq-body">
+            <p><code>gemini.google.com</code> は <code>iframe</code> への埋め込みを禁止しており（<code>X-Frame-Options: DENY</code>）、使用量のパーセンテージもフロントエンドで動的に描画されるためです。拡張機能はフォーカスを奪わない <code>/usage</code> タブをバックグラウンドで静かに開いて最新のパーセンテージを読み取り、読み終わると（約 1〜2 秒）すぐに自動で閉じます。タブの開閉を避けたい場合は、設定ページの「使用量の確認間隔」を調整する（最長 30 分）か、<code>/usage</code> タブをブラウザに固定しておけば、拡張機能はそのタブをそのまま再利用します。</p>
+          </div>
+        </details>
 
-          <details class="faq-item">
-            <summary>画像や PDF の添付ファイルも送れますか？</summary>
-            <div class="faq-body">
-              <p>はい！パソコンから選択したファイル、ドラッグ＆ドロップしたファイル、クリップボードから貼り付けたファイルは、テキストと一緒にキューに保存されます。リセット後は入力欄に自動で戻し、アップロードの完了を待ってから送信します。Google ドライブのリンクによる添付ファイルは保存できないため、その場合はお知らせしたうえで通常どおりの動作になります。</p>
-            </div>
-          </details>
+        <details class="faq-item">
+          <summary>画像や PDF の添付ファイルも送れますか？</summary>
+          <div class="faq-body">
+            <p>はい！パソコンから選択したファイル、ドラッグ＆ドロップしたファイル、クリップボードから貼り付けたファイルは、テキストと一緒にキューに保存されます。リセット後は入力欄に自動で戻し、アップロードの完了を待ってから送信します。Google ドライブのリンクによる添付ファイルは保存できないため、その場合はお知らせしたうえで通常どおりの動作になります。</p>
+          </div>
+        </details>
 
-          <details class="faq-item">
-            <summary>複数の Google アカウントの切り替え（/u/0、/u/1）や Gems に対応していますか？</summary>
-            <div class="faq-body">
-              <p>対応しています。キューに追加するときに <code>/u/&lt;n&gt;</code> のアカウントパスと <code>/gem/&lt;id&gt;</code> をそのまま保持し、<code>/usage</code> を確認するときも同じ <code>/u/&lt;n&gt;/usage</code> のアカウントに自動で対応させます。別のアカウントに誤って送信したり、別のアカウントの利用枠を読み取ったりすることはありません。</p>
-            </div>
-          </details>
+        <details class="faq-item">
+          <summary>複数の Google アカウントの切り替え（/u/0、/u/1）や Gems に対応していますか？</summary>
+          <div class="faq-body">
+            <p>対応しています。キューに追加するときに <code>/u/&lt;n&gt;</code> のアカウントパスと <code>/gem/&lt;id&gt;</code> をそのまま保持し、<code>/usage</code> を確認するときも同じ <code>/u/&lt;n&gt;/usage</code> のアカウントに自動で対応させます。別のアカウントに誤って送信したり、別のアカウントの利用枠を読み取ったりすることはありません。</p>
+          </div>
+        </details>
 
-          <details class="faq-item">
-            <summary>同じ会話に複数のメッセージをキューに入れるとどうなりますか？</summary>
-            <div class="faq-body">
-              <p>キューに入れた順に 1 件ずつ処理します。最初の 1 件を送信したら、Gemini の回答の生成が終わる（停止ボタンが消える）のを待ってから、次の 1 件を自動で復元します。</p>
-            </div>
-          </details>
+        <details class="faq-item">
+          <summary>同じ会話に複数のメッセージをキューに入れるとどうなりますか？</summary>
+          <div class="faq-body">
+            <p>キューに入れた順に 1 件ずつ処理します。最初の 1 件を送信したら、Gemini の回答の生成が終わる（停止ボタンが消える）のを待ってから、次の 1 件を自動で復元します。</p>
+          </div>
+        </details>
 
-          <details class="faq-item">
-            <summary>パソコンがスリープしたり、Chrome を閉じたりした場合はどうなりますか？</summary>
-            <div class="faq-body">
-              <p>Chrome を閉じている間はスケジュールを実行できません。次に Chrome を開いたときにスケジュールを自動で再設定し、リセット時刻をすでに過ぎていれば、すぐに確認して通知します。</p>
-            </div>
-          </details>
+        <details class="faq-item">
+          <summary>パソコンがスリープしたり、Chrome を閉じたりした場合はどうなりますか？</summary>
+          <div class="faq-body">
+            <p>Chrome を閉じている間はスケジュールを実行できません。次に Chrome を開いたときにスケジュールを自動で再設定し、リセット時刻をすでに過ぎていれば、すぐに確認して通知します。</p>
+          </div>
+        </details>
 
-          <details class="faq-item">
-            <summary>Gemini のスマートフォンアプリや Google AI Studio に対応していますか？</summary>
-            <div class="faq-body">
-              <p>対応していません。現在はデスクトップブラウザでの <code>https://gemini.google.com/*</code> のウェブ版のみに対応しています。</p>
-            </div>
-          </details>
+        <details class="faq-item">
+          <summary>Gemini のスマートフォンアプリや Google AI Studio に対応していますか？</summary>
+          <div class="faq-body">
+            <p>対応していません。現在はデスクトップブラウザでの <code>https://gemini.google.com/*</code> のウェブ版のみに対応しています。</p>
+          </div>
+        </details>
         </div>
       </div>
     </section>
 
     <!-- Community CTA -->
-    <section class="section" style="padding-top: 20px;">
-      <div class="container">
-        <div class="cta-banner">
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <div>
           <h2>利用上限で思考を中断されるのは、もう終わりにしませんか？</h2>
           <p>無料・オープンソースで、完全にローカルで動作します。質問や機能の提案、Gemini の変更による修正が必要なときは、コミュニティに参加するか Issue を作成して、一緒にメンテナンスしましょう！</p>
-          <div class="cta-actions">
-            <a class="btn btn-white" href="https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">
-              Chrome に追加
-            </a>
-            <a class="btn btn-outline-white" href="https://github.com/ivantw829/gemini-queue" target="_blank" rel="noopener noreferrer">
-              GitHub のプロジェクトへ
-            </a>
-            <a class="btn btn-outline-white" href="https://discord.gg/yEpS7vSJtv" target="_blank" rel="noopener noreferrer">
-              Discord に参加
-            </a>
-            <a class="btn btn-outline-white" href="https://github.com/ivantw829/claude-queue" target="_blank" rel="noopener noreferrer">
-              姉妹プロジェクト：Claude Queue
-            </a>
-          </div>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">Chrome に追加</a>
+          <a class="cta-link" href="https://github.com/ivantw829/gemini-queue" target="_blank" rel="noopener noreferrer">GitHub のプロジェクトへ</a>
+          <a class="cta-link" href="https://discord.gg/yEpS7vSJtv" target="_blank" rel="noopener noreferrer">Discord に参加</a>
+          <a class="cta-link" href="https://github.com/ivantw829/claude-queue" target="_blank" rel="noopener noreferrer">姉妹プロジェクト：Claude Queue</a>
         </div>
       </div>
     </section>
@@ -744,7 +776,7 @@
         </div>
       </div>
       <p class="disclaimer">
-        ⚠️ <strong>免責事項：</strong>Gemini Queue は非公式のコミュニティによるオープンソースプロジェクト（MIT License）であり、Google とは所属、提携、後援、推奨などの関係は一切ありません。「Gemini」は Google LLC の商標であり、このページでは本ツールの対象サイトを説明するためにのみ使用しています。
+        <strong>免責事項：</strong>Gemini Queue は非公式のコミュニティによるオープンソースプロジェクト（MIT License）であり、Google とは所属、提携、後援、推奨などの関係は一切ありません。「Gemini」は Google LLC の商標であり、このページでは本ツールの対象サイトを説明するためにのみ使用しています。
       </p>
     </div>
   </footer>

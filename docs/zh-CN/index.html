@@ -7,8 +7,8 @@
   <meta name="description" content="免费开源的 Chrome 扩展程序。gemini.google.com 达到 5 小时算力或每周用量上限时，自动把你的消息与图片、PDF 附件存入本地队列，实时显示两条用量进度条，额度重置后通知你一键恢复并发送。完全本地运行，无服务器。">
   <meta name="author" content="ivantw829">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#1a73e8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://ivantw829.github.io/gemini-queue/zh-CN/">
   <link rel="alternate" hreflang="zh-Hant" href="https://ivantw829.github.io/gemini-queue/">
   <link rel="alternate" hreflang="zh-Hans" href="https://ivantw829.github.io/gemini-queue/zh-CN/">
@@ -210,11 +210,13 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#top">跳到主要内容</a>
+
   <!-- Header & Sticky Navigation -->
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="#top" aria-label="Gemini Queue 首页">
-        <img src="../assets/icon32.png" alt="Gemini Queue 图标" width="30" height="30">
+        <img src="../assets/icon32.png" alt="Gemini Queue 图标" width="28" height="28">
         <span>Gemini Queue</span>
         <span class="version-tag">v0.2.2</span>
       </a>
@@ -253,9 +255,8 @@
           </svg>
         </button>
 
-        <a class="btn btn-primary btn-sm nav-cta-desktop" href="https://github.com/ivantw829/gemini-queue" target="_blank" rel="noopener noreferrer">
-          GitHub
-        </a>
+        <a class="btn btn-ghost btn-sm nav-cta" href="https://github.com/ivantw829/gemini-queue" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn-primary btn-sm nav-cta" href="https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">添加到 Chrome</a>
 
         <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navLinks">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -270,101 +271,98 @@
     <!-- Hero Section -->
     <section class="hero">
       <div class="container hero-grid">
-        <div>
-          <div class="hero-badge">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            Chrome 扩展程序 · Manifest V3 · MIT 开源免费
-          </div>
+        <div class="hero-copy">
+          <p class="hero-badge">Chrome 扩展程序 · Manifest V3 · MIT 开源免费</p>
           <h1>
             <span class="h1-kicker">Gemini Queue｜Gemini 用量上限自动排队</span>
             额度满了，<br>
-            <span class="gradient-text">照样点发送。</span>
+            <span class="accent-text">照样点发送。</span>
           </h1>
           <p class="hero-desc">
             当 <code>gemini.google.com</code> 达到 <strong>5 小时算力周期</strong>或<strong>每周用量上限</strong>时，Gemini Queue 会把你写好的长篇消息与本地附件安全存入队列，实时显示用量进度条，等额度重置后通知你一键恢复并发送。
           </p>
           <div class="hero-cta">
-            <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">
-              添加到 Chrome（免费）
-            </a>
-            <a class="btn btn-secondary" href="#install">
-              安装教程
-            </a>
-            <a class="btn btn-ghost" href="https://discord.gg/yEpS7vSJtv" target="_blank" rel="noopener noreferrer">
-              加入 Discord 社区
-            </a>
+            <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">添加到 Chrome（免费）</a>
+            <a class="btn btn-secondary" href="#install">安装教程</a>
+            <a class="btn btn-ghost" href="https://discord.gg/yEpS7vSJtv" target="_blank" rel="noopener noreferrer">加入 Discord 社区</a>
           </div>
           <ul class="trust-list" aria-label="核心保证">
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              100% 本地存储，无服务器
-            </li>
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              支持图片／PDF 附件排队
-            </li>
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              完整支持多账号与 Gems
-            </li>
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              纯 JS 零依赖，不伪造请求
-            </li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>100% 本地存储，无服务器</span></li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>支持图片／PDF 附件排队</span></li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>完整支持多账号与 Gems</span></li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>纯 JS 零依赖，不伪造请求</span></li>
           </ul>
         </div>
 
         <!-- Interactive Popup Preview -->
-        <div class="demo-shell" aria-label="Gemini Queue 交互演示">
-          <div class="demo-topbar">
-            <div class="demo-title">
-              <img src="../assets/icon32.png" alt="" width="22" height="22">
-              <span>Gemini Queue</span>
+        <div class="demo" aria-label="Gemini Queue 交互演示">
+          <div class="demo-browser">
+            <div class="demo-toolbar" aria-hidden="true">
+              <span class="tb-dots"><i></i><i></i><i></i></span>
+              <span class="tb-url">gemini.google.com/u/0/app/a8f2…</span>
+              <span class="tb-ext">
+                <img src="../assets/icon32.png" alt="" width="22" height="22">
+                <span class="tb-badge" id="demoToolbarBadge">1</span>
+              </span>
             </div>
-            <span class="demo-status-pill" id="demoStatus">用量已满</span>
+
+            <div class="demo-stage">
+              <div class="demo-popup">
+                <div class="demo-topbar">
+                  <div class="demo-title">
+                    <img src="../assets/icon32.png" alt="" width="20" height="20">
+                    <span>Gemini Queue</span>
+                  </div>
+                  <span class="demo-status-pill" id="demoStatus">用量已满</span>
+                </div>
+
+                <div class="demo-card">
+                  <div class="meter">
+                    <div class="meter-head">
+                      <span>当前用量（5 小时）</span>
+                      <span id="demoFivePct">100%</span>
+                    </div>
+                    <div class="meter-bar">
+                      <div class="meter-fill full" id="demoFiveFill" style="width: 100%"></div>
+                    </div>
+                    <div class="meter-meta" id="demoFiveMeta">预计 15:30 重置（剩余 1 小时 12 分）</div>
+                  </div>
+                  <div class="meter">
+                    <div class="meter-head">
+                      <span>每周上限</span>
+                      <span id="demoWeekPct">42%</span>
+                    </div>
+                    <div class="meter-bar">
+                      <div class="meter-fill" id="demoWeekFill" style="width: 42%"></div>
+                    </div>
+                    <div class="meter-meta" id="demoWeekMeta">周日 08:00 重置</div>
+                  </div>
+                </div>
+
+                <div class="demo-queue-head">
+                  <span id="demoQueueCount">待发送队列（1）</span>
+                  <span>/u/0/app/a8f2…</span>
+                </div>
+
+                <div class="demo-queue-item" id="demoQueueCard">
+                  <div class="demo-item-top">
+                    <span class="badge badge-waiting" id="demoBadge">等待重置</span>
+                    <span class="meter-meta" id="demoItemTime">预计 15:30 提醒</span>
+                  </div>
+                  <p class="demo-item-text">请帮我整理这份规格说明书中 API 变更的重点，并列出潜在的兼容性风险...</p>
+                  <div class="demo-item-files">
+                    <span class="file-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"></path></svg>spec-v2.pdf</span>
+                    <span class="file-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"></path></svg>diagram.png</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div class="demo-card">
-            <div class="meter">
-              <div class="meter-head">
-                <span>当前用量（5 小时）</span>
-                <span id="demoFivePct">100%</span>
-              </div>
-              <div class="meter-bar">
-                <div class="meter-fill full" id="demoFiveFill" style="width: 100%"></div>
-              </div>
-              <div class="meter-meta" id="demoFiveMeta">预计 15:30 重置（剩余 1 小时 12 分）</div>
-            </div>
-            <div class="meter">
-              <div class="meter-head">
-                <span>每周上限</span>
-                <span id="demoWeekPct">42%</span>
-              </div>
-              <div class="meter-bar">
-                <div class="meter-fill" id="demoWeekFill" style="width: 42%"></div>
-              </div>
-              <div class="meter-meta" id="demoWeekMeta">周日 08:00 重置</div>
-            </div>
-          </div>
-
-          <div class="demo-queue-head">
-            <span id="demoQueueCount">待发送队列（1）</span>
-            <span>/u/0/app/a8f2...</span>
-          </div>
-
-          <div class="demo-queue-item" id="demoQueueCard">
-            <div class="demo-item-top">
-              <span class="badge badge-waiting" id="demoBadge">等待重置</span>
-              <span class="meter-meta" id="demoItemTime">预计 15:30 提醒</span>
-            </div>
-            <p class="demo-item-text">请帮我整理这份规格说明书中 API 变更的重点，并列出潜在的兼容性风险...</p>
-            <div class="demo-item-files">📎 spec-v2.pdf · diagram.png</div>
-          </div>
-
-          <div class="demo-controls" role="group" aria-label="切换演示状态">
-            <button class="demo-btn active" type="button" data-demo-state="full" aria-pressed="true">1. 用量已满</button>
-            <button class="demo-btn" type="button" data-demo-state="reset" aria-pressed="false">2. 额度重置</button>
-            <button class="demo-btn" type="button" data-demo-state="sent" aria-pressed="false">3. 发送完成</button>
+          <div class="demo-rail" role="group" aria-label="切换演示状态">
+            <button class="demo-stop active" type="button" data-demo-state="full" aria-pressed="true"><span class="stop-time">14:18</span><span class="stop-label">用量已满</span></button>
+            <button class="demo-stop" type="button" data-demo-state="reset" aria-pressed="false"><span class="stop-time">15:30</span><span class="stop-label">额度重置</span></button>
+            <button class="demo-stop" type="button" data-demo-state="sent" aria-pressed="false"><span class="stop-time">15:31</span><span class="stop-label">发送完成</span></button>
           </div>
           <p class="demo-hint" id="demoHint">当前为“用量已满”状态：点击发送后，消息与附件已安全存入本地队列。</p>
         </div>
@@ -374,97 +372,110 @@
     <!-- How It Works -->
     <section class="section section-alt" id="workflow">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">工作流程</span>
+        <div class="section-head">
+          <p class="eyebrow">工作流程</p>
           <h2>把“复制文字、记时间、找对话”全部自动化</h2>
-          <p>用量未满时完全零打扰，和没装一样；遇到额度上限时，四个步骤无缝接手。</p>
+          <p class="lead">用量未满时完全零打扰，和没装一样；遇到额度上限时，四个步骤无缝接手。</p>
         </div>
 
-        <div class="steps-grid">
-          <article class="step-card">
-            <div class="step-num">1</div>
+        <ol class="flow">
+          <li class="flow-step">
+            <span class="flow-num" aria-hidden="true">01</span>
             <h3>照常点发送</h3>
             <p>检测到 5 小时或每周用量已满时，拦截这次发送，把文字、本地附件、对话网址与重置时间存入本地队列，<strong>确认保存成功后</strong>才清空输入框。</p>
-          </article>
-          <article class="step-card">
-            <div class="step-num">2</div>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num" aria-hidden="true">02</span>
             <h3>自动确认额度重置</h3>
             <p>到了重置时间（＋30 秒缓冲），自动通过 <code>/usage</code> 验证额度是否真的恢复；如果尚未重置，每 2 分钟自动重试（最多 10 次）。</p>
-          </article>
-          <article class="step-card">
-            <div class="step-num">3</div>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num" aria-hidden="true">03</span>
             <h3>发出桌面通知</h3>
             <p>确认恢复后立即弹出“Gemini 额度已重置”桌面通知，工具栏图标上的数字也会变成绿色，提示可以发送。</p>
-          </article>
-          <article class="step-card">
-            <div class="step-num">4</div>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num" aria-hidden="true">04</span>
             <h3>一键恢复并发送</h3>
             <p>点击通知会自动打开原对话标签页，填回文字与附件并显示确认栏，由你点击“发送”（也可以在设置页启用 3 秒倒计时自动发送）。</p>
-          </article>
-        </div>
+          </li>
+        </ol>
       </div>
     </section>
 
     <!-- Core Features -->
     <section class="section" id="features">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">核心特色</span>
+        <div class="section-head">
+          <p class="eyebrow">核心特色</p>
           <h2>为 Gemini 重度用户打造的细节保护</h2>
-          <p>从双用量监控、本地附件保存，到多账号隔离与防重复发送，每种边缘情况都帮你提前想好了。</p>
+          <p class="lead">从双用量监控、本地附件保存，到多账号隔离与防重复发送，每种边缘情况都帮你提前想好了。</p>
         </div>
 
-        <div class="features-grid">
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">📊</div>
-            <h3>实时双用量进度条</h3>
-            <p>自动从 <code>gemini.google.com/usage</code> 读取<strong>当前用量（5 小时）</strong>与<strong>每周上限</strong>的百分比及重置倒计时，点一下工具栏图标就一目了然。</p>
+        <div class="lead-grid">
+          <article class="lead-card">
+            <div class="lead-visual" aria-hidden="true">
+              <div class="mini-meter is-full" style="--v:100%"><span>5h</span><i></i><b>100%</b></div>
+              <div class="mini-meter" style="--v:42%"><span>7d</span><i></i><b>42%</b></div>
+              <div class="mini-note">↻ 15:30 · 1h 12m</div>
+            </div>
+            <div class="lead-body">
+              <h3>实时双用量进度条</h3>
+              <p>自动从 <code>gemini.google.com/usage</code> 读取<strong>当前用量（5 小时）</strong>与<strong>每周上限</strong>的百分比及重置倒计时，点一下工具栏图标就一目了然。</p>
+            </div>
           </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">📎</div>
-            <h3>图片与 PDF 附件也能排队</h3>
-            <p>通过选择文件、拖放或从剪贴板粘贴的本地文件会存入专属 IndexedDB（单个文件 30MB／每条 20 个文件／总量 300MB），恢复后等上传完成才发送，发送后自动清理。</p>
+          <article class="lead-card">
+            <div class="lead-visual" aria-hidden="true">
+              <div class="mini-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"></path></svg><span>spec-v2.pdf</span><span class="mini-end">2.4 MB</span></div>
+              <div class="mini-row"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"></path></svg><span>diagram.png</span><span class="mini-end">812 KB</span></div>
+              <div class="mini-note">IndexedDB · gq-files</div>
+            </div>
+            <div class="lead-body">
+              <h3>图片与 PDF 附件也能排队</h3>
+              <p>通过选择文件、拖放或从剪贴板粘贴的本地文件会存入专属 IndexedDB（单个文件 30MB／每条 20 个文件／总量 300MB），恢复后等上传完成才发送，发送后自动清理。</p>
+            </div>
           </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">👥</div>
-            <h3>完整支持多账号与 Gems</h3>
-            <p>严格保留 <code>/u/0</code>、<code>/u/1</code> 等 Google 多账号路径以及 <code>/gem/&lt;id&gt;</code>，查询 <code>/usage</code> 时自动对应同一账号，绝不跨账号误发。</p>
+          <article class="lead-card">
+            <div class="lead-visual" aria-hidden="true">
+              <div class="mini-row"><span class="acct-dot">A</span><span>/u/0/app/a8f2…</span></div>
+              <div class="mini-row"><span class="acct-dot alt">B</span><span>/u/1/gem/3c9d…/71be…</span></div>
+              <div class="mini-note">/u/0/usage ≠ /u/1/usage</div>
+            </div>
+            <div class="lead-body">
+              <h3>完整支持多账号与 Gems</h3>
+              <p>严格保留 <code>/u/0</code>、<code>/u/1</code> 等 Google 多账号路径以及 <code>/gem/&lt;id&gt;</code>，查询 <code>/usage</code> 时自动对应同一账号，绝不跨账号误发。</p>
+            </div>
           </article>
+        </div>
 
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">🛡️</div>
+        <div class="feature-list">
+          <article class="feature-item">
+            <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-2.9 8.2-7 9.5-4.1-1.3-7-5.1-7-9.5V6l7-3z"></path><polyline points="9 12 11.2 14.2 15.2 10"></polyline></svg>
             <h3>不会弄丢任何一条消息</h3>
             <p>确认保存成功才清空输入框；恢复时如果 Gemini 编辑器改版导致填入失败，消息会保留在队列中，并提供一键“复制文字”兜底。</p>
           </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">🌙</div>
+          <article class="feature-item">
+            <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"></path></svg>
             <h3>睡前“自动重置”会话</h3>
             <p>可选功能：5 小时会话归零时，自动在专用对话发送一条短消息（默认切换到最省额度的 <strong>4 Hydrogen／低</strong>），起床就能无缝衔接两个会话。</p>
           </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">🔒</div>
+          <article class="feature-item">
+            <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path></svg>
             <h3>防重复发送与草稿保护</h3>
             <p>内置多标签页 claim token 互斥锁，自动排除生成中的停止按钮，检测已手动发送的内容；如果输入框里已有草稿，自动模式会先备份草稿再覆盖。</p>
           </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">⚡</div>
+          <article class="feature-item">
+            <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2.5 4.5 13.5 11 13.5 10 21.5 19.5 10 13 10 13 2.5"></polygon></svg>
             <h3>零打扰、零依赖、免构建</h3>
             <p>纯 JavaScript + Manifest V3，从 Chrome 应用商店一键安装。用量没满时完全不拦截任何操作，也不影响原本的打字和快捷键体验。</p>
           </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">🧩</div>
+          <article class="feature-item">
+            <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"></path><path d="M13.5 6.5l4 4"></path></svg>
             <h3>随时编辑，立即重试</h3>
             <p>在工具栏弹出窗口中可以随时编辑排队中的提示词、点击“立即尝试”手动恢复，或通过两步确认安全删除，也支持同一对话的多条消息依次发送。</p>
           </article>
-
-          <article class="feature-card">
-            <div class="feature-icon" aria-hidden="true">🔔</div>
+          <article class="feature-item">
+            <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5"></path><polyline points="4 4 4 8.5 8.5 8.5"></polyline><path d="M4 13a8 8 0 0 0 14.3 4.3L20 15.5"></path><polyline points="20 20 20 15.5 15.5 15.5"></polyline></svg>
             <h3>自动更新</h3>
             <p>从 Chrome 应用商店安装，有新版本时 Chrome 会自动更新，队列与设置都会保留。</p>
           </article>
@@ -475,33 +486,32 @@
     <!-- Installation Guide -->
     <section class="section section-alt" id="install">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">安装教程</span>
+        <div class="section-head">
+          <p class="eyebrow">安装教程</p>
           <h2>1 分钟安装到 Chrome</h2>
-          <p>从 Chrome 应用商店安装，之后会自动更新。</p>
+          <p class="lead">从 Chrome 应用商店安装，之后会自动更新。</p>
         </div>
 
-        <div class="prereq-bar">
-          <span><strong>支持的浏览器：</strong>Google Chrome 116+（Edge、Brave、Arc 等 Chromium 内核浏览器也可以）</span>
-          <span><strong>适用网站：</strong><code>https://gemini.google.com/*</code> 网页版</span>
-        </div>
-
-        <div class="tabs-wrap">
-          <div class="tab-panel">
+        <div class="install-grid">
+          <div>
             <ol class="install-steps">
               <li><span>前往 <a href="https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">Chrome 应用商店的 Gemini Queue 页面</a>，点击 <strong>“添加至 Chrome”</strong>，再点击 <strong>“添加扩展程序”</strong>。</span></li>
               <li><span>点击工具栏右上角的拼图图标 🧩，把 <strong>Gemini Queue</strong> 固定 📌 到工具栏。</span></li>
               <li><span><strong>刷新已打开的 <code>gemini.google.com</code> 标签页</strong>（按 <code>⌘ R</code> 或 <code>Ctrl R</code>），并确认系统已允许 Google Chrome 发送桌面通知。</span></li>
             </ol>
+            <div class="prereq">
+              <span><strong>支持的浏览器：</strong>Google Chrome 116+（Edge、Brave、Arc 等 Chromium 内核浏览器也可以）</span>
+              <span><strong>适用网站：</strong><code>https://gemini.google.com/*</code> 网页版</span>
+            </div>
           </div>
 
-          <div class="callout-grid">
+          <div class="install-aside">
             <div class="callout callout-tip">
-              <h4>🧪 不用等额度用完，马上试一次！</h4>
+              <h4>不用等额度用完，马上试一次！</h4>
               <p>打开扩展程序设置页（popup 右上角 ⚙）→“调试”→ 勾选<strong>模拟“用量已满”</strong>并填入 <code>2</code> 分钟，然后到 Gemini 发送一条测试消息，就能完整体验排队、通知与恢复流程！（试完记得关闭模拟）</p>
             </div>
             <div class="callout callout-info">
-              <h4>📖 需要更详细的图文步骤？</h4>
+              <h4>需要更详细的图文步骤？</h4>
               <p>我们还准备了完整的 <a href="https://github.com/ivantw829/gemini-queue/blob/main/GUIDE.md" target="_blank" rel="noopener noreferrer">新手教程（GUIDE.md）</a>，包含系统桌面通知设置、更新时保留队列的步骤与完整的故障排除。</p>
             </div>
           </div>
@@ -512,16 +522,34 @@
     <!-- Advanced Features & Settings -->
     <section class="section" id="advanced">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">进阶功能与设置</span>
+        <div class="section-head">
+          <p class="eyebrow">进阶功能与设置</p>
           <h2>睡前“自动重置”，早上连续畅用两个会话</h2>
-          <p>除了被动排队，Gemini Queue 也提供精细的自动化选项，让 5 小时算力周期发挥最大效率。</p>
+          <p class="lead">除了被动排队，Gemini Queue 也提供精细的自动化选项，让 5 小时算力周期发挥最大效率。</p>
         </div>
 
-        <div class="split-grid">
-          <article class="panel-card">
-            <h3>🌙 什么是“自动重置”（可选）？</h3>
+        <div class="auto-grid">
+          <article class="auto-copy">
+            <h3>什么是“自动重置”（可选）？</h3>
             <p>Gemini 的 5 小时会话归零后，要等你<strong>发送下一条消息</strong>才会开始计算新的一轮。开启自动重置后，扩展程序会在会话归零（＋90 秒缓冲）且每周上限未满时，在专用对话自动发送一条短消息（默认切换到最省额度的 <strong>4 Hydrogen／思考程度“低”</strong>，并自动避开带锁图标 🔒 的未解锁模型）。</p>
+            <ul class="bullet-list">
+              <li>需要保持 Chrome 打开、<strong>电脑不睡眠</strong>（macOS 可以在终端执行 <code>caffeinate -i</code>）并保持登录。</li>
+              <li>如果队列中已有消息正在自动发送，不会再额外重复发送；连续失败 3 次会自动暂停并通知你。</li>
+            </ul>
+          </article>
+
+          <div class="cycle-card">
+            <div class="cycle" aria-hidden="true">
+              <div class="cycle-track">
+                <span class="cycle-asleep">5h</span>
+                <span class="cycle-awake"></span>
+                <span class="cycle-next">5h</span>
+              </div>
+              <span class="cycle-wake">07:00</span>
+              <span class="cycle-tick start" style="left:0">03:00</span>
+              <span class="cycle-tick" style="left:50%">08:00</span>
+              <span class="cycle-tick end" style="left:100%">13:00</span>
+            </div>
             <div class="timeline">
               <div class="timeline-row">
                 <span class="timeline-time">凌晨 03:00</span>
@@ -536,24 +564,20 @@
                 <span>额度无缝重置，立刻接上第二个全新的 5 小时会话！</span>
               </div>
             </div>
-            <ul class="bullet-list">
-              <li>需要保持 Chrome 打开、<strong>电脑不睡眠</strong>（macOS 可以在终端执行 <code>caffeinate -i</code>）并保持登录。</li>
-              <li>如果队列中已有消息正在自动发送，不会再额外重复发送；连续失败 3 次会自动暂停并通知你。</li>
-            </ul>
-          </article>
+          </div>
+        </div>
 
-          <article class="panel-card">
-            <h3>🛡️ 多种边缘情况的可靠保护</h3>
-            <p>聊天网页环境复杂，Gemini Queue 在后台 Service Worker 与 Content Script 之间实现了严谨的防呆机制：</p>
-            <ul class="bullet-list">
-              <li><strong>等待期间关闭标签页</strong>：完全不影响，重置时会自动打开新标签页恢复。</li>
-              <li><strong>发送途中关闭标签页</strong>：标记为“失败（请确认是否已发送）”，<strong>绝不自动重发</strong>，避免重复消耗额度。</li>
-              <li><strong>在 <code>/app</code> 新对话中连续排队</strong>：第一条发送并取得 <code>/app/&lt;id&gt;</code> 后，同一组的后续消息会自动重新绑定，依次发送到同一个对话。</li>
-              <li><strong>浏览器重启</strong>：<code>onStartup</code> 与每次 Service Worker 唤醒时，都会根据队列自动重建计划任务，并清理残留的临时标签页。</li>
-              <li><strong>原对话已删除或网址变更</strong>：手动模式会询问是否改在当前对话发送；自动模式重试一次仍不符合时会安全停止并通知你。</li>
-              <li><strong>改版时易于维护</strong>：DOM 选择器与 <code>/usage</code> 解析都独立集中在单一文件中，找不到元素时会清楚提示。</li>
-            </ul>
-          </article>
+        <div class="edge-block">
+          <h3>多种边缘情况的可靠保护</h3>
+          <p>聊天网页环境复杂，Gemini Queue 在后台 Service Worker 与 Content Script 之间实现了严谨的防呆机制：</p>
+          <ul class="edge-list">
+            <li><strong>等待期间关闭标签页</strong>：完全不影响，重置时会自动打开新标签页恢复。</li>
+            <li><strong>发送途中关闭标签页</strong>：标记为“失败（请确认是否已发送）”，<strong>绝不自动重发</strong>，避免重复消耗额度。</li>
+            <li><strong>在 <code>/app</code> 新对话中连续排队</strong>：第一条发送并取得 <code>/app/&lt;id&gt;</code> 后，同一组的后续消息会自动重新绑定，依次发送到同一个对话。</li>
+            <li><strong>浏览器重启</strong>：<code>onStartup</code> 与每次 Service Worker 唤醒时，都会根据队列自动重建计划任务，并清理残留的临时标签页。</li>
+            <li><strong>原对话已删除或网址变更</strong>：手动模式会询问是否改在当前对话发送；自动模式重试一次仍不符合时会安全停止并通知你。</li>
+            <li><strong>改版时易于维护</strong>：DOM 选择器与 <code>/usage</code> 解析都独立集中在单一文件中，找不到元素时会清楚提示。</li>
+          </ul>
         </div>
 
         <div class="table-wrap" role="region" aria-label="设置页选项总览" tabindex="0">
@@ -605,121 +629,129 @@
     <!-- Privacy & Architecture -->
     <section class="section section-alt" id="privacy">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">隐私安全与原则</span>
+        <div class="section-head">
+          <p class="eyebrow">隐私安全与原则</p>
           <h2>你的对话与文件，永远只留在你自己的电脑上</h2>
-          <p>代码 100% 公开透明，不收集任何个人数据，也不会向 Google 发送伪造的 API 请求。</p>
+          <p class="lead">代码 100% 公开透明，不收集任何个人数据，也不会向 Google 发送伪造的 API 请求。</p>
         </div>
 
         <div class="privacy-grid">
-          <article class="privacy-card">
-            <h3>💾 纯本地存储</h3>
-            <p>队列文字与设置仅保存在 Chrome 的 <code>chrome.storage.local</code>，附件文件保存在扩展程序专属的本地 IndexedDB（<code>gq-files</code>），发送或删除时立即清除。没有任何开发者服务器。</p>
-          </article>
-          <article class="privacy-card">
-            <h3>🔑 最小权限原则</h3>
-            <p>仅申请 <code>storage</code>、<code>alarms</code>、<code>notifications</code> 三项基础权限，网站访问范围严格限制在 <code>https://gemini.google.com/*</code>，绝不触碰你的其他标签页和网站。</p>
-          </article>
-          <article class="privacy-card">
-            <h3>🤝 尊重平台规则</h3>
-            <p>不重放或伪造内部聊天 API，所有发送都通过真实的页面输入框与发送按钮完成。不会也不可能绕过 Google 的额度限制，只是帮你把消息安全地延后发送。</p>
-          </article>
-        </div>
+          <figure class="manifest-card" aria-hidden="true" style="margin:0">
+            <figcaption class="manifest-name">manifest.json</figcaption>
+<pre><span class="k">"manifest_version"</span>: 3,
+<span class="k">"permissions"</span>: [
+  <span class="s">"storage"</span>,
+  <span class="s">"alarms"</span>,
+  <span class="s">"notifications"</span>
+],
+<span class="k">"host_permissions"</span>: [
+  <span class="s">"https://gemini.google.com/*"</span>
+]</pre>
+          </figure>
 
-        <p style="text-align:center; margin-top:24px; font-size:15px;">
-          想了解完整细节？请参阅 <a href="https://github.com/ivantw829/gemini-queue/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">中英双语隐私政策（PRIVACY.md）→</a>
-        </p>
+          <div>
+            <div class="privacy-list">
+            <article class="privacy-item">
+              <h3>纯本地存储</h3>
+              <p>队列文字与设置仅保存在 Chrome 的 <code>chrome.storage.local</code>，附件文件保存在扩展程序专属的本地 IndexedDB（<code>gq-files</code>），发送或删除时立即清除。没有任何开发者服务器。</p>
+            </article>
+            <article class="privacy-item">
+              <h3>最小权限原则</h3>
+              <p>仅申请 <code>storage</code>、<code>alarms</code>、<code>notifications</code> 三项基础权限，网站访问范围严格限制在 <code>https://gemini.google.com/*</code>，绝不触碰你的其他标签页和网站。</p>
+            </article>
+            <article class="privacy-item">
+              <h3>尊重平台规则</h3>
+              <p>不重放或伪造内部聊天 API，所有发送都通过真实的页面输入框与发送按钮完成。不会也不可能绕过 Google 的额度限制，只是帮你把消息安全地延后发送。</p>
+            </article>
+            </div>
+            <p class="privacy-more">
+              想了解完整细节？请参阅 <a href="https://github.com/ivantw829/gemini-queue/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">中英双语隐私政策（PRIVACY.md）→</a>
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- FAQ Section -->
     <section class="section" id="faq">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">常见问题</span>
+      <div class="container faq-grid">
+        <div class="faq-head">
+          <p class="eyebrow">常见问题</p>
           <h2>使用前你可能想知道的事</h2>
         </div>
 
         <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>这会让我多用额度，或者绕过 Google 的限制吗？</summary>
-            <div class="faq-body">
-              <p>不会。它只是在你被拦下时把消息保存起来，等额度恢复后再通过页面上的发送按钮发送，和你自己晚点回来粘贴发送完全一样。</p>
-            </div>
-          </details>
+        <details class="faq-item" open>
+          <summary>这会让我多用额度，或者绕过 Google 的限制吗？</summary>
+          <div class="faq-body">
+            <p>不会。它只是在你被拦下时把消息保存起来，等额度恢复后再通过页面上的发送按钮发送，和你自己晚点回来粘贴发送完全一样。</p>
+          </div>
+        </details>
 
-          <details class="faq-item">
-            <summary>我的消息和附件会被传到哪里？</summary>
-            <div class="faq-body">
-              <p>哪里都不会。队列文字只保存在你自己 Chrome 的 <code>chrome.storage.local</code>，附件保存在扩展程序自己的本地 IndexedDB（<code>gq-files</code>），消息发送或删除时会一并清除。详见 <a href="https://github.com/ivantw829/gemini-queue/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md</a>。</p>
-            </div>
-          </details>
+        <details class="faq-item">
+          <summary>我的消息和附件会被传到哪里？</summary>
+          <div class="faq-body">
+            <p>哪里都不会。队列文字只保存在你自己 Chrome 的 <code>chrome.storage.local</code>，附件保存在扩展程序自己的本地 IndexedDB（<code>gq-files</code>），消息发送或删除时会一并清除。详见 <a href="https://github.com/ivantw829/gemini-queue/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md</a>。</p>
+          </div>
+        </details>
 
-          <details class="faq-item">
-            <summary>为什么偶尔会看到后台闪过一个 gemini.google.com/usage 标签页，又马上关掉？</summary>
-            <div class="faq-body">
-              <p>因为 <code>gemini.google.com</code> 禁止 <code>iframe</code> 嵌入（<code>X-Frame-Options: DENY</code>），而且用量百分比由前端动态渲染，所以扩展程序会在后台静默打开一个不抢焦点的 <code>/usage</code> 标签页读取最新百分比，读完（约 1–2 秒）立即自动关闭。如果你不希望它打开和关闭标签页，可以调整设置页的“用量轮询频率”（最长 30 分钟），或者自己在浏览器里固定一个 <code>/usage</code> 标签页，扩展程序会直接复用它。</p>
-            </div>
-          </details>
+        <details class="faq-item">
+          <summary>为什么偶尔会看到后台闪过一个 gemini.google.com/usage 标签页，又马上关掉？</summary>
+          <div class="faq-body">
+            <p>因为 <code>gemini.google.com</code> 禁止 <code>iframe</code> 嵌入（<code>X-Frame-Options: DENY</code>），而且用量百分比由前端动态渲染，所以扩展程序会在后台静默打开一个不抢焦点的 <code>/usage</code> 标签页读取最新百分比，读完（约 1–2 秒）立即自动关闭。如果你不希望它打开和关闭标签页，可以调整设置页的“用量轮询频率”（最长 30 分钟），或者自己在浏览器里固定一个 <code>/usage</code> 标签页，扩展程序会直接复用它。</p>
+          </div>
+        </details>
 
-          <details class="faq-item">
-            <summary>可以发送图片或 PDF 附件吗？</summary>
-            <div class="faq-body">
-              <p>可以！从电脑选择、拖放或从剪贴板粘贴的文件都会连同文字一起排队，重置后自动加回输入区，等上传完成后才发送。来自 Google 云端硬盘链接的附件无法保存，遇到时会提示，并按原来的方式处理。</p>
-            </div>
-          </details>
+        <details class="faq-item">
+          <summary>可以发送图片或 PDF 附件吗？</summary>
+          <div class="faq-body">
+            <p>可以！从电脑选择、拖放或从剪贴板粘贴的文件都会连同文字一起排队，重置后自动加回输入区，等上传完成后才发送。来自 Google 云端硬盘链接的附件无法保存，遇到时会提示，并按原来的方式处理。</p>
+          </div>
+        </details>
 
-          <details class="faq-item">
-            <summary>支持多个 Google 账号切换（/u/0、/u/1）或 Gems 吗？</summary>
-            <div class="faq-body">
-              <p>支持。排队时会完整保留 <code>/u/&lt;n&gt;</code> 账号路径与 <code>/gem/&lt;id&gt;</code>，查询 <code>/usage</code> 时也会自动对应同一个 <code>/u/&lt;n&gt;/usage</code> 账号，不会跨账号误发或读错额度。</p>
-            </div>
-          </details>
+        <details class="faq-item">
+          <summary>支持多个 Google 账号切换（/u/0、/u/1）或 Gems 吗？</summary>
+          <div class="faq-body">
+            <p>支持。排队时会完整保留 <code>/u/&lt;n&gt;</code> 账号路径与 <code>/gem/&lt;id&gt;</code>，查询 <code>/usage</code> 时也会自动对应同一个 <code>/u/&lt;n&gt;/usage</code> 账号，不会跨账号误发或读错额度。</p>
+          </div>
+        </details>
 
-          <details class="faq-item">
-            <summary>同一个对话排了好几条消息会怎样？</summary>
-            <div class="faq-body">
-              <p>会按排队顺序逐条处理：发送第一条后，等 Gemini 的回复生成完毕（停止按钮消失），再自动恢复下一条。</p>
-            </div>
-          </details>
+        <details class="faq-item">
+          <summary>同一个对话排了好几条消息会怎样？</summary>
+          <div class="faq-body">
+            <p>会按排队顺序逐条处理：发送第一条后，等 Gemini 的回复生成完毕（停止按钮消失），再自动恢复下一条。</p>
+          </div>
+        </details>
 
-          <details class="faq-item">
-            <summary>电脑睡眠或 Chrome 关闭时会怎样？</summary>
-            <div class="faq-body">
-              <p>Chrome 关闭时无法执行计划任务。下次打开 Chrome 时会自动重建计划任务；如果已经过了重置时间，会立即检查并通知你。</p>
-            </div>
-          </details>
+        <details class="faq-item">
+          <summary>电脑睡眠或 Chrome 关闭时会怎样？</summary>
+          <div class="faq-body">
+            <p>Chrome 关闭时无法执行计划任务。下次打开 Chrome 时会自动重建计划任务；如果已经过了重置时间，会立即检查并通知你。</p>
+          </div>
+        </details>
 
-          <details class="faq-item">
-            <summary>支持 Gemini 手机 App 或 Google AI Studio 吗？</summary>
-            <div class="faq-body">
-              <p>不支持，目前仅支持桌面浏览器上的 <code>https://gemini.google.com/*</code> 网页版。</p>
-            </div>
-          </details>
+        <details class="faq-item">
+          <summary>支持 Gemini 手机 App 或 Google AI Studio 吗？</summary>
+          <div class="faq-body">
+            <p>不支持，目前仅支持桌面浏览器上的 <code>https://gemini.google.com/*</code> 网页版。</p>
+          </div>
+        </details>
         </div>
       </div>
     </section>
 
     <!-- Community CTA -->
-    <section class="section" style="padding-top: 20px;">
-      <div class="container">
-        <div class="cta-banner">
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <div>
           <h2>准备好不再被额度上限打断思路了吗？</h2>
           <p>免费开源，完全本地运行。有任何问题、功能建议，或者遇到 Gemini 改版需要修复，欢迎加入社区或提交 Issue，一起维护！</p>
-          <div class="cta-actions">
-            <a class="btn btn-white" href="https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">
-              添加到 Chrome
-            </a>
-            <a class="btn btn-outline-white" href="https://github.com/ivantw829/gemini-queue" target="_blank" rel="noopener noreferrer">
-              前往 GitHub 项目
-            </a>
-            <a class="btn btn-outline-white" href="https://discord.gg/yEpS7vSJtv" target="_blank" rel="noopener noreferrer">
-              加入 Discord 讨论群
-            </a>
-            <a class="btn btn-outline-white" href="https://github.com/ivantw829/claude-queue" target="_blank" rel="noopener noreferrer">
-              姊妹项目：Claude Queue
-            </a>
-          </div>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">添加到 Chrome</a>
+          <a class="cta-link" href="https://github.com/ivantw829/gemini-queue" target="_blank" rel="noopener noreferrer">前往 GitHub 项目</a>
+          <a class="cta-link" href="https://discord.gg/yEpS7vSJtv" target="_blank" rel="noopener noreferrer">加入 Discord 讨论群</a>
+          <a class="cta-link" href="https://github.com/ivantw829/claude-queue" target="_blank" rel="noopener noreferrer">姊妹项目：Claude Queue</a>
         </div>
       </div>
     </section>
@@ -744,7 +776,7 @@
         </div>
       </div>
       <p class="disclaimer">
-        ⚠️ <strong>免责声明：</strong>Gemini Queue 是非官方的社区开源项目（MIT License），与 Google 没有任何隶属、合作、赞助或背书关系。“Gemini”是 Google LLC 的商标，本页仅用于说明本工具适用的网站。
+        <strong>免责声明：</strong>Gemini Queue 是非官方的社区开源项目（MIT License），与 Google 没有任何隶属、合作、赞助或背书关系。“Gemini”是 Google LLC 的商标，本页仅用于说明本工具适用的网站。
       </p>
     </div>
   </footer>

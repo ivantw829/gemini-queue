@@ -72,6 +72,8 @@
       badgeText: '等待重置',
       itemTime: '預計 15:30 提醒',
       itemReady: false,
+      toolbarBadge: '1',
+      toolbarClass: 'tb-badge',
       hint: '目前為「用量已滿」狀態：按下送出後訊息與附件已安全存入本機佇列。'
     },
     reset: {
@@ -86,6 +88,8 @@
       badgeText: '可送出',
       itemTime: '已發出桌面通知',
       itemReady: true,
+      toolbarBadge: '1',
+      toolbarClass: 'tb-badge ready',
       hint: '額度已透過 /usage 確認恢復：點桌面通知就會自動開啟原對話並填回文字與附件！'
     },
     sent: {
@@ -98,8 +102,10 @@
       queueCount: '待送出佇列（0）',
       badgeClass: 'badge badge-sent',
       badgeText: '已送出並清除',
-      itemTime: '本機附件已自動 GC',
-      itemReady: true,
+      itemTime: '本機附件已自動清除',
+      itemReady: false,
+      toolbarBadge: '',
+      toolbarClass: 'tb-badge empty',
       hint: '訊息確認出現在對話後，佇列與本機暫存附件立即清除，回到零干擾模式。'
     }
   };
@@ -127,6 +133,7 @@
     queueCard: document.getElementById('demoQueueCard'),
     badge: document.getElementById('demoBadge'),
     itemTime: document.getElementById('demoItemTime'),
+    toolbarBadge: document.getElementById('demoToolbarBadge'),
     hint: document.getElementById('demoHint')
   };
 
@@ -150,6 +157,10 @@
     els.badge.textContent = s.badgeText;
     els.itemTime.textContent = s.itemTime;
     els.hint.textContent = s.hint;
+    if (els.toolbarBadge) {
+      els.toolbarBadge.className = s.toolbarClass;
+      if (s.toolbarBadge) els.toolbarBadge.textContent = s.toolbarBadge;
+    }
 
     demoBtns.forEach((btn) => {
       const active = btn.getAttribute('data-demo-state') === key;
@@ -158,59 +169,39 @@
     });
   }
 
+  // Autoplay through the three moments until the visitor takes over.
+  const demoOrder = ['full', 'reset', 'sent'];
+  const demoRoot = document.querySelector('.demo');
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let demoIndex = 0;
+  let demoTimer = null;
+  let demoPaused = false;
+
+  function stopDemoAutoplay() {
+    if (demoTimer) clearInterval(demoTimer);
+    demoTimer = null;
+  }
+
   demoBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
+      stopDemoAutoplay();
       setDemoState(btn.getAttribute('data-demo-state'));
     });
   });
 
-  /* ---------- Install Method Tabs ---------- */
-  const tabBtns = document.querySelectorAll('[data-tab-target]');
-  const tabPanels = document.querySelectorAll('[data-tab-panel]');
-
-  tabBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = btn.getAttribute('data-tab-target');
-      tabBtns.forEach((b) => {
-        const isActive = b === btn;
-        b.classList.toggle('active', isActive);
-        b.setAttribute('aria-selected', String(isActive));
-      });
-      tabPanels.forEach((panel) => {
-        panel.hidden = panel.getAttribute('data-tab-panel') !== target;
-      });
+  if (demoRoot && demoBtns.length && !reduceMotion) {
+    ['mouseenter', 'focusin'].forEach((type) => {
+      demoRoot.addEventListener(type, () => { demoPaused = true; });
     });
-  });
-
-  /* ---------- Copy Code Buttons ---------- */
-  const copiedLabel = root.getAttribute('data-copied-label') || '✓';
-  document.querySelectorAll('[data-copy]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const text = btn.getAttribute('data-copy');
-      if (!text) return;
-      try {
-        await navigator.clipboard.writeText(text);
-        const orig = btn.textContent;
-        btn.textContent = copiedLabel;
-        setTimeout(() => {
-          btn.textContent = orig;
-        }, 1600);
-      } catch {
-        // Fallback for older browsers or non-HTTPS local preview
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
-        const orig = btn.textContent;
-        btn.textContent = copiedLabel;
-        setTimeout(() => {
-          btn.textContent = orig;
-        }, 1600);
-      }
+    ['mouseleave', 'focusout'].forEach((type) => {
+      demoRoot.addEventListener(type, () => { demoPaused = false; });
     });
-  });
+    demoTimer = setInterval(() => {
+      if (demoPaused || document.hidden) return;
+      demoIndex = (demoIndex + 1) % demoOrder.length;
+      setDemoState(demoOrder[demoIndex]);
+    }, 4200);
+  }
 
   /* ---------- Scroll Spy for Navigation ---------- */
   const sections = document.querySelectorAll('main section[id]');
