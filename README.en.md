@@ -132,6 +132,7 @@ No. Only the `https://gemini.google.com/` web app is supported at the moment.
 - For questions about using it, ask in the [Discord community](https://discord.gg/yEpS7vSJtv).
 - If you find a bug, open a [GitHub Issue](https://github.com/ivantw829/gemini-queue/issues) with your Chrome version and steps to reproduce. If you can, turn on the debug log in the options page, reproduce the problem, then click "Copy log" and attach the result (the log contains no message content or file names).
 - If you use Claude, see the sister project [Claude Queue](https://github.com/ivantw829/claude-queue).
+- If you use ChatGPT, see the sister project [ChatGPT Queue](https://github.com/ivantw829/chatgpt-queue) (preview, not yet verified against a real limit).
 
 ---
 

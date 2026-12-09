@@ -132,6 +132,7 @@ Chrome 关闭时无法执行定时任务。下次打开 Chrome 会自动重建�
 - 使用上的问题，欢迎到 [Discord 讨论群](https://discord.gg/yEpS7vSJtv)提问。
 - 发现问题请开 [GitHub Issue](https://github.com/ivantw829/gemini-queue/issues)，说明 Chrome 版本与复现步骤。可以的话，先在设置页开启 debug log、复现问题，再点击“复制日志”附上（日志不含消息内容与文件名）。
 - 如果你用的是 Claude，可以看姊妹项目 [Claude Queue](https://github.com/ivantw829/claude-queue)。
+- 如果你用的是 ChatGPT，可以看姊妹项目 [ChatGPT Queue](https://github.com/ivantw829/chatgpt-queue)（预览版，尚未在实际碰到上限时验证）。
 
 ---
 

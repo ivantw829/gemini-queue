@@ -132,6 +132,7 @@ Chrome を閉じているあいだは、スケジュールを実行できませ�
 - 使い方についての質問は、[Discord コミュニティ](https://discord.gg/yEpS7vSJtv)でどうぞ。
 - 不具合を見つけたら、Chrome のバージョンと再現手順を添えて [GitHub Issue](https://github.com/ivantw829/gemini-queue/issues) を作成してください。可能であれば、設定ページでデバッグログをオンにして問題を再現し、「ログをコピー」の内容を添付してください（ログにメッセージの内容やファイル名は含まれません）。
 - Claude をお使いの方は、姉妹プロジェクトの [Claude Queue](https://github.com/ivantw829/claude-queue) をご覧ください。
+- ChatGPT をお使いの方は、姉妹プロジェクトの [ChatGPT Queue](https://github.com/ivantw829/chatgpt-queue) をご覧ください（プレビュー版で、実際の上限ではまだ検証されていません）。
 
 ---
 

@@ -132,6 +132,7 @@ Chrome 關閉時無法執行排程。下次打開 Chrome 會自動重建排程�
 - 使用上的問題，歡迎到 [Discord 討論群組](https://discord.gg/yEpS7vSJtv)發問。
 - 發現問題請開 [GitHub Issue](https://github.com/ivantw829/gemini-queue/issues)，說明 Chrome 版本與重現步驟。可以的話，先在設定頁開啟 debug log、重現問題，再按「複製 log」附上（log 不含訊息內容與檔名）。
 - 如果你用的是 Claude，可以看姊妹專案 [Claude Queue](https://github.com/ivantw829/claude-queue)。
+- 如果你用的是 ChatGPT，可以看姊妹專案 [ChatGPT Queue](https://github.com/ivantw829/chatgpt-queue)（預覽版，尚未在實際碰到上限時驗證）。
 
 ---
 
