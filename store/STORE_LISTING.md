@@ -9,7 +9,7 @@
 | 名稱 | Gemini Queue |
 | 類別 (Category) | Productivity（生產力工具） |
 | 語言 (Language) | 繁體中文、简体中文、日本語、English（預設） |
-| 版本 | 0.1.1（照 `manifest.json`） |
+| 版本 | 0.2.0（照 `manifest.json`） |
 
 ## 2. 單一用途說明（Single purpose）
 
