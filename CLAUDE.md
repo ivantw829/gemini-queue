@@ -1,45 +1,72 @@
-# CLAUDE.md / 開發指引
+# CLAUDE.md
 
-本文件提供在此專案工作的 AI 開發助手（Claude Code / Gemini / Antigravity）架構與維護指引。
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## 專案定位
 
-**Gemini Queue**：給 `https://gemini.google.com/*` 使用的 Chrome MV3 擴充功能，純 JavaScript（零依賴、不需建置），改編自原專案 Claude Queue。當 Gemini 的 5 小時算力循環或每週額度達上限時，攔截送出的訊息（含本機附件），存入本機佇列，並在額度重置後協助還原或自動送出。
+**Gemini Queue**：給 `https://gemini.google.com/*` 使用的 Chrome MV3 擴充功能，純 JavaScript（零依賴、不需建置），改編自原專案 Claude Queue。當 Gemini 的 5 小時算力循環或每週額度達上限時，攔截送出的訊息（含本機附件），存入本機佇列，並在額度重置後協助還原或自動送出。另有選用的「自動重設」：工作階段歸零後自動在專用對話送一則短訊息，讓下一個 5 小時視窗立刻開始計時。
 
 介面支援繁體中文（`_locales/zh_TW`，文字基準）、简体中文（`zh_CN`）、日本語（`ja`）、English（`en`，`manifest.json` 的 `default_locale`），依 Chrome 介面語言自動切換。請以繁體中文與使用者溝通。
+
+`HANDOFF.md` 已列入 .gitignore，是原專案 Claude Queue 的舊交接紀錄（命名空間 `CQ`、claude.ai），內容已過時，不要當作目前架構的依據。
 
 ## 常用指令
 
 ```bash
-node --test test/                                   # 執行全部單元與 service worker 測試
-node --test --test-name-pattern="Gemini" test/      # 執行特定測試
+node --test test/                                          # 執行全部測試
+node --test test/sw.test.js                                # 只跑單一檔案
+node --test --test-name-pattern="Gemini URL routing" test/ # 依測試名稱篩選
 for f in $(find src -name '*.js'); do node --check "$f"; done   # JS 語法檢查
-python3 -m http.server 8765                         # 開啟 http://localhost:8765/test/harness/index.html 跑模擬頁面測試
+python3 -m http.server 8765   # 再開 http://localhost:8765/test/harness/index.html 跑模擬頁面測試
 ```
 
-- `test/sw.test.js` 與 `test/helpers/sw-env.js` 使用 Node `vm` 載入真正的 `service-worker.js` 與記憶體 `chrome.*` stub。
-- `test/gemini-adapt.test.js` 測試 Gemini 多帳號 `/u/<n>`、`/app`、`/gem` 路由、中英文上限提示與日期時間解析，以及 DOM-first 快照與可擴充 Provider。
-- `test/harness/index.html` 模擬 `gemini.google.com` 的 DOM（`<input-area-v2>`、`<rich-textarea><div class="ql-editor">`、`<user-query>`、`<uploader-file-preview>`、`<bard-mode-switcher>`），載入真正的 content scripts 跑完所有端對端情境。
+沒有建置步驟與 linter。要在 Chrome 實測時，到 `chrome://extensions` 用「載入未封裝項目」選擇專案根目錄，手動測試清單在 `TESTING.md`（設定頁的「模擬用量已滿」開關不必真的用完額度）。
+
+- 測試用 Node `vm` 載入真正的原始碼，再搭配記憶體版的 `chrome.*` stub（`test/helpers/sw-env.js`）。`chrome.i18n.getMessage` 的 stub 讀的是 `_locales/zh_TW`，所以斷言訊息內容時要用繁中字串。
+- `test/gemini-adapt.test.js` 涵蓋路由、`/usage` 頁面解析、多語系上限提示與時間解析，以及各語系 `messages.json` 的鍵值與佔位符一致性。
+- `test/harness/index.html` 模擬 Gemini 的 DOM（`<input-area-v2>`、`<rich-textarea><div class="ql-editor">`、`<user-query>`、`<uploader-file-preview>`、`<bard-mode-switcher>`），並依序載入真正的 content scripts 跑端對端情境。
 
 ## 架構重點
 
-- **共用命名空間 `globalThis.GQ`**：所有模組都是 classic script，掛在 `GQ` 下（`GQ.STORAGE_KEYS`、`GQ.MSG`、`GQ.settings`、`GQ.t`…）。Service worker 以 `importScripts` 載入，popup/options 以 `<script>` 載入，content scripts 嚴格依 `manifest.json` 順序載入。
-- **Service worker 是佇列的唯一寫入者**：所有異動透過 `src/background/service-worker.js` 的 `handlers` 與 `locked()` mutex 序列化處理。
-- **防重複送出核心不變量**：送出前必須取得 `QUEUE_CLAIM` token、已送出 ID 寫入 `sentIds`、`pendingRestore` 只能領取一次、自動模式絕不在非目標對話送出、`uncertain` 狀態標為失敗絕不自動重試。
-- **Gemini 路由處理（`src/shared/text.js`）**：
-  - `conversationKey(url)` 保留 `/u/<index>` 以區隔不同 Google 帳號。
-  - `isNewChatUrl(url)` 去除選用的 `/u/<index>` 後，將 `/`、`/app`、`/gem/<gemId>` 視為新對話起點；`/app/<chatId>` 與 `/gem/<gemId>/<chatId>` 視為既有對話。
-- **DOM 優先用量偵測（`src/content/usage.js`）**：
-  - 預設不發送網路請求（`hasUsageProvider() === false`），掃描 `selectors.limitBanner` 解析上限提示與重置時間；未見上限提示時回傳 `{ source: 'dom', full: null, error: null }`。
-  - 預留 `GQ.usage.setUsageProvider(fn)` 與 `parseUsageResponse(json)`，日後確認內部 RPC 或用量查詢方式後可直接接上百分比條與自動重設。
-- **編輯器與選擇器（`src/content/selectors.js`、`src/content/editor.js`）**：
-  - 針對 `rich-textarea .ql-editor`（Quill）處理 `.ql-blank` 與 `<p><br></p>`，每次變更後觸發 bubbling `input` 事件同步 Angular 狀態。
-  - Gemini 生成回應時可能把 `.send-button` 加上 `.stop` class 或改 `aria-label="Stop response"`，`selectors.isStopButtonElement()` 會在尋找送出鈕時排除停止狀態。
+- **共用命名空間 `globalThis.GQ`**：所有模組都是 classic script，掛在 `GQ` 下（`GQ.STORAGE_KEYS`、`GQ.MSG`、`GQ.TIMING`、`GQ.settings`、`GQ.t`…）。Service worker 以 `importScripts` 載入，popup/options 以 `<script>` 載入，content scripts 嚴格依 `manifest.json` 的順序載入，後面的模組依賴前面的模組。新增模組時要同時更新 manifest、需要載入它的 HTML，以及 `test/harness/index.html`。
+- **訊息類型集中在 `src/shared/constants.js` 的 `MSG`**：content、popup 與 service worker 之間都透過 `chrome.runtime.sendMessage` 溝通。
+- **Service worker 是佇列的唯一寫入者**：所有異動都經過 `src/background/service-worker.js` 的 `handlers`，並用 `locked()` mutex 序列化。附件存在 service worker 的 IndexedDB（`src/background/filestore.js`，`gq-files`）。
+- **防重複送出的核心不變量**：
+  - 送出前必須取得 `QUEUE_CLAIM` token。
+  - 已送出的 ID 要寫入 `sentIds`。
+  - `pendingRestore` 只能被領取一次。
+  - 自動模式絕不在非目標對話送出。
+  - `uncertain` 狀態要標為失敗，絕不自動重試。
+- **送出流程**：`interceptor.js` 在 capture 階段攔截 Enter 與送出鈕（只處理 `isTrusted`），排入佇列。重置後由 service worker 開啟原對話，`restore.js` 領取 `pendingRestore`，用 `editor.js` 填入並附回附件，最後由 `sender.js` 點擊真實送出鈕並確認 `user-query` 氣泡出現。
+- **用量偵測（雙軌）**：
+  1. **`/usage` 頁面擷取**：content script 送 `USAGE_FETCH_PAGE` 給 service worker。它會先找同帳號已開著的 `/usage` 分頁；找不到就開一個 `active: false` 的暫時分頁，讀完後關閉（`runUsagePageProbe`）。實際解析由 `usage.js` 的 `parseUsagePageText()` 與 `parseUsageCardSlice()` 處理。
+  2. **聊天頁上限橫幅**：`detectLimitFromDom()` 只掃 `selectors.limitBanner` 範圍內的短文字，並排除輸入框與訊息氣泡，再用 `LIMIT_PATTERNS` 與 `parseResetTimeFromText()` 判斷。
+  - `setUsageProvider(fn)` 與 `parseUsageResponse()` 是給測試或自訂資料來源注入用的。
+- **自動重設（keepalive）**：判斷邏輯在 `src/shared/session.js`，只看 `/usage` 或模擬的結構化資料（`hasApiData`），不看頁面橫幅，避免過期提示讓它卡住。沒有資料時回報 `no-usage-data`，不會盲目送出。模型與思考程度的切換在 `src/content/model.js`，以操作頁面選單完成，失敗時照樣用目前模型送出。
+- **Gemini 路由（`src/shared/text.js`）**：
+  - `conversationKey(url)` 保留 `/u/<index>`，以區隔不同 Google 帳號。
+  - `isNewChatUrl(url)` 會先去掉選用的 `/u/<index>`，再把 `/`、`/app`、`/gem/<gemId>` 視為新對話起點；`/app/<chatId>` 與 `/gem/<gemId>/<chatId>` 則是既有對話。
+  - 在新對話連續排入的多則訊息屬於同一群組：第一則送出、取得 `/app/<id>` 後，其餘訊息會重新綁定到該對話。
+- **編輯器與選擇器**：
+  - 所有 DOM 選擇器都集中在 `src/content/selectors.js`，每項都有多個備援；改版時把新選擇器加在清單最前面（README「gemini.google.com 改版時最容易壞的地方」有症狀對照表）。
+  - 輸入框是 `rich-textarea .ql-editor`（Quill）。`editor.js` 會處理 `.ql-blank` 與 `<p><br></p>`，每次變更後觸發 bubbling `input` 事件，讓 Angular 同步狀態。
+  - Gemini 生成回應時，同一個 `.send-button` 可能變成停止鈕（`.stop` class 或 `aria-label` 改成「停止」），所以 `isStopButtonElement()` 會在找送出鈕時排除這個狀態。
+- **新版本檢查**：service worker 每天讀一次 GitHub `main` 上的 `manifest.json`（`src/shared/version.js` 的 `MANIFEST_URL`）比較版本號；從商店安裝時略過。因此推送到 `main` 的 `manifest.json` 版本號就是對使用者發布的版本。
+
+## 發版
+
+推送會影響擴充功能行為的改動時，要同步升版號（修 bug 升 patch，新功能升 minor），三處要一致：
+
+- `manifest.json` 的 `version`
+- `docs/index.html` 的 `softwareVersion` 與 `version-tag`
+- `store/STORE_LISTING.md` 的版本列
+
+升版另開一個「Release x.y.z」commit。`docs/` 是 GitHub Pages 官網，推送到 `main` 且改到 `docs/**` 時，會由 `.github/workflows/pages.yml` 自動部署。
 
 ## 設計約束
 
-- 最小權限：`storage`、`alarms`、`notifications`，host 權限僅 `https://gemini.google.com/*`。
-- 絕不偽造或重放 `gemini.google.com` 的內部聊天請求；一律透過填入編輯器並點擊真實送出按鈕完成。
+- 最小權限：只有 `storage`、`alarms`、`notifications`，host 權限僅 `https://gemini.google.com/*`。不新增權限，也不新增外部依賴。
+- 絕不偽造或重放 `gemini.google.com` 的內部聊天請求，一律透過填入編輯器並點擊真實送出按鈕完成。
 - Debug log 嚴禁記錄訊息內文或附件檔名。
-- 所有新增介面文字必須同時加入 `_locales/` 下四個語系的 `messages.json`（使用 `{placeholder}` 具名佔位符）；`test/gemini-adapt.test.js` 會檢查各語系鍵值與佔位符一致。
-- 頁面偵測（選擇器 aria-label、上限提示、`/usage` 與時間解析）需同時涵蓋英文、繁中、簡中、日文，因為 Gemini 介面語言跟隨 Google 帳號而非 Chrome。
+- 所有新增介面文字必須同時加入 `_locales/` 下四個語系的 `messages.json`，並使用 `{placeholder}` 具名佔位符（由 `src/shared/i18n.js` 自行替換，不用 chrome.i18n 的 `$` 語法）。HTML 用 `data-i18n`、`data-i18n-title`、`data-i18n-placeholder` 標註。
+- 頁面偵測（選擇器的 aria-label、上限提示、`/usage` 與時間解析）需同時涵蓋英文、繁中、簡中、日文，因為 Gemini 的介面語言跟隨 Google 帳號，而不是 Chrome。
