@@ -6,13 +6,13 @@
 
 **Gemini 用量滿了，訊息先幫你排隊，額度恢復後再送出。**
 
+**繁體中文** ・ [简体中文](README.zh-CN.md) ・ [English](README.en.md) ・ [日本語](README.ja.md)
+
 [![Chrome 線上應用程式商店](https://img.shields.io/chrome-web-store/v/migfemmibpedmkkgdjbekjeeiohpcnei?label=Chrome%20%E5%95%86%E5%BA%97&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb)
 [![測試](https://github.com/ivantw829/gemini-queue/actions/workflows/test.yml/badge.svg)](https://github.com/ivantw829/gemini-queue/actions/workflows/test.yml)
 [![授權：MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 [**安裝到 Chrome**](https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb) ・ [官方網站與新手教學](https://ivantw829.github.io/gemini-queue/) ・ [Discord 討論群組](https://discord.gg/yEpS7vSJtv)
-
-官方網站：[繁體中文](https://ivantw829.github.io/gemini-queue/) ・ [简体中文](https://ivantw829.github.io/gemini-queue/zh-CN/) ・ [English](https://ivantw829.github.io/gemini-queue/en/) ・ [日本語](https://ivantw829.github.io/gemini-queue/ja/)
 
 <img src="docs/og-image.jpg" width="720" alt="Gemini Queue：用量滿了，訊息先排隊">
 

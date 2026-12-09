@@ -1,0 +1,344 @@
+<div align="center">
+
+<img src="icons/icon128.png" width="96" height="96" alt="Gemini Queue icon">
+
+# Gemini Queue
+
+**Hit your Gemini limit? Your message waits in a queue and goes out once your quota is back.**
+
+[繁體中文](README.md) ・ [简体中文](README.zh-CN.md) ・ **English** ・ [日本語](README.ja.md)
+
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/migfemmibpedmkkgdjbekjeeiohpcnei?label=Chrome%20Web%20Store&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb)
+[![Tests](https://github.com/ivantw829/gemini-queue/actions/workflows/test.yml/badge.svg)](https://github.com/ivantw829/gemini-queue/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+[**Add to Chrome**](https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb) ・ [Website and getting-started guide](https://ivantw829.github.io/gemini-queue/en/) ・ [Discord community](https://discord.gg/yEpS7vSJtv)
+
+<img src="docs/og-image-en.jpg" width="720" alt="Gemini Queue: when your limit is reached, your message waits in a queue">
+
+</div>
+
+> Gemini Queue is an **unofficial**, community-built open-source project. It is not affiliated with, partnered with, or endorsed by Google. "Gemini" is a trademark of Google LLC and is used here only to describe the website this tool works with.
+
+## What is it?
+
+You finish typing a long message in Gemini, attach a few files, press send, and only then find out you have hit your usage limit. Usually all you can do is copy the text somewhere else, remember what time to come back, then find the conversation again, re-upload the files and paste everything back in.
+
+Gemini Queue is a Chrome extension that takes care of all that:
+
+1. **Limit reached? Press send as usual.** Your message and attachments are saved to a queue on your own computer, along with which conversation they belong to.
+2. **You get notified when your quota is back.** The extension confirms the quota has really reset before it sends a desktop notification.
+3. **One click takes you back to the conversation.** The text and attachments are filled back into the input box, and you press send.
+
+While you still have quota left, it intercepts nothing. It behaves as if it were not installed.
+
+## Features
+
+- **Messages are never lost.** The input box is cleared only after the message has been saved. If any step fails, the message stays in the queue, and you can copy its text directly.
+- **Attachments queue too.** Images, PDFs and other files you pick, drag in or paste from your computer are saved with the text, added back after the reset, and sent only once they have finished uploading.
+- **Usage at a glance.** Click the toolbar icon to see the percentage and reset time for "Current usage (5 hours)" and "Weekly limit".
+- **You decide when to send.** By default you get a notification and a confirmation; nothing is sent on its own. If you want it fully automatic, turn on "Auto-send after reset" in the options page.
+- **Auto reset (optional).** When the 5-hour session resets to zero, the extension sends a short message so the next session starts counting down right away. You can wake up and use two sessions back to back.
+- **Multiple accounts and Gems.** Conversations and usage for different Google accounts are handled separately, so nothing is sent from the wrong account.
+- **No duplicate sends.** Multiple tabs, sending the message yourself first, closing the tab mid-send: all of these cases are guarded.
+- **Four interface languages.** Traditional Chinese, Simplified Chinese, English and Japanese, following Chrome's interface language.
+
+## Install
+
+1. Go to the **[Gemini Queue page on the Chrome Web Store](https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb)** and click "Add to Chrome".
+2. Pin Gemini Queue to the toolbar (puzzle icon 🧩 → pin 📌).
+3. **Reload any Gemini tabs that are already open** so the extension can start working in them.
+
+Chrome updates the extension automatically when a new version is released.
+
+If this is your first time, see the [getting-started guide on the website](https://ivantw829.github.io/gemini-queue/en/). It has step-by-step instructions, a bedtime checklist for auto reset, and troubleshooting.
+
+## How to use it
+
+### Day to day
+
+Nothing to do. Click the toolbar icon whenever you want to check your usage.
+
+### When your limit is reached
+
+Type your message, add attachments, and press Enter or the send button as usual. The extension intercepts the send, saves the message to the queue, and shows this at the bottom of the page:
+
+> Usage limit reached. Message queued; expected reset at HH:MM
+
+If the reset time is an estimate, "(estimated time)" is added. The number on the toolbar icon is the number of queued messages: blue means waiting, green means ready to send, red means a message failed to send.
+
+### After your quota resets
+
+You get a desktop notification, "Gemini quota has reset". Clicking it opens the original conversation, fills the text and attachments back into the input box, and shows a confirmation bar at the bottom of the page:
+
+| Option | What happens |
+|---|---|
+| **Send** | Sends the message, and removes it from the queue only after it appears in the conversation |
+| **Cancel** | Removes it from the queue and leaves the text in the input box for you to handle |
+| **Keep in queue** | Clears the input box and keeps the message in the queue so you can try again later |
+
+If several messages are queued for the same conversation, the next one is handled after Gemini finishes responding.
+
+### Managing the queue
+
+Click the toolbar icon to see the queue. Each message can be **edited**, **tried now** (opens the original conversation and restores it) or **deleted**. The ⚙ in the top right opens the options page, where you can adjust notifications, how often usage is refreshed, auto-send and auto reset.
+
+### Auto reset (optional, off by default)
+
+After Gemini's 5-hour quota resets to zero, a new 5-hour session starts only when you **send your next message**. If the session ends while you are asleep, usage sits at 0% until you wake up and send something.
+
+With "Auto reset" on, the extension sends a short message in a dedicated conversation when the session resets (`Hello World!` by default, after switching to the model that uses the least quota), so the next session starts counting down immediately. For example, if it sends at 3 a.m. and you get up at 7 a.m., that session resets at 8 a.m. You can use it for an hour, then move straight into a full new session at 8.
+
+Before you turn it on:
+
+- Chrome must be open, the computer must not go to sleep, and you must stay signed in to Gemini.
+- The Chrome window is brought to the front when the message is sent, during the day too.
+- After 3 failures in a row it pauses itself and notifies you.
+
+## Privacy and security
+
+- **Your data stays on your computer.** Queued text and attachments are stored in your own Chrome and removed when the message is sent or deleted. This project has no server and uploads nothing.
+- **Very few permissions.** It runs only on `gemini.google.com` and asks for three permissions: storage, alarms and notifications.
+- **It does not get around usage limits.** It only **delays** sending. Messages are sent through the input box and send button on the page, exactly as if you came back later and did it yourself.
+- **The code is fully open.** It is released under the MIT license, so anyone can check what it does.
+
+See the [privacy policy](PRIVACY.md) for details.
+
+## FAQ
+
+**Does this make me use more quota, or get around Google's limits?**
+No. It only saves your message when you are blocked, then sends it through the page's send button once your quota is back. It is the same as coming back later and pasting it in yourself.
+
+**Where are my messages and attachments sent?**
+Nowhere. Queued text is stored only in your own Chrome's `chrome.storage.local`, and attachments are stored in the extension's own local IndexedDB (`gq-files`). Both are removed when the message is sent or deleted. See [PRIVACY.md](PRIVACY.md).
+
+**Why do I sometimes see a `gemini.google.com/usage` tab flash in the background and close again?**
+Gemini's usage page cannot be read through an embedded frame, so the extension opens a `/usage` tab in the background without taking focus, reads the latest percentages (about 1–2 seconds), and closes it right away. If you would rather not see tabs open and close, increase "Usage polling interval" in the options page (up to 30 minutes), or pin a `/usage` tab in your browser yourself and the extension will use that tab.
+
+**Can I send image or PDF attachments?**
+Yes. Files you pick, drag in or paste from the clipboard are queued with the text. Google Drive attachments cannot be saved; when one is present you are told, and the message is handled as usual. The limit is 30MB per file and 20 files per message.
+
+**Does it support multiple Google accounts or Gems?**
+Yes. The account path (`/u/0`, `/u/1`…) and the Gem are kept when a message is queued, and usage is looked up for the same account, so nothing is sent from the wrong account or read from the wrong quota.
+
+**What happens when the computer sleeps or Chrome is closed?**
+Scheduled checks cannot run while Chrome is closed. The schedule is rebuilt the next time Chrome opens; if the reset time has already passed, it checks right away and notifies you.
+
+**Does it support the Gemini mobile app or Google AI Studio?**
+No. Only the `https://gemini.google.com/` web app is supported at the moment.
+
+## Getting help
+
+- For questions about using it, ask in the [Discord community](https://discord.gg/yEpS7vSJtv).
+- If you find a bug, open a [GitHub Issue](https://github.com/ivantw829/gemini-queue/issues) with your Chrome version and steps to reproduce. If you can, turn on the debug log in the options page, reproduce the problem, then click "Copy log" and attach the result (the log contains no message content or file names).
+- If you use Claude, see the sister project [Claude Queue](https://github.com/ivantw829/claude-queue).
+
+---
+
+# Technical documentation
+
+The rest of this page is for people who want to understand how it works, help fix it, or contribute. You do not need it for everyday use.
+
+## Design principles
+
+- Manifest V3, plain JavaScript, **zero dependencies, no build step**
+- Runs only on `https://gemini.google.com/*`; the only permissions are `storage`, `alarms` and `notifications`
+- No server of its own, no data uploaded, no remote code loaded. The only outside connection is a once-a-day read of the version number in `manifest.json` on GitHub (no parameters or cookies, can be turned off, and never made by the store version)
+- Never replays or forges `gemini.google.com`'s internal requests: messages are always sent through the input box and send button on the page, exactly as the user would
+- Does not get around any usage limit; it only delays sending
+- DOM selectors and usage parsing each live in a single file, so fixes after a Gemini redesign are easy; a missing element is reported clearly
+
+## Overall flow
+
+```
+You press send ──► Limit detected ──► Saved to queue (with conversation URL and attachments) ──► Input box cleared
+                                                    │
+        Reset time arrives ◄────────────────────────┘
+                │
+                ▼
+  Reset confirmed via /usage ──► Desktop notification ──► You click it ──► Original conversation opens, attachments and text restored
+                                                                │
+                                                                ▼
+                                                  You press "Send" (or auto-send is on)
+```
+
+When a message is queued:
+
+1. After the send is intercepted, usage is checked once more to confirm the limit is really reached. Then the text, attachments, conversation URL and reset time are saved to the queue
+2. The input box is cleared **only after the save succeeds** (attachments are removed from the input area too)
+3. If the reset time is an estimate or cannot be parsed (default: 5 hours later), the message adds "(estimated time)"
+
+After the quota resets:
+
+1. At the reset time (plus a 30-second buffer), the reset is confirmed through `/usage`. If the quota has not reset yet, it retries every 2 minutes, up to 10 times
+2. A desktop notification is sent. Clicking it opens (or switches to) the original conversation tab, and the attachments and text are filled back into the input box
+3. With "Auto-send after reset (no confirmation)" on, the tab is opened and filled automatically at reset, and the message is sent after a 3-second countdown (a confirmation dialog appears before this setting is turned on)
+4. If several messages are queued for the same conversation, the next one is restored after Gemini finishes generating its response (the stop button disappears)
+
+## Usage detection
+
+Files: `src/content/usage.js`, `src/background/service-worker.js`
+
+`gemini.google.com` sets `X-Frame-Options` to `DENY`, and usage data is loaded dynamically by the Angular front end. The extension therefore uses two tracks: **silent background reads of `/usage`, with the chat page's limit banner as a fallback**.
+
+1. **Reading `https://gemini.google.com/usage` automatically:**
+   - If a `/usage` tab is already open: the rendered "Current usage" and "Weekly limit" cards are read directly (a background tab is reloaded once to get the latest percentages; the user's own tab is never closed).
+   - If no `/usage` tab is open: the service worker, under a single-flight lock, creates an inactive tab in the background (`active: false`, never taking focus, and keeping multi-account paths such as `/u/0` and `/u/1`). Once Angular has rendered the percentages and reset times (about 1–2 seconds), it reads them and closes the temporary tab.
+   - A 5-hour window boundary guard is built in: if the reset time has only just passed (for example, reading a just-expired "1:07 PM" at 13:08), a day is not wrongly added to make it tomorrow.
+2. **DOM limit banner fallback:** on the chat page, specific notice areas (short-text elements such as `rate-limit-banner`, `message-banner` and `role=alert/status`, excluding the input box and message bubbles) are also scanned for limit notices (in English, Traditional Chinese, Simplified Chinese and Japanese). This catches the case where a single model hits its own limit.
+
+Usage is polled every 2 minutes by default, and multiple tabs share one result.
+
+## Interception and attachments
+
+Files: `src/content/interceptor.js`, `src/content/attachments.js`
+
+- Listens on `window` in the capture phase for `keydown` (Enter, excluding Shift+Enter and Enter used to confirm IME composition), `click` (send button) and `pointerdown` on a disabled send button. Only real user events (`isTrusted`) are handled
+- While Gemini is generating a response, `.send-button` may turn into a stop button (`.stop` / `Stop` / `停止`). `selectors.js` excludes the stop state to avoid triggering it by mistake
+- With attachments:
+  - The `File` is recorded at the moment a file is picked, dropped or pasted, and matched against the attachment preview cards in the input area when the message is queued
+  - Attachments that cannot be matched (for example Google Drive files, or files added before the extension loaded) → the user is told and the send goes through as usual, rather than risk queuing a message with missing files
+  - Limits: 30MB per file, 20 files per message, 300MB for the whole queue. Files are stored through the service worker in the extension's own IndexedDB (`gq-files`) and garbage-collected when the message is sent or deleted
+
+## Filling the input box
+
+File: `src/content/editor.js`
+
+The input box on `gemini.google.com` is a Quill rich-text editor (`.ql-editor[contenteditable="true"]`) inside `rich-textarea`. These methods are tried in order, each verified by reading the content back:
+
+1. **`document.execCommand('insertText')` plus a bubbling `input` event**: lets Quill and the surrounding Angular code update the content and enable the send button
+2. **Line-by-line `insertText` + `insertParagraph`**: handles multi-line paragraphs
+3. **A synthetic `paste` event** (`ClipboardEvent` + `DataTransfer`, up to 2,000 characters)
+4. **Last resort**: if everything fails, the confirmation bar offers "Copy text", and the message stays in the queue so it is never lost
+
+## Auto reset
+
+Files: `src/shared/session.js`, `src/content/model.js`
+
+1. When the session ends (plus a 90-second buffer), `/usage` is used to confirm that current usage is back to zero and the weekly limit is not reached
+2. A **dedicated conversation** is opened (a new conversation is created the first time and its URL is remembered; the same one is used from then on, and a new one is created if it is deleted). The short message is filled in (`Hello World!` by default, editable in the options page) and sent after a 3-second countdown
+3. Before sending, the model menu in the dedicated conversation is switched to the configured model and thinking level (default **4 Hydrogen / Low**, fast and using the least quota. Locked models marked with 🔒, such as `4 Carbon` on the Pro plan, are avoided so the upgrade dialog is never triggered. The very first message in a newly created dedicated conversation is sent with the current model; switching starts after that)
+4. The next 5-hour session starts counting down immediately
+
+Other behavior:
+
+- The computer must not sleep (on macOS, run `caffeinate -i` in Terminal or adjust the Battery / Energy settings)
+- If a queued message is currently being auto-sent, no separate message is sent. After 3 failures in a row it pauses itself and sends a notification
+- Options: message text, model (`4 Hydrogen` / `Auto` / `4 Neon` / `4 Carbon` / `Don't switch`) and thinking level (`Low` / `Medium` / `High` / `Don't change`)
+
+## Other options
+
+- Desktop notifications on/off, usage polling interval, automatic new-version check on/off
+- Debug log on/off with view / copy / clear, simulate "limit reached" (for testing, see [TESTING.md](TESTING.md)), clear all data
+- The popup also shows the countdown to reset and the data source; deleting a queue item takes a two-step confirmation
+
+## Edge cases
+
+| Situation | How it is handled |
+|---|---|
+| Tab closed (while waiting) | No effect; a new tab is opened at reset |
+| Tab closed during sending | Marked `failed` ("please check whether it was sent") and **never retried automatically** |
+| Browser restart, lost alarm | `onStartup` and every service worker wake-up rebuild the schedule from the queue and clean up leftover temporary tabs |
+| Multiple Gemini tabs / multiple Google accounts | The usage snapshot is shared; `/u/0` and `/u/1` conversation URLs are kept strictly apart, so nothing is sent across accounts; claim tokens are mutually exclusive to prevent duplicates |
+| Original conversation deleted / URL changed | Manual mode asks "Send in the current conversation instead?"; auto mode tries reopening once, and stops and notifies if it still does not match |
+| Several messages queued in a row in a new `/app` conversation | Once the first one is sent and `/app/<id>` exists, the other messages in the group are rebound to it and sent into the same conversation in order |
+| You already sent the same content by hand | Detected and removed from the queue; on restore, you are also asked first if the same text is among the last 3 messages in the conversation |
+| The input box already holds a draft | Manual mode asks whether to overwrite it; auto mode first saves the draft to the queue (marked "Draft", never auto-sent), then overwrites |
+
+Supported URL forms: `/app/<id>`, Google multi-account paths `/u/0/app/...` and `/u/1/app/...` (matched to the same account's `/u/<n>/usage`), and `/gem/<id>`.
+
+## What usually breaks when gemini.google.com changes
+
+| Symptom | Cause | File to change |
+|---|---|---|
+| The popup shows "Failed to read /usage", or percentages stay at `--` | The heading text on `gemini.google.com/usage` ("Current usage / Weekly limit") or the percentage format changed | `src/content/usage.js`: `parseUsagePageText()`, `parseUsageCardSlice()` |
+| The limit is reached but nothing is intercepted (when `/usage` is not full but a specific model is blocked) | The position or wording of the chat page's limit banner changed | `limitBanner` in `src/content/selectors.js`; `LIMIT_PATTERNS` in `src/content/usage.js` |
+| The page reports that a page element (`editor` / `sendButton` / `userMessage`) cannot be found | The DOM structure or aria-label changed | `src/content/selectors.js`: add the new selector at the front of the matching list |
+| Restore shows "Couldn't fill the input box automatically" | The editor is no longer Quill `.ql-editor`, or its event handling changed | `fill()` / `getText()` in `src/content/editor.js` |
+| A message is marked "Failed" after sending, although it was sent | The user message bubble selector changed (no longer `user-query`) | `userMessage` in `src/content/selectors.js` |
+| With attachments, a notice about attachments that can't be saved appears, or attachments are not removed after queuing | The attachment preview card or remove button selector changed | `attachmentItem`, `attachmentRemove` in `src/content/selectors.js` |
+| On restore, attachments cannot be added back or the upload times out | The `<input type="file">` or uploading-indicator selector changed | `fileInput`, `attachmentUploading` in `src/content/selectors.js` |
+| "Last check" in the options page shows "Model switch failed" | The model menu button or option names (such as `4 Hydrogen` / thinking level) changed | `modelSelector` in `src/content/selectors.js`; `src/content/model.js` |
+
+## Project structure
+
+```
+manifest.json
+_locales/
+  zh_TW/messages.json        Traditional Chinese (the baseline for all interface text)
+  zh_CN/messages.json        Simplified Chinese
+  ja/messages.json           Japanese
+  en/messages.json           English (default_locale; unsupported languages fall back to English)
+icons/                       16/32/48/128 px original blue-purple queue icon
+src/
+  shared/                    Shared by the service worker, content scripts, popup and options (globalThis.GQ)
+    constants.js             Storage keys, states, timing constants, message types
+    i18n.js                  t(), applyI18n(), time formatting
+    settings.js              Setting defaults (including Gemini 4 model options), read/write, sync
+    logger.js                Debug log (ring buffer of 500 entries, prefix [GeminiQueue:*])
+    text.js                  Text matching; URL helpers for multi-account /u/<n>, /app, /gem and /usage
+    session.js               Session and auto reset state logic
+    version.js               Version comparison and the GitHub update-check URL
+  background/
+    service-worker.js        Queue (sole writer), alarms, notifications, background /usage reads, tab coordination
+    filestore.js             Storage for queued attachments (extension-only IndexedDB: gq-files)
+  content/                   Loaded in manifest order
+    selectors.js             ⚠ All Gemini DOM selectors and the stop-button exclusion logic
+    usage.js                 ⚠ /usage page parsing, DOM banner fallback, reset time parsing, simulation
+    editor.js                ⚠ Quill (.ql-editor) read / clear / fill
+    model.js                 ⚠ Model switching for auto reset (Auto / 4 Hydrogen / 4 Neon / 4 Carbon, plus thinking level)
+    attachments.js           ⚠ Capturing local files, matching on queue, adding back on restore
+    ui.js                    In-page notices and confirmation bar (Shadow DOM: <gemini-queue-ui>)
+    sender.js                Talks to the service worker, presses send, confirms the send succeeded
+    interceptor.js           Intercepts Enter and the send button
+    restore.js               Restore flow after reset
+    main.js                  Entry point: usage polling, automatic /usage reporting, SPA navigation detection
+  popup/                     Toolbar popup
+  options/                   Options page
+test/                        Node unit tests and a browser end-to-end mock page (test/harness/index.html)
+docs/                        Website (GitHub Pages, four languages)
+scripts/package.sh           Checks version numbers and builds the zip for the store
+GUIDE.md                     Getting-started guide (Traditional Chinese)
+TESTING.md                   Manual test checklist (Traditional Chinese)
+PRIVACY.md                   Privacy policy (Traditional Chinese and English)
+```
+
+Files marked ⚠ are the ones most likely to be affected by a Gemini redesign.
+
+## Development and testing
+
+There is no build step. To try it in Chrome, open `chrome://extensions`, turn on Developer mode, and use "Load unpacked" to select the project root. The "Simulate "limit reached"" switch in the options page lets you test the whole flow without using up your quota. The manual test checklist is in [TESTING.md](TESTING.md).
+
+Run all tests:
+
+```bash
+node --test test/
+```
+
+Check JavaScript syntax:
+
+```bash
+for f in $(find src -name '*.js'); do node --check "$f"; done
+```
+
+For the end-to-end tests on the mock page, start a local server, then open `http://localhost:8765/test/harness/index.html`:
+
+```bash
+python3 -m http.server 8765
+```
+
+On every push to `main` and every pull request, GitHub Actions runs all tests and the pre-packaging checks.
+
+## Contributing
+
+Contributions of every kind are welcome:
+
+- **Report a problem**: open a [GitHub Issue](https://github.com/ivantw829/gemini-queue/issues) with your Chrome version, steps to reproduce, and the output of "Copy log" from the options page
+- **Fixes after a `gemini.google.com` redesign**: see the [table above](#what-usually-breaks-when-geminigooglecom-changes). Usually only `selectors.js`, `usage.js` or `model.js` needs to change
+- **Translations**: copy `_locales/zh_TW/messages.json` to `_locales/<locale>/messages.json` and translate the `message` fields (keep the `{name}` named placeholders). New interface text must be added to all four locales; the tests check that the keys match
+
+Before opening a pull request, please keep to these rules: zero external dependencies and no build step, no new permissions, no forged chat API requests, interface text in `_locales`, and passing tests in `test/`.
+
+## License
+
+[MIT License](LICENSE). You are free to use, modify and distribute it, as long as the license notice is kept. The software is provided "as is", without warranty of any kind.

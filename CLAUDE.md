@@ -8,6 +8,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 介面支援繁體中文（`_locales/zh_TW`，文字基準）、简体中文（`zh_CN`）、日本語（`ja`）、English（`en`，`manifest.json` 的 `default_locale`），依 Chrome 介面語言自動切換。請以繁體中文與使用者溝通。
 
+README 有四個語系：`README.md`（繁中，內容基準）、`README.zh-CN.md`、`README.en.md`、`README.ja.md`。改內容時四份要同步，引用介面文字時用該語系 `messages.json` 裡的實際字串。
+
 `HANDOFF.md` 已列入 .gitignore，是原專案 Claude Queue 的舊交接紀錄（命名空間 `CQ`、claude.ai），內容已過時，不要當作目前架構的依據。
 
 ## 常用指令
