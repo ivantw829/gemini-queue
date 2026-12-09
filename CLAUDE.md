@@ -18,6 +18,7 @@ node --test test/sw.test.js                                # 只跑單一檔案
 node --test --test-name-pattern="Gemini URL routing" test/ # 依測試名稱篩選
 for f in $(find src -name '*.js'); do node --check "$f"; done   # JS 語法檢查
 python3 -m http.server 8765   # 再開 http://localhost:8765/test/harness/index.html 跑模擬頁面測試
+scripts/package.sh            # 檢查並產生商店用的 dist/gemini-queue-<版本>.zip
 ```
 
 沒有建置步驟與 linter。要在 Chrome 實測時，到 `chrome://extensions` 用「載入未封裝項目」選擇專案根目錄，手動測試清單在 `TESTING.md`（設定頁的「模擬用量已滿」開關不必真的用完額度）。
@@ -61,7 +62,7 @@ python3 -m http.server 8765   # 再開 http://localhost:8765/test/harness/index.
 - `docs/index.html` 的 `softwareVersion` 與 `version-tag`
 - `store/STORE_LISTING.md` 的版本列
 
-升版另開一個「Release x.y.z」commit。`docs/` 是 GitHub Pages 官網，推送到 `main` 且改到 `docs/**` 時，會由 `.github/workflows/pages.yml` 自動部署。
+升版另開一個「Release x.y.z」commit。要上架商店時執行 `scripts/package.sh`，它會先檢查三處版本號是否一致並跑完測試，再打包；上架表單要填的內容在 `store/STORE_LISTING.md`。`docs/` 是 GitHub Pages 官網，推送到 `main` 且改到 `docs/**` 時，會由 `.github/workflows/pages.yml` 自動部署。
 
 ## 設計約束
 

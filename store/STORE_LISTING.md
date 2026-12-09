@@ -1,6 +1,6 @@
 # Chrome Web Store 上架資料（Gemini Queue）
 
-這份文件整理「開發人員主控台」表單需要填的所有文字與數值。最後更新：2026-11-24。
+這份文件整理「開發人員主控台」表單需要填的所有文字與數值。最後更新：2026-12-09。
 
 ## 1. 基本資訊
 
@@ -19,15 +19,14 @@
 
 ## 3. 簡短描述（Short description，上限 132 字元）
 
-**繁體中文**：
-```
-gemini.google.com 用量達上限時保存你要送出的訊息，額度重置後協助你送出。
-```
+商店的簡短描述直接取自各語系 `_locales/*/messages.json` 的 `extDescription`，不必另外填。內容如下：
 
-**English**：
-```
-Saves messages you try to send when gemini.google.com usage reaches its limit, and helps you send them after the quota resets.
-```
+| 語系 | 內容 |
+|---|---|
+| 繁體中文 | gemini.google.com 用量達上限時保存你要送出的訊息，額度重置後協助你送出。 |
+| 简体中文 | gemini.google.com 用量达到上限时保存你要发送的消息，额度重置后协助你发送。 |
+| 日本語 | gemini.google.com の利用上限に達したときに送信しようとしたメッセージを保存し、上限がリセットされたあとに送信をお手伝いします。 |
+| English | Saves messages you try to send when gemini.google.com usage reaches its limit, and helps you send them after the quota resets. |
 
 ## 4. 詳細描述（Detailed description）
 
@@ -43,6 +42,12 @@ Gemini Queue 解決重度使用者常遇到的困擾：訊息打完按下送出�
 2. 到了重置時間，發出桌面通知提醒。
 3. 點擊通知會開啟原本的對話（支援多帳號 /u/N 與 Gems），自動填回文字與附件並顯示確認列。
 4. 也可在設定頁開啟「重置後自動送出」（預設關閉，附有明確警告）。
+
+【用量進度條】
+工具列小視窗會顯示 5 小時與每週用量百分比及重置時間。資料來自你自己的 gemini.google.com/usage 頁面：若沒有開著的用量頁，擴充功能會在背景開一個不搶焦點的分頁讀取後立即關閉。
+
+【自動重設（選用，預設關閉）】
+5 小時工作階段歸零時，自動在一個專用對話送出一則短訊息（文字可自訂），讓下一個工作階段立刻開始計時。只會在你開啟後運作，且只在專用對話送出，不會碰你其他的對話。
 
 【特色】
 - 完全在本機運作：沒有外部伺服器、不上傳任何資料、不載入遠端程式碼
@@ -73,6 +78,9 @@ FEATURES
 - Supports queuing text and local file attachments (stored in local IndexedDB and deleted once sent)
 - Supports multi-account URLs (/u/0, /u/1) and Gems (/gem/...)
 - Multi-tab coordination prevents duplicate sends
+- Usage bars: shows your 5-hour and weekly usage and reset times, read from your own gemini.google.com/usage page (if it isn't open, a background tab is opened without stealing focus and closed right after)
+- Optional auto-reset (off by default): when the 5-hour session ends, sends one short message (customizable) in a dedicated conversation so the next session starts counting right away. It never posts in your other conversations.
+- Auto-send after reset is also optional and off by default
 
 PRIVACY & SOURCE
 Privacy policy: https://github.com/ivantw829/gemini-queue/blob/main/PRIVACY.md
@@ -93,3 +101,62 @@ https://github.com/ivantw829/gemini-queue/blob/main/PRIVACY.md
 | `alarms` | 在預估的額度重置時間排程檢查與通知，避免持續背景輪詢消耗資源。 |
 | `notifications` | 額度重置或自動送出需要使用者處理時，發送桌面通知提醒使用者。 |
 | Host permission `https://gemini.google.com/*` | 只在 gemini.google.com 網頁聊天運作：偵測頁面上限提示、攔截已滿時的送出動作、並在重置後填回輸入框。不存取其他網域。 |
+
+## 7. 隱私權實務（Privacy practices 分頁）
+
+**單一用途**：填第 2 節的文字。
+
+**是否使用遠端程式碼（Remote code）**：否（No）。所有 JS 都打包在 zip 內，沒有 `eval`、沒有從網路載入腳本。
+
+**資料使用（Data usage）勾選**：
+
+開發者不會收集或傳送任何使用者資料，資料只存在使用者本機。依商店的定義，「收集」指資料離開裝置傳給開發者或第三方，因此以下類別全部**不勾**：
+
+- 個人身分資訊、健康資訊、財務與付款資訊、驗證資訊、個人通訊、位置、網頁瀏覽記錄、使用者活動、網站內容
+
+最下方三項聲明**全部勾選**：
+
+- [x] 我不會將使用者資料出售或轉讓給第三方（核准的用途除外）
+- [x] 我不會基於與項目單一用途無關的目的使用或轉讓使用者資料
+- [x] 我不會基於判斷信用度或放款目的使用或轉讓使用者資料
+
+> 註：佇列中的訊息文字與附件屬於「個人通訊／網站內容」，但只存在 `chrome.storage.local` 與擴充功能自己的 IndexedDB，從不離開裝置。若審核方認定本機處理也算，可改勾「網站內容」並說明僅存於本機。
+
+## 8. 圖片素材
+
+| 項目 | 規格 | 狀態 |
+|---|---|---|
+| 商店圖示 | 128×128 PNG | 使用 `icons/icon128.png` |
+| 螢幕截圖 | 1280×800 或 640×400，PNG/JPEG，1–5 張 | 需另外擷取（建議：小視窗的雙進度條、輸入框上方的「已排入佇列」提示、重置後的確認列、設定頁） |
+| 小型宣傳圖塊 | 440×280 PNG/JPEG | 選填 |
+| 大型宣傳圖塊 | 1400×560 PNG/JPEG | 選填 |
+
+截圖可以搭配設定頁的「模擬用量已滿」開關產生上限情境，不必真的用完額度。截圖中不要出現真實的帳號名稱、頭像或私人對話內容。
+
+## 9. 打包與上傳
+
+```bash
+scripts/package.sh
+```
+
+腳本會依序檢查版本號三處一致、manifest 引用的檔案與權限、各語系名稱與描述長度、圖示尺寸，接著跑 JS 語法檢查與全部測試，最後產生 `dist/gemini-queue-<版本>.zip`。zip 只包含 `manifest.json`、`_locales/`、`icons/*.png` 與 `src/`，不含文件、測試與官網。
+
+上傳步驟：
+
+1. 到 [Chrome 線上應用程式商店開發人員主控台](https://chrome.google.com/webstore/devconsole)（首次需支付一次性註冊費）。
+2. 新增項目，上傳 `dist/gemini-queue-<版本>.zip`。
+3. 「商店資訊」分頁：填第 1、4 節，上傳第 8 節的圖片；各語系可分別填詳細描述。
+4. 「隱私權實務」分頁：填第 2、5、6、7 節。
+5. 「發布」分頁：選擇公開範圍後送審。
+
+之後更新版本時，照 CLAUDE.md 的發版流程升版號，再跑一次 `scripts/package.sh`，到同一個項目的「套件」分頁上傳新 zip。商店會拒收版本號沒有比上一版高的 zip。
+
+## 10. 給審核人員的測試說明（Test instructions）
+
+需要時可貼在「發布」分頁的測試說明欄：
+
+```
+No account credentials are required beyond a regular Google account with access to gemini.google.com.
+To trigger the core feature without actually exhausting the quota: open the extension's Options page, enable the option Simulate "limit reached" in the Debugging section (set how many minutes until the simulated reset), then go to gemini.google.com and press Send. The message is saved to the queue (visible in the toolbar popup) and restored into the composer when the simulated reset time passes.
+Auto-send and auto-reset are both off by default and only run after the user enables them in Options.
+```

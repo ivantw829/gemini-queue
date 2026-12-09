@@ -8,3 +8,4 @@ node_modules/
 .vscode/
 .claude/
 HANDOFF.md
+dist/

@@ -1,6 +1,6 @@
 # Gemini Queue 隱私權政策 / Privacy Policy
 
-最後更新 / Last updated：2026-11-24
+最後更新 / Last updated：2026-12-09
 
 > 本頁同時提供繁體中文與英文版本，供 Chrome Web Store 審核與使用者參考。
 > This page provides both Traditional Chinese and English versions for Chrome Web Store review and user reference.
@@ -34,6 +34,8 @@ Gemini Queue 是一個非官方的社群 Chrome 擴充功能，用於 `gemini.go
 - 擴充功能不會呼叫任何分析服務，也不會傳送你的任何聊天資料：
   - **新版本檢查**：只有從 GitHub 原始碼安裝（開發人員模式）時，每天一次讀取 GitHub 上公開的 `manifest.json`（`raw.githubusercontent.com`）比較版本號。這是不帶任何參數、不帶 cookie 的 GET 請求。可在設定頁「更新」關閉；從 Chrome 線上應用程式商店安裝時完全不會發出這個請求。
 - 擴充功能只會在你按下「送出」、且系統判斷「用量已達上限」時，才讀取輸入框的文字內容，用途僅限於存入佇列。
+- **用量讀取**：為了顯示 5 小時與每週用量，擴充功能會讀取你自己的 `gemini.google.com/usage` 頁面文字。若沒有開著的用量頁，會在背景開一個不搶焦點的分頁，讀完立即關閉。讀到的只有百分比與重置時間，存在本機，不會傳送到任何地方。
+- **自動重設（選用，預設關閉）**：開啟後，5 小時工作階段歸零時，擴充功能會在一個專用對話裡，透過頁面的輸入框與送出按鈕送出一則你設定的短訊息（預設為「Hello World!」）。這則訊息是你在 Gemini 帳號裡的正常對話，跟你手動送出完全一樣；擴充功能不會在其他對話送出。
 - 為了判斷訊息是否已成功送出、避免重複送出，擴充功能會在本機比對目前對話中**你自己最近幾則訊息**的文字；這項比對只在本機進行，不會保存或傳送。
 - 所有資料都留在 `chrome.storage.local` 與擴充功能自己的 IndexedDB，不會同步到雲端、不會上傳到任何伺服器、不會賣給或分享給第三方。
 
@@ -79,6 +81,8 @@ The extension stores the following locally on your own browser device solely so 
 ### Network requests & on-device processing
 
 - For unpacked (developer mode) installs only, the extension checks the public `manifest.json` on GitHub once a day with no parameters or cookies to notify of updates (configurable in settings; disabled for Chrome Web Store installs).
+- **Usage reading**: to show your 5-hour and weekly usage, the extension reads the text of your own `gemini.google.com/usage` page. If that page isn't open, it opens one in a background tab without stealing focus and closes it right after. Only percentages and reset times are kept, locally.
+- **Auto-reset (optional, off by default)**: when enabled, once the 5-hour session ends the extension sends one short message you choose (default "Hello World!") in a dedicated conversation, through the page's own composer and Send button, exactly as if you had sent it yourself. It never posts in any other conversation.
 - All message queuing, duplicate detection, and attachment storage happen strictly on your device.
 
 ### Permissions
