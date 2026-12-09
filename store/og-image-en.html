@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<!--
+  Source for docs/og-image-en.jpg (1200×630 share preview for the English site).
+  Render:
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+      --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 \
+      --screenshot=/tmp/og-en.png "file://$PWD/store/og-image-en.html"
+    sips -s format jpeg -s formatOptions 82 /tmp/og-en.png --out docs/og-image-en.jpg
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    color: #f1f5f9;
+    background:
+      radial-gradient(circle at 10% 15%, rgba(26, 115, 232, 0.28), transparent 45%),
+      radial-gradient(circle at 92% 90%, rgba(123, 97, 255, 0.30), transparent 50%),
+      linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px) 0 0 / 40px 40px,
+      linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px) 0 0 / 40px 40px,
+      #0b1020;
+    display: grid;
+    grid-template-columns: 1fr 430px;
+    gap: 46px;
+    padding: 58px 64px 34px;
+    position: relative;
+  }
+  .brand { display: flex; align-items: center; gap: 20px; }
+  .brand img { width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 10px 30px rgba(26, 115, 232, 0.45); }
+  .brand-name { font-size: 30px; font-weight: 800; letter-spacing: -0.01em; }
+  .brand-tag {
+    display: inline-block; margin-top: 8px; padding: 4px 14px; border-radius: 999px;
+    font-size: 16px; font-weight: 600; color: #93c5fd;
+    background: rgba(59, 130, 246, 0.14); border: 1px solid rgba(96, 165, 250, 0.4);
+  }
+  h1 { margin-top: 30px; font-size: 64px; line-height: 1.08; font-weight: 900; letter-spacing: -0.03em; }
+  .grad {
+    background: linear-gradient(135deg, #60a5fa 0%, #818cf8 55%, #a78bfa 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .desc { margin-top: 24px; font-size: 23px; line-height: 1.5; color: #cbd5e1; max-width: 600px; }
+  .chips { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; max-width: 600px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 10px;
+    font-size: 17px; font-weight: 700; color: #e2e8f0;
+    background: rgba(30, 41, 59, 0.75); border: 1px solid rgba(148, 163, 184, 0.22);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .url { position: absolute; left: 64px; bottom: 22px; font-size: 16px; font-weight: 600; color: #64748b; }
+
+  .panel {
+    align-self: center;
+    background: rgba(17, 24, 44, 0.92); border: 1px solid rgba(148, 163, 184, 0.24);
+    border-radius: 22px; padding: 22px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+  }
+  .p-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+  .p-title { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 800; }
+  .p-title img { width: 26px; height: 26px; border-radius: 6px; }
+  .pill { font-size: 13px; font-weight: 700; color: #fca5a5; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(248, 113, 113, 0.45); padding: 4px 10px; border-radius: 999px; }
+  .card { background: #0f162b; border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 14px; padding: 16px 16px 6px; }
+  .meter { margin-bottom: 14px; }
+  .m-head { display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; margin-bottom: 9px; }
+  .m-head .full { color: #f87171; } .m-head .ok { color: #93c5fd; }
+  .bar { height: 7px; border-radius: 999px; background: rgba(148, 163, 184, 0.18); overflow: hidden; }
+  .fill { height: 100%; border-radius: 999px; }
+  .meta { margin-top: 7px; font-size: 12.5px; color: #94a3b8; }
+  .q-head { display: flex; justify-content: space-between; margin: 16px 2px 10px; font-size: 13.5px; font-weight: 700; color: #94a3b8; }
+  .item { background: #0f162b; border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 14px; padding: 14px 16px; }
+  .i-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .badge { font-size: 12.5px; font-weight: 800; color: #fff; background: #2563eb; padding: 4px 10px; border-radius: 999px; }
+  .i-text { font-size: 14.5px; line-height: 1.5; font-weight: 600; color: #e2e8f0; }
+  .files { display: inline-block; margin-top: 10px; font-size: 12.5px; color: #a5b4fc; background: rgba(99, 102, 241, 0.14); padding: 4px 10px; border-radius: 8px; }
+  .notify { margin-top: 14px; display: flex; gap: 12px; align-items: center; padding: 12px 16px; border-radius: 14px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(52, 211, 153, 0.4); }
+  .notify .dot { width: 10px; height: 10px; background: #34d399; flex: none; }
+  .n-title { font-size: 14px; font-weight: 800; color: #d1fae5; }
+  .n-sub { font-size: 12.5px; color: #6ee7b7; margin-top: 2px; }
+</style>
+</head>
+<body>
+  <div>
+    <div class="brand">
+      <img src="../icons/icon128.png" alt="">
+      <div>
+        <div class="brand-name">Gemini Queue</div>
+        <div class="brand-tag">Chrome extension · Free &amp; MIT open source</div>
+      </div>
+    </div>
+    <h1>Out of quota?<br><span class="grad">Press send anyway.</span></h1>
+    <p class="desc">When gemini.google.com hits its 5-hour or weekly usage limit, your message and local attachments are queued, and you get notified to send them once the quota resets.</p>
+    <div class="chips">
+      <span class="chip"><span class="dot" style="background:#60a5fa"></span>5-hour &amp; weekly usage bars</span>
+      <span class="chip"><span class="dot" style="background:#a78bfa"></span>Image / PDF attachments</span>
+      <span class="chip"><span class="dot" style="background:#34d399"></span>100% local · no servers</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="p-top">
+      <div class="p-title"><img src="../icons/icon32.png" alt="">Gemini Queue</div>
+      <span class="pill">Limit reached</span>
+    </div>
+    <div class="card">
+      <div class="meter">
+        <div class="m-head"><span>Current usage (5 hours)</span><span class="full">100%</span></div>
+        <div class="bar"><div class="fill" style="width:100%;background:#ef4444"></div></div>
+        <div class="meta">Expected reset at 15:30 (1 h 12 min left)</div>
+      </div>
+      <div class="meter">
+        <div class="m-head"><span>Weekly limit</span><span class="ok">42%</span></div>
+        <div class="bar"><div class="fill" style="width:42%;background:linear-gradient(90deg,#3b82f6,#8b5cf6)"></div></div>
+        <div class="meta">Resets Sunday 08:00</div>
+      </div>
+    </div>
+    <div class="q-head"><span>Queue (1)</span><span>/u/0/app/a8f2...</span></div>
+    <div class="item">
+      <div class="i-top"><span class="badge">Waiting for reset</span><span class="meta" style="margin:0">Reminder at 15:30</span></div>
+      <p class="i-text">Please summarize the key API changes in this spec and list any compatibility risks...</p>
+      <span class="files">📎 spec-v2.pdf · diagram.png</span>
+    </div>
+    <div class="notify">
+      <span class="dot"></span>
+      <div>
+        <div class="n-title">Desktop notification after reset</div>
+        <div class="n-sub">Click to reopen the chat with text and files restored</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="url">ivantw829.github.io/gemini-queue/en/</div>
+</body>
+</html>
