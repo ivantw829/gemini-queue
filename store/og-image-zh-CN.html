@@ -1,99 +1,30 @@
 <!DOCTYPE html>
 <!--
-  Source for docs/og-image-zh-CN.jpg (1200×630 share preview for the Simplified Chinese site).
-  Render:
+  docs/og-image-zh-CN.jpg 的原始檔（1200×630 分享預覽圖，简体中文官网）。樣式在 store/og-image.css，四個語系共用。
+  產生方式（在專案根目錄執行）：
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
       --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 \
       --screenshot=/tmp/og-zh-CN.png "file://$PWD/store/og-image-zh-CN.html"
-    sips -s format jpeg -s formatOptions 82 /tmp/og-zh-CN.png --out docs/og-image-zh-CN.jpg
+    sips -s format jpeg -s formatOptions 88 /tmp/og-zh-CN.png --out docs/og-image-zh-CN.jpg
 -->
-<html lang="zh-Hans">
+<html lang="zh-Hans-CN">
 <head>
 <meta charset="UTF-8">
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { width: 1200px; height: 630px; overflow: hidden; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
-    color: #f1f5f9;
-    background:
-      radial-gradient(circle at 10% 15%, rgba(26, 115, 232, 0.28), transparent 45%),
-      radial-gradient(circle at 92% 90%, rgba(123, 97, 255, 0.30), transparent 50%),
-      linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px) 0 0 / 40px 40px,
-      linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px) 0 0 / 40px 40px,
-      #0b1020;
-    display: grid;
-    grid-template-columns: 1fr 430px;
-    gap: 46px;
-    padding: 58px 64px 34px;
-    position: relative;
-  }
-  .brand { display: flex; align-items: center; gap: 20px; }
-  .brand img { width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 10px 30px rgba(26, 115, 232, 0.45); }
-  .brand-name { font-size: 30px; font-weight: 800; letter-spacing: -0.01em; }
-  .brand-tag {
-    display: inline-block; margin-top: 8px; padding: 4px 14px; border-radius: 999px;
-    font-size: 16px; font-weight: 600; color: #93c5fd;
-    background: rgba(59, 130, 246, 0.14); border: 1px solid rgba(96, 165, 250, 0.4);
-  }
-  h1 { margin-top: 30px; font-size: 64px; line-height: 1.08; font-weight: 900; letter-spacing: -0.03em; }
-  .grad {
-    background: linear-gradient(135deg, #60a5fa 0%, #818cf8 55%, #a78bfa 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .desc { margin-top: 24px; font-size: 23px; line-height: 1.5; color: #cbd5e1; max-width: 600px; }
-  .chips { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; max-width: 600px; }
-  .chip {
-    display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 10px;
-    font-size: 17px; font-weight: 700; color: #e2e8f0;
-    background: rgba(30, 41, 59, 0.75); border: 1px solid rgba(148, 163, 184, 0.22);
-  }
-  .dot { width: 8px; height: 8px; border-radius: 50%; }
-  .url { position: absolute; left: 64px; bottom: 22px; font-size: 16px; font-weight: 600; color: #64748b; }
-
-  .panel {
-    align-self: center;
-    background: rgba(17, 24, 44, 0.92); border: 1px solid rgba(148, 163, 184, 0.24);
-    border-radius: 22px; padding: 22px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
-  }
-  .p-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-  .p-title { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 800; }
-  .p-title img { width: 26px; height: 26px; border-radius: 6px; }
-  .pill { font-size: 13px; font-weight: 700; color: #fca5a5; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(248, 113, 113, 0.45); padding: 4px 10px; border-radius: 999px; }
-  .card { background: #0f162b; border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 14px; padding: 16px 16px 6px; }
-  .meter { margin-bottom: 14px; }
-  .m-head { display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; margin-bottom: 9px; }
-  .m-head .full { color: #f87171; } .m-head .ok { color: #93c5fd; }
-  .bar { height: 7px; border-radius: 999px; background: rgba(148, 163, 184, 0.18); overflow: hidden; }
-  .fill { height: 100%; border-radius: 999px; }
-  .meta { margin-top: 7px; font-size: 12.5px; color: #94a3b8; }
-  .q-head { display: flex; justify-content: space-between; margin: 16px 2px 10px; font-size: 13.5px; font-weight: 700; color: #94a3b8; }
-  .item { background: #0f162b; border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 14px; padding: 14px 16px; }
-  .i-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-  .badge { font-size: 12.5px; font-weight: 800; color: #fff; background: #2563eb; padding: 4px 10px; border-radius: 999px; }
-  .i-text { font-size: 14.5px; line-height: 1.5; font-weight: 600; color: #e2e8f0; }
-  .files { display: inline-block; margin-top: 10px; font-size: 12.5px; color: #a5b4fc; background: rgba(99, 102, 241, 0.14); padding: 4px 10px; border-radius: 8px; }
-  .notify { margin-top: 14px; display: flex; gap: 12px; align-items: center; padding: 12px 16px; border-radius: 14px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(52, 211, 153, 0.4); }
-  .notify .dot { width: 10px; height: 10px; background: #34d399; flex: none; }
-  .n-title { font-size: 14px; font-weight: 800; color: #d1fae5; }
-  .n-sub { font-size: 12.5px; color: #6ee7b7; margin-top: 2px; }
-</style>
+<link rel="stylesheet" href="og-image.css">
 </head>
 <body>
-  <div>
+  <div class="copy">
     <div class="brand">
       <img src="../icons/icon128.png" alt="">
-      <div>
-        <div class="brand-name">Gemini Queue</div>
-        <div class="brand-tag">Chrome 扩展程序 · MIT 开源免费</div>
-      </div>
+      <span class="brand-name">Gemini Queue</span>
+      <span class="brand-tag">Chrome 扩展程序 · MIT 开源免费</span>
     </div>
-    <h1>额度满了，<br><span class="grad">照样点发送。</span></h1>
-    <p class="desc">当 gemini.google.com 达到 5 小时或每周用量上限时，自动将消息与本地附件存入队列，额度重置后通知你一键恢复并发送。</p>
-    <div class="chips">
-      <span class="chip"><span class="dot" style="background:#60a5fa"></span>5 小时 & 每周双用量进度条</span>
-      <span class="chip"><span class="dot" style="background:#a78bfa"></span>支持图片／PDF 附件</span>
-      <span class="chip"><span class="dot" style="background:#34d399"></span>100% 本地运行 · 无服务器</span>
+    <h1>额度满了，<br><span class="accent">照样点发送。</span></h1>
+    <p class="desc">gemini.google.com 达到 5 小时或每周用量上限时，<br>消息与本地附件自动存入队列，<br>额度重置后通知你一键恢复并发送。</p>
+    <div class="rail">
+      <div class="stop active"><span class="stop-time">14:18</span><span class="stop-label">用量已满</span></div>
+      <div class="stop"><span class="stop-time">15:30</span><span class="stop-label">额度重置</span></div>
+      <div class="stop"><span class="stop-time">15:31</span><span class="stop-label">发送完成</span></div>
     </div>
   </div>
 
@@ -102,33 +33,32 @@
       <div class="p-title"><img src="../icons/icon32.png" alt="">Gemini Queue</div>
       <span class="pill">用量已满</span>
     </div>
-    <div class="card">
-      <div class="meter">
-        <div class="m-head"><span>当前用量（5 小时）</span><span class="full">100%</span></div>
-        <div class="bar"><div class="fill" style="width:100%;background:#ef4444"></div></div>
-        <div class="meta">预计 15:30 重置（剩余 1 小时 12 分）</div>
-      </div>
-      <div class="meter">
-        <div class="m-head"><span>每周上限</span><span class="ok">42%</span></div>
-        <div class="bar"><div class="fill" style="width:42%;background:linear-gradient(90deg,#3b82f6,#8b5cf6)"></div></div>
-        <div class="meta">周日 08:00 重置</div>
-      </div>
+    <div class="meter">
+      <div class="m-head"><span>当前用量（5 小时）</span><span class="num full">100%</span></div>
+      <div class="bar"><div class="fill full" style="width:100%"></div></div>
+      <div class="meta">预计 <span class="mono">15:30</span> 重置（剩余 1 小时 12 分）</div>
     </div>
-    <div class="q-head"><span>待发送队列（1）</span><span>/u/0/app/a8f2...</span></div>
+    <div class="meter">
+      <div class="m-head"><span>每周上限</span><span class="num ok">42%</span></div>
+      <div class="bar"><div class="fill" style="width:42%"></div></div>
+      <div class="meta">周日 <span class="mono">08:00</span> 重置</div>
+    </div>
+    <div class="q-head"><span>待发送队列（1）</span><span class="mono">/u/0/app/a8f2…</span></div>
     <div class="item">
-      <div class="i-top"><span class="badge">等待重置</span><span class="meta" style="margin:0">预计 15:30 提醒</span></div>
-      <p class="i-text">请帮我整理这份规格说明书中 API 变更的重点，并列出潜在的兼容性风险...</p>
-      <span class="files">📎 spec-v2.pdf · diagram.png</span>
+      <div class="i-top"><span class="badge">等待重置</span><span class="meta">预计 <span class="mono">15:30</span> 提醒</span></div>
+      <p class="i-text">请帮我整理这份规格说明书中 API 变更的重点，并列出潜在的兼容性风险…</p>
+      <div class="files">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l9-9a3.7 3.7 0 0 1 5.2 5.2l-9 9a1.8 1.8 0 0 1-2.6-2.6l8.3-8.3"/></svg>
+        spec-v2.pdf · diagram.png
+      </div>
     </div>
     <div class="notify">
-      <span class="dot"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
       <div>
         <div class="n-title">重置后自动桌面通知</div>
-        <div class="n-sub">点击通知自动打开原对话并填回文字与附件</div>
+        <div class="n-sub">点击通知，打开原对话并填回文字与附件</div>
       </div>
     </div>
   </div>
-
-  <div class="url">ivantw829.github.io/gemini-queue/zh-CN/</div>
 </body>
 </html>
