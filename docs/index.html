@@ -63,7 +63,7 @@
         "softwareVersion": "0.2.1",
         "inLanguage": "zh-Hant",
         "url": "https://ivantw829.github.io/gemini-queue/",
-        "downloadUrl": "https://github.com/ivantw829/gemini-queue",
+        "downloadUrl": "https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb",
         "codeRepository": "https://github.com/ivantw829/gemini-queue",
         "license": "https://opensource.org/licenses/MIT",
         "image": "https://ivantw829.github.io/gemini-queue/og-image.png",
@@ -198,11 +198,11 @@
             當 <code>gemini.google.com</code> 達到 <strong>5 小時算力循環</strong>或<strong>每週用量上限</strong>時，Gemini Queue 會把你打好的長篇訊息與本機附件安全存入佇列，即時追蹤用量進度條，等額度重置後通知你一鍵還原送出。
           </p>
           <div class="hero-cta">
-            <a class="btn btn-primary" href="#install">
-              5 分鐘快速安裝
+            <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">
+              加到 Chrome（免費）
             </a>
-            <a class="btn btn-secondary" href="https://github.com/ivantw829/gemini-queue/archive/refs/heads/main.zip" rel="noopener noreferrer">
-              下載 ZIP 原始碼
+            <a class="btn btn-secondary" href="#install">
+              安裝教學
             </a>
             <a class="btn btn-ghost" href="https://discord.gg/yEpS7vSJtv" target="_blank" rel="noopener noreferrer">
               加入 Discord 社群
@@ -368,7 +368,7 @@
           <article class="feature-card">
             <div class="feature-icon" aria-hidden="true">⚡</div>
             <h3>零干擾、零依賴免建置</h3>
-            <p>純 JavaScript + Manifest V3，下載即可直接載入 Chrome。用量沒滿時完全不攔截任何動作，也不影響原本的打字與快捷鍵體驗。</p>
+            <p>純 JavaScript + Manifest V3，從 Chrome 線上應用程式商店一鍵安裝。用量沒滿時完全不攔截任何動作，也不影響原本的打字與快捷鍵體驗。</p>
           </article>
 
           <article class="feature-card">
@@ -379,8 +379,8 @@
 
           <article class="feature-card">
             <div class="feature-icon" aria-hidden="true">🔔</div>
-            <h3>新版本自動提醒</h3>
-            <p>從 GitHub 安裝時每天僅讀取一次 <code>manifest.json</code> 版本號（不帶任何參數與 Cookie，可關閉），有更新即附上明確升級步驟。</p>
+            <h3>自動更新</h3>
+            <p>從 Chrome 線上應用程式商店安裝，有新版本時 Chrome 會自動更新，佇列與設定都會保留。</p>
           </article>
         </div>
       </div>
@@ -391,8 +391,8 @@
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">安裝教學</span>
-          <h2>5 分鐘載入 Chrome，無需任何建置工具</h2>
-          <p>不需要 Node.js 或編譯流程，下載原始碼後直接載入未封裝擴充功能即可開始使用。</p>
+          <h2>1 分鐘安裝到 Chrome</h2>
+          <p>從 Chrome 線上應用程式商店安裝，之後會自動更新。</p>
         </div>
 
         <div class="prereq-bar">
@@ -401,37 +401,12 @@
         </div>
 
         <div class="tabs-wrap">
-          <div class="tab-list" role="tablist" aria-label="安裝方式">
-            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab-target="zip">方式 A：下載 ZIP（推薦新手）</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab-target="git">方式 B：Git Clone（開發者）</button>
-          </div>
-
-          <div class="tab-panel" data-tab-panel="zip">
+          <div class="tab-panel">
             <ol class="install-steps">
-              <li><span>前往 <a href="https://github.com/ivantw829/gemini-queue" target="_blank" rel="noopener noreferrer">GitHub 專案頁面</a>，點選右上角綠色 <strong>Code → Download ZIP</strong>（或直接<a href="https://github.com/ivantw829/gemini-queue/archive/refs/heads/main.zip" rel="noopener noreferrer">按此下載 ZIP</a>），解壓縮並移動到<strong>固定資料夾</strong>（安裝後請勿刪除或移動）。</span></li>
-              <li><span>在 Chrome 網址列輸入 <code>chrome://extensions</code> 後按 Enter。</span></li>
-              <li><span>打開右上角的 <strong>「開發人員模式」</strong> 開關。</span></li>
-              <li><span>點擊左上角 <strong>「載入未封裝項目」</strong>，選擇裡面直接包含 <code>manifest.json</code> 的那層資料夾。</span></li>
+              <li><span>前往 <a href="https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">Chrome 線上應用程式商店的 Gemini Queue 頁面</a>，按 <strong>「加到 Chrome」</strong>，再按 <strong>「新增擴充功能」</strong>。</span></li>
               <li><span>點選工具列右上角拼圖圖示 🧩，將 <strong>Gemini Queue</strong> 釘選 📌 到工具列。</span></li>
               <li><span><strong>重新整理已開啟的 <code>gemini.google.com</code> 分頁</strong>（按 <code>⌘ R</code> 或 <code>Ctrl R</code>），並確認系統已允許 Google Chrome 發送桌面通知。</span></li>
             </ol>
-          </div>
-
-          <div class="tab-panel" data-tab-panel="git" hidden>
-            <div class="code-block">
-              <code>git clone https://github.com/ivantw829/gemini-queue.git</code>
-              <button class="copy-btn" type="button" data-copy="git clone https://github.com/ivantw829/gemini-queue.git">複製指令</button>
-            </div>
-            <ol class="install-steps">
-              <li><span>執行上方指令複製專案到本地固定目錄。</span></li>
-              <li><span>開啟 Chrome 網址列 <code>chrome://extensions</code>，打開右上角<strong>「開發人員模式」</strong>。</span></li>
-              <li><span>按左上角<strong>「載入未封裝項目」</strong>，選擇 <code>gemini-queue</code> 資料夾。</span></li>
-              <li><span>釘選圖示到工具列，並<strong>重新整理已開著的 <code>gemini.google.com</code> 分頁</strong>即可生效。</span></li>
-            </ol>
-            <div class="code-block" style="margin-top:16px;margin-bottom:0;">
-              <code>git pull  # 日後更新程式碼後，到 chrome://extensions 按 ↻ 重新載入即可</code>
-              <button class="copy-btn" type="button" data-copy="git pull">複製更新指令</button>
-            </div>
           </div>
 
           <div class="callout-grid">
@@ -533,7 +508,7 @@
               <tr>
                 <td><strong>自動檢查新版本</strong></td>
                 <td>開啟</td>
-                <td>每天讀取一次 GitHub <code>manifest.json</code> 版本號（不帶 Cookie 與參數），有更新時提醒。</td>
+                <td>商店版由 Chrome 自動更新，不會另外檢查。</td>
               </tr>
             </tbody>
           </table>
@@ -646,7 +621,10 @@
           <h2>準備好不再為額度上限打斷思路了嗎？</h2>
           <p>免費開源、完全本機運作。有任何問題、功能建議、或遇見 Gemini 改版需要修正，歡迎加入社群或開 Issue 一起維護！</p>
           <div class="cta-actions">
-            <a class="btn btn-white" href="https://github.com/ivantw829/gemini-queue" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-white" href="https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">
+              加到 Chrome
+            </a>
+            <a class="btn btn-outline-white" href="https://github.com/ivantw829/gemini-queue" target="_blank" rel="noopener noreferrer">
               前往 GitHub 專案
             </a>
             <a class="btn btn-outline-white" href="https://discord.gg/yEpS7vSJtv" target="_blank" rel="noopener noreferrer">

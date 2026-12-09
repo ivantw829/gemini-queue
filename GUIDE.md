@@ -1,6 +1,6 @@
 # Gemini Queue 新手教學：從安裝到使用
 
-這份教學假設你**從來沒有安裝過 Chrome 擴充功能的原始碼**，一步一步帶你從下載、安裝、設定到日常使用。整個安裝過程大約 5 分鐘。
+這份教學一步一步帶你從安裝、設定到日常使用。整個安裝過程大約 1 分鐘。
 
 > ⚠️ Gemini Queue 是**非官方**的社群專案，與 Google 沒有隸屬或合作關係。「Gemini」是 Google LLC 的商標。
 
@@ -51,29 +51,17 @@
 
 ## 3. 下載
 
-### 方式 A：下載 ZIP（推薦給一般使用者）
+Gemini Queue 已上架 Chrome 線上應用程式商店：
 
-1. 打開專案頁面：<https://github.com/ivantw829/gemini-queue>
-2. 按綠色的 **「Code」** 按鈕 → **「Download ZIP」**
-3. 解壓縮 ZIP 檔，得到 `gemini-queue-main` 資料夾
-4. **把這個資料夾放到固定的位置**（例如「文件」資料夾），安裝後不要移動或刪除它
-
-### 方式 B：用 git
-
-```bash
-git clone https://github.com/ivantw829/gemini-queue.git
-```
+<https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb>
 
 ---
 
 ## 4. 安裝到 Chrome
 
-1. 在 Chrome 網址列輸入 `chrome://extensions`，按 Enter
-2. 打開右上角的 **「開發人員模式」** 開關
-3. 按左上角的 **「載入未封裝項目」**
-4. 選擇裡面直接有 `manifest.json` 的那個資料夾
-5. 按 Chrome 右上角拼圖圖示 🧩 → 把 **Gemini Queue** 按圖釘 📌 釘選到工具列
-6. **重新整理已經開著的 `gemini.google.com` 分頁**（按 `⌘ R` 或 `Ctrl R`）
+1. 在上面的商店頁面按 **「加到 Chrome」**，再按 **「新增擴充功能」**
+2. 按 Chrome 右上角拼圖圖示 🧩 → 把 **Gemini Queue** 按圖釘 📌 釘選到工具列
+3. **重新整理已經開著的 `gemini.google.com` 分頁**（按 `⌘ R` 或 `Ctrl R`）
 
 ---
 
@@ -126,7 +114,7 @@ git clone https://github.com/ivantw829/gemini-queue.git
 | 桌面通知 | 開啟 | 重置時發送桌面通知 |
 | 用量輪詢頻率 | 2 分鐘 | 多久檢查一次頁面狀態 |
 | 自動重設／模型選擇 | 關閉／4 Hydrogen（低） | 保留工作階段歸零自動送出與切換輕量模型架構（需搭配模擬模式或結構化用量來源） |
-| 自動檢查新版本 | 開啟 | 每天讀一次 GitHub 版本號，有新版時通知 |
+| 自動檢查新版本 | 開啟 | 商店版由 Chrome 自動更新，不會另外檢查 |
 
 ---
 
@@ -150,32 +138,21 @@ git clone https://github.com/ivantw829/gemini-queue.git
 
 <a id="s12"></a>
 
-有新版本時，會收到一次「Gemini Queue 有新版本」通知，小視窗上方也會顯示更新提示。
+從商店安裝的版本會由 Chrome 自動更新，不需要手動操作，佇列與設定都會保留。更新後重新整理 `gemini.google.com` 分頁即可。
 
-### 用 ZIP 安裝的
-1. 到 <https://github.com/ivantw829/gemini-queue> 重新下載 ZIP 並解壓縮
-2. 用新內容**覆蓋原本安裝的同一個資料夾**（才會保留佇列與設定）
-3. 到 `chrome://extensions` 按 Gemini Queue 卡片上的 **重新載入 ↻**
-4. 重新整理 `gemini.google.com` 分頁
-
-### 用 git 安裝的
-```bash
-git pull
-```
-接著到 `chrome://extensions` 按 ↻，並重新整理 `gemini.google.com` 分頁。
+想立刻更新：到 `chrome://extensions`，打開右上角「開發人員模式」，按上方的 **「更新」**。
 
 ---
 
 ## 13. 移除
 
-1. 到 `chrome://extensions` → 在 Gemini Queue 按 **「移除」**
-2. 刪除本機資料夾（注意：佇列中未送出的訊息會一併清除）
+1. 到 `chrome://extensions` → 在 Gemini Queue 按 **「移除」**（注意：佇列中未送出的訊息會一併清除）
 
 ---
 
 ## 14. 疑難排解
 
 - **沒有攔截到訊息**：請確認安裝後已重新整理該 `gemini.google.com` 分頁；若頁面上限提示文字比較特別，請開啟 debug log 回報。
-- **跳出「找不到頁面元素…介面可能已改版」**：`gemini.google.com` 更新了前端結構，請至 GitHub 檢查新版本或附上 debug log 回報：
+- **跳出「找不到頁面元素…介面可能已改版」**：`gemini.google.com` 更新了前端結構，請到 `chrome://extensions` 確認已更新到最新版，或附上 debug log 回報：
   - 💬 Discord：<https://discord.gg/yEpS7vSJtv>
   - 🐛 GitHub Issues：<https://github.com/ivantw829/gemini-queue/issues>

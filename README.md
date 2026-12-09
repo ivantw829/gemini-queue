@@ -31,7 +31,7 @@ Gemini Queue 是 Chrome 擴充功能，`gemini.google.com` 用量達上限（5 �
 - **支援多帳號與 Gems**：完整支援 `/app/<id>`、Google 多帳號路徑 `/u/0/app/...`、`/u/1/app/...`（自動對應同帳號的 `/u/<n>/usage`）以及 `/gem/<id>`
 - **由你決定何時送出**：預設是桌面通知＋確認列，自動送出要你自己去設定頁開啟
 - **自動重設（選用）**：5 小時工作階段歸零時自動在專用對話送出一則短訊息（預設切到最省額度的 **4 Hydrogen／思考程度「低」**），讓下一個工作階段馬上開始倒數，起床可以連續用到兩個工作階段
-- **新版本通知**：從 GitHub 安裝時，每天檢查一次有沒有新版本，有的話發通知並附上更新步驟（只讀版本號，可關閉）
+- **自動更新**：從 Chrome 線上應用程式商店安裝，Chrome 會自動更新到新版本
 - **防重複送出**：多個分頁、手動送出、送出中關閉分頁、生成中按鈕變為停止鈕等情況都有保護
 - **改版時好修**：DOM 選擇器與用量解析各自集中在單一檔案，找不到元素會明確提示
 - **繁體中文介面**，已預留 i18n 多語系結構
@@ -44,18 +44,15 @@ Gemini Queue 是 Chrome 擴充功能，`gemini.google.com` 用量達上限（5 �
 - 不重放或偽造 `gemini.google.com` 的內部請求：送出一律透過頁面上的輸入框與送出按鈕，跟你自己操作完全一樣
 - 不會繞過任何用量限制，只是幫你**延後**送出
 
-## 安裝（載入未封裝項目）
+## 安裝
 
 > 📖 第一次安裝？看 **[新手教學：從安裝到使用](https://ivantw829.github.io/gemini-queue/)**，有從零開始的圖文級步驟、睡前自動重設檢查清單與疑難排解。
 
-1. 下載本專案（按右上角綠色 **Code → Download ZIP** 解壓縮到固定資料夾，或 `git clone https://github.com/ivantw829/gemini-queue.git`）
-2. 開啟 Chrome 網址列輸入 `chrome://extensions`
-3. 打開右上角「開發人員模式」
-4. 按左上角「載入未封裝項目」，選擇這個資料夾（裡面直接有 `manifest.json` 的那層）
-5. 把 **Gemini Queue** 釘選到工具列（拼圖圖示 🧩 → 圖釘 📌）
-6. **已經開著的 `gemini.google.com` 分頁要重新整理一次**，content script 才會載入
+1. 到 **[Chrome 線上應用程式商店的 Gemini Queue 頁面](https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb)**，按「加到 Chrome」
+2. 把 **Gemini Queue** 釘選到工具列（拼圖圖示 🧩 → 圖釘 📌）
+3. **已經開著的 `gemini.google.com` 分頁要重新整理一次**，content script 才會載入
 
-更新程式碼後：在 `chrome://extensions` 按 Gemini Queue 的重新整理鈕 `↻`，再重新整理 `gemini.google.com` 分頁。
+之後有新版本時 Chrome 會自動更新。
 
 ## 使用方式
 
