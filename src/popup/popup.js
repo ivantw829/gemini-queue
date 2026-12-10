@@ -144,7 +144,7 @@
     const tpl = document.getElementById('itemTpl');
     const active = queue.filter((i) => i.status !== STATUS.SENT);
     const countable = active.filter((i) => !i.keepalive);
-    document.getElementById('queueCount').textContent = countable.length ? `(${countable.length})` : '';
+    document.getElementById('queueCount').textContent = countable.length ? String(countable.length) : '';
     document.getElementById('queueEmpty').hidden = active.length > 0;
 
     // 保留正在編輯的 textarea 內容

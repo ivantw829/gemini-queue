@@ -4,21 +4,22 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Gemini Queue</title>
+    <link rel="stylesheet" href="../shared/ui.css" />
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
     <header>
       <h1>Gemini Queue <span id="version" class="version"></span></h1>
       <div class="head-actions">
-        <button id="refresh" class="icon" data-i18n-title="popupRefresh" aria-label="refresh">⟳</button>
-        <button id="openOptions" class="icon" data-i18n-title="popupOptions" aria-label="options">⚙</button>
+        <button id="refresh" class="icon" data-i18n-title="popupRefresh" aria-label="refresh"><i class="ico ico-refresh" aria-hidden="true"></i></button>
+        <button id="openOptions" class="icon" data-i18n-title="popupOptions" aria-label="options"><i class="ico ico-settings" aria-hidden="true"></i></button>
       </div>
     </header>
 
     <div id="updateNotice" class="update-notice small" hidden>
       <span class="msg"></span>
       <a class="link" target="_blank" rel="noopener noreferrer"></a>
-      <button class="close" data-i18n-title="btnDismiss" aria-label="dismiss">×</button>
+      <button class="close" data-i18n-title="btnDismiss" aria-label="dismiss"><i class="ico ico-close" aria-hidden="true"></i></button>
     </div>
 
     <section class="card" id="usageCard">
@@ -40,13 +41,15 @@
           <div class="reset"></div>
         </div>
       </div>
-      <div id="usageStatus" class="status-line"></div>
-      <div id="usageSource" class="muted small"></div>
-      <div id="keepaliveStatus" class="muted small keepalive-status" hidden></div>
+      <div class="usage-foot">
+        <div id="usageStatus" class="status-line"></div>
+        <div id="usageSource" class="muted small"></div>
+        <div id="keepaliveStatus" class="muted small keepalive-status" hidden></div>
+      </div>
     </section>
 
     <section>
-      <h2><span data-i18n="queueTitle"></span> <span id="queueCount" class="count"></span></h2>
+      <h2><i class="ico ico-queue" aria-hidden="true"></i><span data-i18n="queueTitle"></span> <span id="queueCount" class="count"></span></h2>
       <div id="autoSendWarning" class="warn-box small" hidden data-i18n="popupAutoSendOn"></div>
       <ul id="queueList"></ul>
       <p id="queueEmpty" class="muted empty" data-i18n="queueEmpty"></p>
