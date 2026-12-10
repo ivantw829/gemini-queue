@@ -54,6 +54,24 @@ UI = {
 
 # 每版：版本、日期、各語系 (標題, [項目])。項目可含簡單 HTML（<code>）。
 RELEASES = [
+    ('0.2.7', '2026-12-10', {
+        'zh-TW': ('更新前先看新版改了什麼', [
+            'popup 出現「有新版本」提示時，除了「如何更新」，也多了「看更新內容」連結，會直接開啟這一頁的新版那一段，更新前就能知道改了什麼。',
+            '提示文字比較長的語言（例如日文）會把連結排到第二行，不會擠在一起。',
+        ]),
+        'zh-CN': ('更新前先看新版改了什么', [
+            'popup 出现“有新版本”提示时，除了“如何更新”，也多了“查看更新内容”链接，会直接打开这一页的新版那一段，更新前就能知道改了什么。',
+            '提示文字较长的语言（例如日文）会把链接排到第二行，不会挤在一起。',
+        ]),
+        'en': ('See what is new before you update', [
+            'When the popup says a new version is available, it now shows a “What\'s new” link next to “How to update”. It opens this page at the new version, so you can see what changed before updating.',
+            'In languages with longer text, such as Japanese, the links move to a second line instead of getting squeezed.',
+        ]),
+        'ja': ('更新する前に変更点を確認', [
+            'ポップアップに「新しいバージョンがあります」と表示されたとき、「更新方法」に加えて「更新内容を見る」リンクも表示されるようになりました。このページの新しいバージョンの項目が開くので、更新する前に変更点を確認できます。',
+            '日本語のように文が長い言語では、リンクが二行目に回り、詰まって見えないようにしました。',
+        ]),
+    }),
     ('0.2.6', '2026-12-10', {
         'zh-TW': ('更新紀錄頁', [
             '官網新增這個更新紀錄頁，繁中、簡中、英文、日文都有。',
