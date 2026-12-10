@@ -519,7 +519,7 @@
     "message": "自動重設：每週上限已滿，{time} 重置後再送"
   },
   "popupKeepaliveNoData": {
-    "message": "自動重設：尚未讀到 /usage 用量資料，點右上角 ⟳ 更新"
+    "message": "自動重設：尚未讀到 /usage 用量資料，點右上角的循環箭頭圖示更新"
   },
   "popupKeepaliveSoon": {
     "message": "自動重設：開啟 · 工作階段已歸零，約 {time} 送出"
@@ -699,7 +699,7 @@
     "message": "新手教學：從安裝到使用"
   },
   "usageUnknownOpenGemini": {
-    "message": "尚無用量資料，點右上角 ⟳ 讀取 gemini.google.com/usage"
+    "message": "尚無用量資料，點右上角的循環箭頭圖示讀取 gemini.google.com/usage"
   },
   "usageDomStandby": {
     "message": "頁面偵測模式 · 目前未見上限提示"

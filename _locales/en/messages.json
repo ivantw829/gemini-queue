@@ -519,7 +519,7 @@
     "message": "Auto reset: weekly limit reached; will send after it resets at {time}"
   },
   "popupKeepaliveNoData": {
-    "message": "Auto reset: no /usage data yet. Click ⟳ in the top right to refresh"
+    "message": "Auto reset: no /usage data yet. Click the circular arrow icon in the top right to refresh"
   },
   "popupKeepaliveSoon": {
     "message": "Auto reset: on · session has reset, sending around {time}"
@@ -699,7 +699,7 @@
     "message": "Getting started: from install to use"
   },
   "usageUnknownOpenGemini": {
-    "message": "No usage data yet. Click ⟳ in the top right to read gemini.google.com/usage"
+    "message": "No usage data yet. Click the circular arrow icon in the top right to read gemini.google.com/usage"
   },
   "usageDomStandby": {
     "message": "Page detection mode · no limit notice seen"

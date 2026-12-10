@@ -519,7 +519,7 @@
     "message": "自动重置：每周上限已满，{time} 重置后再发送"
   },
   "popupKeepaliveNoData": {
-    "message": "自动重置：尚未读取到 /usage 用量数据，点击右上角 ⟳ 更新"
+    "message": "自动重置：尚未读取到 /usage 用量数据，点击右上角的循环箭头图标更新"
   },
   "popupKeepaliveSoon": {
     "message": "自动重置：开启 · 会话已归零，约 {time} 发送"
@@ -699,7 +699,7 @@
     "message": "新手教程：从安装到使用"
   },
   "usageUnknownOpenGemini": {
-    "message": "暂无用量数据，点击右上角 ⟳ 读取 gemini.google.com/usage"
+    "message": "暂无用量数据，点击右上角的循环箭头图标读取 gemini.google.com/usage"
   },
   "usageDomStandby": {
     "message": "页面检测模式 · 目前未见上限提示"

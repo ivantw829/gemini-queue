@@ -519,7 +519,7 @@
     "message": "自動リセット：週間上限に達しています。{time} のリセット後に送信します"
   },
   "popupKeepaliveNoData": {
-    "message": "自動リセット：/usage の使用量データをまだ取得していません。右上の ⟳ で更新してください"
+    "message": "自動リセット：/usage の使用量データをまだ取得していません。右上の円形の矢印アイコンで更新してください"
   },
   "popupKeepaliveSoon": {
     "message": "自動リセット：オン · セッションがリセットされました。{time} ごろ送信"
@@ -699,7 +699,7 @@
     "message": "入門ガイド：インストールから使い方まで"
   },
   "usageUnknownOpenGemini": {
-    "message": "使用量データがありません。右上の ⟳ で gemini.google.com/usage を読み込んでください"
+    "message": "使用量データがありません。右上の円形の矢印アイコンで gemini.google.com/usage を読み込んでください"
   },
   "usageDomStandby": {
     "message": "ページ検出モード · 現在上限の通知はありません"
