@@ -345,16 +345,16 @@
     else if (st.updatedFrom && GQ.version.compare(current, st.updatedFrom) > 0) kind = 'updated';
     box.hidden = !kind;
     if (!kind) return;
-    const link = box.querySelector('.link');
-    if (kind === 'newer') {
-      box.querySelector('.msg').textContent = t('updateAvailable', { version: st.latest });
-      link.textContent = t('updateHowTo');
-      link.href = GQ.version.UPDATE_GUIDE_URL;
-    } else {
-      box.querySelector('.msg').textContent = t('updateDone', { version: current });
-      link.textContent = t('updateChanges');
-      link.href = GQ.version.changesUrl(t('htmlLang'), current);
-    }
+    const howto = box.querySelector('.howto');
+    const changes = box.querySelector('.changes');
+    const version = kind === 'newer' ? st.latest : current;
+    box.querySelector('.msg').textContent = t(kind === 'newer' ? 'updateAvailable' : 'updateDone', { version });
+    // 有新版本：如何更新＋新版改了什麼；已更新：只看這版改了什麼
+    howto.hidden = kind !== 'newer';
+    howto.textContent = t('updateHowTo');
+    howto.href = GQ.version.UPDATE_GUIDE_URL;
+    changes.textContent = t('updateChanges');
+    changes.href = GQ.version.changesUrl(t('htmlLang'), version);
     box.dataset.kind = kind;
   }
 
@@ -362,7 +362,7 @@
     const kind = document.getElementById('updateNotice').dataset.kind;
     if (kind) send(MSG.UPDATE_DISMISS, { kind });
   });
-  document.querySelector('#updateNotice .link').addEventListener('click', () => {
+  document.querySelector('#updateNotice .changes').addEventListener('click', () => {
     if (document.getElementById('updateNotice').dataset.kind === 'updated') send(MSG.UPDATE_DISMISS, { kind: 'updated' });
   });
 

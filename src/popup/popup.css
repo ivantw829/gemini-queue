@@ -96,7 +96,9 @@ button.confirming, button.confirming:hover { background: var(--err); border-colo
   border-left: 3px solid var(--accent); border-radius: 4px var(--radius-sm) var(--radius-sm) 4px;
   background: var(--accent-soft);
 }
+.update-notice .body { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; min-width: 0; }
 .update-notice .msg { font-weight: 600; }
+.update-notice .links { display: inline-flex; gap: 10px; }
 .update-notice .link { color: var(--link); white-space: nowrap; text-underline-offset: 3px; }
 .update-notice .close {
   display: inline-flex; align-items: center; justify-content: center;

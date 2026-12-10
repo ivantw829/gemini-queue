@@ -67,7 +67,7 @@ scripts/package.sh            # 檢查並產生商店用的 dist/gemini-queue-<�
 
 升版另開一個「Release x.y.z」commit。要上架商店時執行 `scripts/package.sh`，它會先檢查三處版本號是否一致並跑完測試，再打包；上架表單要填的內容在 `store/STORE_LISTING.md`。`docs/` 是 GitHub Pages 官網，推送到 `main` 且改到 `docs/**` 時，會由 `.github/workflows/pages.yml` 自動部署。官網有繁中（根目錄）、`zh-CN/`、`en/`、`ja/` 四頁，以 hreflang 互相標註；改內容時四頁要同步，hero 示範動畫的文字放在各頁的 `<script id="demoStrings">`，新增或移除頁面時也要更新 `docs/sitemap.xml`。
 
-每次發版都要寫更新紀錄：在 `scripts/changelog.py` 的 `RELEASES` 最前面加一筆，四個語系都寫，寫給一般使用者看（說明使用者會看到什麼改變，不寫 commit 或內部實作），再執行 `python3 scripts/changelog.py` 產生 `docs/{,zh-CN/,en/,ja/}changelog/index.html`。這四頁的 header 與 footer 取自各語系首頁，所以要在升版號之後重跑，首頁導覽或頁尾改版後也要重跑。`scripts/package.sh` 會檢查四頁的最新一筆與版本標籤是否等於 `manifest.json` 的版本。popup 更新完成提示的「看更新內容」連結由 `GQ.version.changesUrl()` 依介面語言開對應語系的頁面，並以 `#v<版本>` 錨點跳到該版。
+每次發版都要寫更新紀錄：在 `scripts/changelog.py` 的 `RELEASES` 最前面加一筆，四個語系都寫，寫給一般使用者看（說明使用者會看到什麼改變，不寫 commit 或內部實作），再執行 `python3 scripts/changelog.py` 產生 `docs/{,zh-CN/,en/,ja/}changelog/index.html`。這四頁的 header 與 footer 取自各語系首頁，所以要在升版號之後重跑，首頁導覽或頁尾改版後也要重跑。`scripts/package.sh` 會檢查四頁的最新一筆與版本標籤是否等於 `manifest.json` 的版本。popup 的「有新版本」與「已更新」提示都有「看更新內容」連結，由 `GQ.version.changesUrl()` 依介面語言開對應語系的頁面，並以 `#v<版本>` 錨點跳到該版（有新版本時是新版的版號）。
 
 官網 hero 的示範圖（`.demo-popup`）與分享預覽圖右側都是照擴充功能 popup 畫的（線條圖示、用量卡片底部狀態欄、佇列數量標籤、柔和色塊的狀態標籤），「進階功能」的設定總覽（`.settings-panel`）照設定頁的列與開關畫；popup 或設定頁改版時這三處要一起改。示範的佇列數量由 `script.js` 的 `queueNum` 控制。
 
