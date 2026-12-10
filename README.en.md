@@ -12,7 +12,7 @@
 [![Tests](https://github.com/ivantw829/gemini-queue/actions/workflows/test.yml/badge.svg)](https://github.com/ivantw829/gemini-queue/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[**Add to Chrome**](https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb) ・ [Website and getting-started guide](https://ivantw829.github.io/gemini-queue/en/) ・ [Discord community](https://discord.gg/yEpS7vSJtv)
+[**Add to Chrome**](https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb) ・ [Website and getting-started guide](https://ivantw829.github.io/gemini-queue/en/) ・ [Discord community](https://discord.gg/yEpS7vSJtv) ・ [Changelog](https://ivantw829.github.io/gemini-queue/en/changelog/)
 
 <img src="docs/og-image-en.jpg" width="720" alt="Gemini Queue: when your limit is reached, your message waits in a queue. On the right is the toolbar popup with 5-hour and weekly usage above and the queued message below">
 
@@ -21,6 +21,11 @@
 </div>
 
 > Gemini Queue is an **unofficial**, community-built open-source project. It is not affiliated with, partnered with, or endorsed by Google. "Gemini" is a trademark of Google LLC and is used here only to describe the website this tool works with.
+
+## Contents
+
+- **Using it:** [What is it?](#what-is-it) ・ [Features](#features) ・ [Install](#install) ・ [How to use it](#how-to-use-it) ・ [Privacy and security](#privacy-and-security) ・ [FAQ](#faq) ・ [Getting help](#getting-help)
+- **Technical docs:** [Design principles](#design-principles) ・ [Overall flow](#overall-flow) ・ [Usage detection](#usage-detection) ・ [Interception and attachments](#interception-and-attachments) ・ [Filling the input box](#filling-the-input-box) ・ [Auto reset](#auto-reset) ・ [Other options](#other-options) ・ [Edge cases](#edge-cases) ・ [What usually breaks when gemini.google.com changes](#what-usually-breaks-when-geminigooglecom-changes) ・ [Project structure](#project-structure) ・ [Development and testing](#development-and-testing) ・ [Releasing](#releasing) ・ [Contributing](#contributing) ・ [Working with AI assistants](#working-with-ai-assistants) ・ [License](#license)
 
 ## What is it?
 
@@ -182,15 +187,17 @@ After the quota resets:
 
 Files: `src/content/usage.js`, `src/background/service-worker.js`
 
-`gemini.google.com` sets `X-Frame-Options` to `DENY`, and usage data is loaded dynamically by the Angular front end. The extension therefore uses two tracks: **silent background reads of `/usage`, with the chat page's limit banner as a fallback**.
+`gemini.google.com` can't be embedded (`X-Frame-Options: DENY`), and the usage numbers are loaded dynamically by the Angular front end, so the extension reads usage in two ways.
 
-1. **Reading `https://gemini.google.com/usage` automatically:**
-   - If a `/usage` tab is already open: the rendered "Current usage" and "Weekly limit" cards are read directly (a background tab is reloaded once to get the latest percentages; the user's own tab is never closed).
-   - If no `/usage` tab is open: the service worker, under a single-flight lock, creates an inactive tab in the background (`active: false`, never taking focus, and keeping multi-account paths such as `/u/0` and `/u/1`). Once Angular has rendered the percentages and reset times (about 1–2 seconds), it reads them and closes the temporary tab.
-   - A 5-hour window boundary guard is built in: if the reset time has only just passed (for example, reading a just-expired "1:07 PM" at 13:08), a day is not wrongly added to make it tomorrow.
-2. **DOM limit banner fallback:** on the chat page, specific notice areas (short-text elements such as `rate-limit-banner`, `message-banner` and `role=alert/status`, excluding the input box and message bubbles) are also scanned for limit notices (in English, Traditional Chinese, Simplified Chinese and Japanese). This catches the case where a single model hits its own limit.
+1. **Reading the `/usage` page** (main source)
+   - If a `/usage` tab is already open, it reads the "Current usage" and "Weekly limit" cards directly. A background tab is reloaded once first to get the latest percentages. A tab you opened yourself is never closed.
+   - Otherwise, the service worker opens a background tab that doesn't take focus (`active: false`) and keeps account paths such as `/u/0` and `/u/1`. Once the percentages and reset times have rendered (about 1–2 seconds), it reads them and closes the tab. Only one such tab is open at a time.
+   - Right after a reset time (for example, reading "1:07 PM" at 13:08), it won't mistake that for 1:07 PM tomorrow.
+2. **The limit banner on the chat page** (fallback)
+   - It scans only short text in notice areas such as `rate-limit-banner`, `message-banner` and `role=alert/status`, skipping the input box and message bubbles, and matches limit phrasing in English, Traditional Chinese, Simplified Chinese and Japanese.
+   - This catches the case where one model hits its own limit while `/usage` isn't full yet.
 
-Usage is polled every 2 minutes by default, and multiple tabs share one result.
+Usage is refreshed every 2 minutes by default, and all tabs share one result.
 
 ## Interception and attachments
 
@@ -303,6 +310,8 @@ src/
 test/                        Node unit tests and a browser end-to-end mock page (test/harness/index.html)
 docs/                        Website (GitHub Pages, four languages)
 scripts/package.sh           Checks version numbers and builds the zip for the store
+scripts/changelog.py         Generates the changelog pages in four languages
+store/                       Store listing text and the pages that render the share images
 GUIDE.md                     Getting-started guide (Traditional Chinese)
 TESTING.md                   Manual test checklist (Traditional Chinese)
 PRIVACY.md                   Privacy policy (Traditional Chinese and English)
@@ -312,27 +321,35 @@ Files marked ⚠ are the ones most likely to be affected by a Gemini redesign.
 
 ## Development and testing
 
-There is no build step. To try it in Chrome, open `chrome://extensions`, turn on Developer mode, and use "Load unpacked" to select the project root. The "Simulate "limit reached"" switch in the options page lets you test the whole flow without using up your quota. The manual test checklist is in [TESTING.md](TESTING.md).
+There is no build step and there are no external dependencies. To try it in Chrome, open `chrome://extensions`, turn on Developer mode, and use "Load unpacked" to select the project root. The "Simulate "limit reached"" switch in the options page lets you test the whole flow without using up your quota. The manual test checklist is in [TESTING.md](TESTING.md).
 
-Run all tests:
-
-```bash
-node --test test/
-```
-
-Check JavaScript syntax:
-
-```bash
-for f in $(find src -name '*.js'); do node --check "$f"; done
-```
-
-For the end-to-end tests on the mock page, start a local server, then open `http://localhost:8765/test/harness/index.html`:
-
-```bash
-python3 -m http.server 8765
-```
+| Command | What it does |
+| :--- | :--- |
+| `node --test test/` | Runs all tests |
+| `node --test --test-name-pattern="<name>" test/` | Runs only the tests whose names match |
+| `for f in $(find src -name '*.js'); do node --check "$f"; done` | Checks JavaScript syntax |
+| `python3 -m http.server 8765` | Starts a local server; then open `http://localhost:8765/test/harness/index.html` for the end-to-end tests on the mock page |
+| `python3 scripts/changelog.py` | Generates the changelog pages in four languages |
+| `scripts/package.sh` | Checks version numbers, runs the tests, then builds `dist/gemini-queue-<version>.zip` for the store |
 
 On every push to `main` and every pull request, GitHub Actions runs all tests and the pre-packaging checks.
+
+## Releasing
+
+Bump the patch version for bug fixes and the minor version for new features, in a separate "Release x.y.z" commit. The version must match in three places:
+
+- `version` in `manifest.json`
+- `softwareVersion` and the version tag on the four website pages (`docs/index.html` and `docs/{en,zh-CN,ja}/index.html`)
+- The version row in `store/STORE_LISTING.md`
+
+Every release also needs a changelog entry at the top of `RELEASES` in `scripts/changelog.py`, written in all four languages and describing what users will notice. After bumping the version, run `python3 scripts/changelog.py` to regenerate the changelog pages.
+
+After pushing to `main`:
+
+- If anything under `docs/**` changed, [pages.yml](.github/workflows/pages.yml) deploys the website.
+- Copies not installed from the store read `manifest.json` on `main` once a day. When there's a newer version, the popup says so, with a "What's new" link. Store copies are updated by Chrome and skip this check.
+
+Before uploading to the store, run `scripts/package.sh`. It confirms the version numbers and changelog match, runs the tests, then builds the zip. What to fill in on the store listing form is in [store/STORE_LISTING.md](store/STORE_LISTING.md).
 
 ## Contributing
 
@@ -343,6 +360,10 @@ Contributions of every kind are welcome:
 - **Translations**: copy `_locales/zh_TW/messages.json` to `_locales/<locale>/messages.json` and translate the `message` fields (keep the `{name}` named placeholders). New interface text must be added to all four locales; the tests check that the keys match
 
 Before opening a pull request, please keep to these rules: zero external dependencies and no build step, no new permissions, no forged chat API requests, interface text in `_locales`, and passing tests in `test/`.
+
+## Working with AI assistants
+
+[CLAUDE.md](CLAUDE.md) is a project guide for AI coding assistants such as Claude Code. It covers the architecture, the invariants that prevent duplicate sends, the release steps and the design constraints (for example, no new permissions and no message text in the debug log). AI assistants read it automatically before making changes, and it also works as a quick architecture overview for human contributors. When you change the architecture or a flow, please update CLAUDE.md too (it is written in Traditional Chinese).
 
 ## License
 

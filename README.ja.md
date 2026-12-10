@@ -12,7 +12,7 @@
 [![テスト](https://github.com/ivantw829/gemini-queue/actions/workflows/test.yml/badge.svg)](https://github.com/ivantw829/gemini-queue/actions/workflows/test.yml)
 [![ライセンス：MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[**Chrome に追加**](https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb) ・ [公式サイトと入門ガイド](https://ivantw829.github.io/gemini-queue/ja/) ・ [Discord コミュニティ](https://discord.gg/yEpS7vSJtv)
+[**Chrome に追加**](https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb) ・ [公式サイトと入門ガイド](https://ivantw829.github.io/gemini-queue/ja/) ・ [Discord コミュニティ](https://discord.gg/yEpS7vSJtv) ・ [更新履歴](https://ivantw829.github.io/gemini-queue/ja/changelog/)
 
 <img src="docs/og-image-ja.jpg" width="720" alt="Gemini Queue：上限に達したら、メッセージはキューで待機。右側はツールバーのポップアップで、上に 5 時間と週間の使用量、下にキュー内のメッセージ">
 
@@ -21,6 +21,11 @@
 </div>
 
 > Gemini Queue は**非公式**のコミュニティ製オープンソースプロジェクトです。Google との提携、協力、承認の関係はありません。「Gemini」は Google LLC の商標であり、ここでは本ツールが対応するサイトを示すためだけに使っています。
+
+## 目次
+
+- **使い方**：[これは何？](#これは何) ・ [機能](#機能) ・ [インストール](#インストール) ・ [使い方](#使い方) ・ [プライバシーと安全性](#プライバシーと安全性) ・ [よくある質問](#よくある質問) ・ [サポート](#サポート)
+- **技術ドキュメント**：[設計方針](#設計方針) ・ [全体の流れ](#全体の流れ) ・ [使用量の検知](#使用量の検知) ・ [送信の横取りと添付ファイル](#送信の横取りと添付ファイル) ・ [入力欄への入力](#入力欄への入力) ・ [自動リセット](#自動リセット) ・ [設定ページのそのほかの項目](#設定ページのそのほかの項目) ・ [エッジケースの扱い](#エッジケースの扱い) ・ [gemini.google.com の画面変更で壊れやすい箇所](#geminigooglecom-の画面変更で壊れやすい箇所) ・ [プロジェクト構成](#プロジェクト構成) ・ [開発とテスト](#開発とテスト) ・ [リリース](#リリース) ・ [コントリビューション](#コントリビューション) ・ [AI アシスタントとの開発](#ai-アシスタントとの開発) ・ [ライセンス](#ライセンス)
 
 ## これは何？
 
@@ -182,15 +187,17 @@ Chrome を閉じているあいだは、スケジュールを実行できませ�
 
 関連ファイル：`src/content/usage.js`、`src/background/service-worker.js`
 
-`gemini.google.com` は `X-Frame-Options` が `DENY` で、使用量のデータは Angular のフロントエンドが動的に読み込みます。そのため本拡張機能は、**`/usage` のバックグラウンド取得と、チャットページの上限バナーによる予備の検知**という 2 系統の仕組みを使っています。
+`gemini.google.com` は埋め込みを許可しておらず（`X-Frame-Options: DENY`）、使用量の数値も Angular のフロントエンドが動的に読み込みます。そのため、拡張機能は 2 つの方法で使用量を判断します。
 
-1. **`https://gemini.google.com/usage` の自動読み取り**：
-   - すでに `/usage` タブが開いている場合：描画済みの「現在の使用量」と「週間上限」のカードを直接読み取る（タブがバックグラウンドにあれば、最新の割合を得るために一度再読み込みする。ユーザー自身のタブを閉じることは決してない）。
-   - `/usage` タブが開いていない場合：Service Worker がシングルフライトのロックのもとで、バックグラウンドに非アクティブなタブを作る（`active: false` でフォーカスを一切奪わず、`/u/0`、`/u/1` などの複数アカウントのパスも保持する）。Angular が割合とリセット時刻を描画したら（約 1〜2 秒）すぐに読み取り、その一時タブを自動で閉じる。
-   - 5 時間の区切りに対する保護を備えている。リセット時刻を過ぎた直後（たとえば 13:08 に、過ぎたばかりの「午後 1:07」を読み取った場合）でも、誤って 1 日足して翌日と判定することはない。
-2. **DOM の上限バナーによる予備の検知**：チャットページでは、特定の通知領域（`rate-limit-banner`、`message-banner`、`role=alert/status` などの短いテキスト要素。入力欄とメッセージの吹き出しは除く）に上限の通知が出ていないかも同時に調べる（英語、繁体字中国語、簡体字中国語、日本語に対応）。特定のモデルだけが制限に達した場合も、すぐに検知できる。
+1. **`/usage` ページの読み取り**（主な情報源）
+   - `/usage` タブがすでに開いていれば、「現在の使用量」と「週間上限」の 2 枚のカードを直接読み取ります。タブがバックグラウンドにある場合は、最新の割合を得るために一度再読み込みします。ユーザーが自分で開いたタブは閉じません。
+   - 開いていなければ、service worker がフォーカスを奪わないタブ（`active: false`）をバックグラウンドで開きます。`/u/0`、`/u/1` などのアカウントのパスはそのまま保ちます。割合とリセット時刻が描画されたら（約 1〜2 秒）読み取って閉じます。同時に開くのは 1 つだけです。
+   - リセット時刻を過ぎた直後（たとえば 13:08 に「午後 1:07」を読み取った場合）でも、翌日の 1:07 と取り違えることはありません。
+2. **チャットページの上限バナー**（予備）
+   - `rate-limit-banner`、`message-banner`、`role=alert/status` などの通知領域にある短いテキストだけを調べ、入力欄とメッセージの吹き出しは除外します。そのうえで英語、繁体字中国語、簡体字中国語、日本語の上限の文言と照合します。
+   - 特定のモデルだけが上限に達し、`/usage` はまだ満杯でない場合は、こちらで検知します。
 
-使用量の確認間隔は初期設定で 2 分で、複数のタブが同じ結果を共有します。
+使用量は初期設定で 2 分ごとに更新され、複数のタブが同じ結果を共有します。
 
 ## 送信の横取りと添付ファイル
 
@@ -303,6 +310,8 @@ src/
 test/                        Node のユニットテストと、ブラウザでのエンドツーエンド模擬テストページ（test/harness/index.html）
 docs/                        公式サイト（GitHub Pages、4 言語）
 scripts/package.sh           バージョン番号を確認し、ストア用の zip を作る
+scripts/changelog.py         4 言語の更新履歴ページを生成する
+store/                       ストア掲載用の文章と、共有用プレビュー画像を描画するページ
 GUIDE.md                     入門ガイド（繁体字中国語）
 TESTING.md                   手動テストのチェックリスト（繁体字中国語）
 PRIVACY.md                   プライバシーポリシー（繁体字中国語と英語）
@@ -312,27 +321,35 @@ PRIVACY.md                   プライバシーポリシー（繁体字中国語
 
 ## 開発とテスト
 
-ビルドは不要です。Chrome で実際に試すには、`chrome://extensions` でデベロッパーモードをオンにし、「パッケージ化されていない拡張機能を読み込む」でプロジェクトのルートを選びます。設定ページの「「上限到達」をシミュレート」のスイッチを使うと、利用枠を使い切らなくても一連の流れを試せます。手動テストのチェックリストは [TESTING.md](TESTING.md) にあります。
+ビルドは不要で、外部への依存もありません。Chrome で実際に試すには、`chrome://extensions` でデベロッパーモードをオンにし、「パッケージ化されていない拡張機能を読み込む」でプロジェクトのルートを選びます。設定ページの「「上限到達」をシミュレート」のスイッチを使うと、利用枠を使い切らなくても一連の流れを試せます。手動テストのチェックリストは [TESTING.md](TESTING.md) にあります。
 
-すべてのテストを実行する：
-
-```bash
-node --test test/
-```
-
-JavaScript の構文を確認する：
-
-```bash
-for f in $(find src -name '*.js'); do node --check "$f"; done
-```
-
-模擬ページでのエンドツーエンドテストは、ローカルサーバーを起動してから `http://localhost:8765/test/harness/index.html` を開きます。
-
-```bash
-python3 -m http.server 8765
-```
+| コマンド | 内容 |
+| :--- | :--- |
+| `node --test test/` | すべてのテストを実行する |
+| `node --test --test-name-pattern="<名前>" test/` | 名前が一致するテストだけを実行する |
+| `for f in $(find src -name '*.js'); do node --check "$f"; done` | JavaScript の構文を確認する |
+| `python3 -m http.server 8765` | ローカルサーバーを起動する。続けて `http://localhost:8765/test/harness/index.html` を開くと、模擬ページでエンドツーエンドテストを実行できる |
+| `python3 scripts/changelog.py` | 4 言語の更新履歴ページを生成する |
+| `scripts/package.sh` | バージョン番号を確認してテストを実行し、ストア用の `dist/gemini-queue-<バージョン>.zip` を作る |
 
 `main` へのプッシュとプルリクエストの作成のたびに、GitHub Actions がすべてのテストとパッケージ前の確認を自動で実行します。
+
+## リリース
+
+不具合の修正ではパッチ番号を、新機能ではマイナー番号を上げ、「Release x.y.z」という別のコミットにします。次の 3 か所のバージョン番号をそろえてください。
+
+- `manifest.json` の `version`
+- 公式サイトの 4 言語のページ（`docs/index.html`、`docs/{en,zh-CN,ja}/index.html`）の `softwareVersion` とバージョン表示
+- `store/STORE_LISTING.md` のバージョンの行
+
+リリースのたびに、`scripts/changelog.py` の `RELEASES` の先頭に更新履歴を 1 件追加します。4 言語すべてで、ユーザーから見て何が変わるかを書きます。バージョン番号を上げたあとに `python3 scripts/changelog.py` を実行し、更新履歴ページを作り直してください。
+
+`main` にプッシュしたあとは、次のように動きます。
+
+- `docs/**` に変更があれば、[pages.yml](.github/workflows/pages.yml) が公式サイトを自動でデプロイします。
+- ストア以外から入れた拡張機能は、1 日 1 回 `main` の `manifest.json` を読み、新しいバージョンがあればポップアップに「更新内容を見る」リンク付きで知らせます。ストア版は Chrome が自動で更新するため、この確認は行いません。
+
+ストアに公開する前に `scripts/package.sh` を実行します。バージョン番号と更新履歴が一致しているかを確認し、テストを通してから zip を作ります。掲載フォームに入力する内容は [store/STORE_LISTING.md](store/STORE_LISTING.md) にあります。
 
 ## コントリビューション
 
@@ -343,6 +360,10 @@ python3 -m http.server 8765
 - **翻訳**：`_locales/zh_TW/messages.json` を `_locales/<ロケール>/messages.json` にコピーし、`message` の値を翻訳してください（`{name}` 形式の名前付きプレースホルダはそのまま残す）。表示テキストを追加するときは 4 つのロケールすべてに加える必要があり、テストでキーの一致を確認しています
 
 プルリクエストを出す前に、次の点を守ってください。外部への依存なしでビルド不要であること、権限を追加しないこと、チャット API のリクエストを偽造しないこと、表示テキストを `_locales` に置くこと、`test/` のテストに通ること。
+
+## AI アシスタントとの開発
+
+[CLAUDE.md](CLAUDE.md) は、Claude Code などの AI コーディングアシスタント向けのプロジェクト説明です。アーキテクチャの要点、重複送信を防ぐための不変条件、リリース手順、設計上の制約（権限を追加しない、debug ログにメッセージ本文を残さない、など）をまとめています。AI に修正を頼むと最初に自動で読み込まれ、人間のコントリビューターにとっても構成をすばやくつかむ入口になります。構成や処理の流れを変えたときは、CLAUDE.md（繁体字中国語）も更新してください。
 
 ## ライセンス
 

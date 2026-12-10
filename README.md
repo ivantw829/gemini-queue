@@ -12,7 +12,7 @@
 [![測試](https://github.com/ivantw829/gemini-queue/actions/workflows/test.yml/badge.svg)](https://github.com/ivantw829/gemini-queue/actions/workflows/test.yml)
 [![授權：MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[**安裝到 Chrome**](https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb) ・ [官方網站與新手教學](https://ivantw829.github.io/gemini-queue/) ・ [Discord 討論群組](https://discord.gg/yEpS7vSJtv)
+[**安裝到 Chrome**](https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb) ・ [官方網站與新手教學](https://ivantw829.github.io/gemini-queue/) ・ [Discord 討論群組](https://discord.gg/yEpS7vSJtv) ・ [更新紀錄](https://ivantw829.github.io/gemini-queue/changelog/)
 
 <img src="docs/og-image.jpg" width="720" alt="Gemini Queue：用量滿了，訊息先排隊。右側是工具列 popup，上方是 5 小時與每週用量，下方是排隊中的訊息">
 
@@ -21,6 +21,11 @@
 </div>
 
 > Gemini Queue 是**非官方**的社群開源專案，與 Google 沒有隸屬、合作或背書關係。「Gemini」是 Google LLC 的商標，這裡只用來說明本工具適用的網站。
+
+## 目錄
+
+- **使用說明**：[這是什麼？](#這是什麼) ・ [功能](#功能) ・ [安裝](#安裝) ・ [使用方式](#使用方式) ・ [隱私與安全](#隱私與安全) ・ [常見問題](#常見問題) ・ [取得協助](#取得協助)
+- **技術文件**：[設計原則](#設計原則) ・ [整體流程](#整體流程) ・ [用量偵測](#用量偵測) ・ [攔截與附件](#攔截與附件) ・ [填入輸入框](#填入輸入框) ・ [自動重設](#自動重設) ・ [設定頁其他項目](#設定頁其他項目) ・ [邊緣情況處理](#邊緣情況處理) ・ [gemini.google.com 改版時最容易壞的地方](#geminigooglecom-改版時最容易壞的地方) ・ [專案結構](#專案結構) ・ [開發與測試](#開發與測試) ・ [發版](#發版) ・ [參與貢獻](#參與貢獻) ・ [AI 輔助維護](#ai-輔助維護) ・ [授權](#授權)
 
 ## 這是什麼？
 
@@ -182,15 +187,17 @@ Chrome 關閉時無法執行排程。下次打開 Chrome 會自動重建排程�
 
 相關檔案：`src/content/usage.js`、`src/background/service-worker.js`
 
-由於 `gemini.google.com` 的 `X-Frame-Options` 為 `DENY`，且用量資料由 Angular 前端動態載入，本擴充功能採用 **`/usage` 背景靜默擷取 ＋ 聊天頁上限橫幅備援** 雙軌機制：
+`gemini.google.com` 不允許被內嵌（`X-Frame-Options: DENY`），用量數字又是 Angular 前端動態載入的，所以擴充功能用兩條路線判斷用量。
 
-1. **自動讀取 `https://gemini.google.com/usage`**：
-   - 若已經開著 `/usage` 分頁：直接讀取其渲染後的「目前用量」與「每週上限」卡片（若分頁在背景則重新整理一次以取得最新百分比，絕不會關閉使用者自己的分頁）。
-   - 若沒有開著 `/usage` 分頁：Service Worker 以單飛鎖定（single-flight）在背景建立一個非作用中分頁（`active: false`，完全不搶焦點，並自動保留 `/u/0`、`/u/1` 等多帳號路徑），等 Angular 渲染出百分比與重設時間後（約 1–2 秒）立即讀取並自動關閉該暫時分頁。
-   - 內建 5 小時視窗時界保護：若剛過重置時間（例如 13:08 讀到剛過期的「下午 1:07」），不會誤加一天判成明天。
-2. **DOM 上限橫幅備援**：在聊天頁同時掃描特定提示區域（`rate-limit-banner`、`message-banner`、`role=alert/status` 等短文字元素，排除輸入框與對話氣泡）是否出現上限提示（涵蓋英文、繁中、簡中、日文）；即使某個特定模型單獨觸發限制也能即時攔截。
+1. **讀取 `/usage` 頁面**（主要來源）
+   - 已經開著 `/usage` 分頁時，直接讀「目前用量」與「每週上限」兩張卡片。分頁在背景的話會先重新整理一次，拿到最新的百分比。使用者自己開的分頁不會被關掉。
+   - 沒有開著的話，service worker 會在背景開一個不搶焦點的分頁（`active: false`），並保留 `/u/0`、`/u/1` 這類帳號路徑。等百分比與重置時間渲染出來（約 1–2 秒）就讀取並關閉，同一時間只會開一個。
+   - 剛過重置時間時（例如 13:08 讀到「下午 1:07」），不會誤判成隔天的 1:07。
+2. **聊天頁的上限橫幅**（備援）
+   - 只掃描 `rate-limit-banner`、`message-banner`、`role=alert/status` 這類提示區的短文字，排除輸入框與對話氣泡，再比對英文、繁中、簡中、日文的上限句型。
+   - 某個模型單獨達到上限、`/usage` 卻還沒滿的時候，靠這條路線攔截。
 
-用量輪詢頻率預設 2 分鐘，多個分頁共用同一份結果。
+用量預設每 2 分鐘更新一次，多個分頁共用同一份結果。
 
 ## 攔截與附件
 
@@ -303,6 +310,8 @@ src/
 test/                        Node 單元測試與瀏覽器端對端模擬測試頁（test/harness/index.html）
 docs/                        官方網站（GitHub Pages，四個語系）
 scripts/package.sh           檢查版本號並打包商店用的 zip
+scripts/changelog.py         產生四個語系的更新紀錄頁
+store/                       商店上架文案與分享預覽圖的產生頁
 GUIDE.md                     新手教學：從安裝到使用
 TESTING.md                   手動測試清單
 PRIVACY.md                   中英雙語隱私權政策
@@ -312,27 +321,35 @@ PRIVACY.md                   中英雙語隱私權政策
 
 ## 開發與測試
 
-不需要建置。要在 Chrome 實測時，到 `chrome://extensions` 開啟開發人員模式，用「載入未封裝項目」選擇專案根目錄即可。設定頁的「模擬用量已滿」開關可以在額度沒用完時測試整個流程，手動測試清單在 [TESTING.md](TESTING.md)。
+不需要建置，也沒有外部相依套件。要在 Chrome 實測時，到 `chrome://extensions` 開啟開發人員模式，用「載入未封裝項目」選擇專案根目錄即可。設定頁的「模擬「用量已滿」」開關可以在額度沒用完時測試整個流程，手動測試清單在 [TESTING.md](TESTING.md)。
 
-執行全部測試：
-
-```bash
-node --test test/
-```
-
-JS 語法檢查：
-
-```bash
-for f in $(find src -name '*.js'); do node --check "$f"; done
-```
-
-模擬頁面的端對端測試，先啟動本機伺服器，再開啟 `http://localhost:8765/test/harness/index.html`：
-
-```bash
-python3 -m http.server 8765
-```
+| 指令 | 說明 |
+| :--- | :--- |
+| `node --test test/` | 執行全部測試 |
+| `node --test --test-name-pattern="<名稱>" test/` | 只跑名稱符合的測試 |
+| `for f in $(find src -name '*.js'); do node --check "$f"; done` | JS 語法檢查 |
+| `python3 -m http.server 8765` | 啟動本機伺服器，再開 `http://localhost:8765/test/harness/index.html` 跑模擬頁面的端對端測試 |
+| `python3 scripts/changelog.py` | 產生四個語系的更新紀錄頁 |
+| `scripts/package.sh` | 檢查版本號、跑完測試，再打包商店用的 `dist/gemini-queue-<版本>.zip` |
 
 推送到 `main` 或開 PR 時，GitHub Actions 會自動跑全部測試與打包前檢查。
+
+## 發版
+
+修 bug 升 patch 版號，加新功能升 minor 版號，並另開一個「Release x.y.z」commit。以下三處的版本號要一致：
+
+- `manifest.json` 的 `version`
+- 官網四個語系頁（`docs/index.html`、`docs/{en,zh-CN,ja}/index.html`）的 `softwareVersion` 與版本標籤
+- `store/STORE_LISTING.md` 的版本列
+
+每次發版都要在 `scripts/changelog.py` 的 `RELEASES` 最前面加一筆更新紀錄，四個語系都寫，內容是使用者會看到的改變。升完版號後執行 `python3 scripts/changelog.py`，重新產生更新紀錄頁。
+
+推送到 `main` 之後：
+
+- 有改到 `docs/**` 時，[pages.yml](.github/workflows/pages.yml) 會自動部署官網。
+- 不是從商店安裝的擴充功能，每天會讀一次 `main` 上的 `manifest.json`，發現新版本就在 popup 提示，並附上「看更新內容」連結。商店版由 Chrome 自動更新，不做這項檢查。
+
+上架商店前執行 `scripts/package.sh`，它會確認版本號與更新紀錄一致、跑完測試，再產生 zip。上架表單要填的內容在 [store/STORE_LISTING.md](store/STORE_LISTING.md)。
 
 ## 參與貢獻
 
@@ -343,6 +360,10 @@ python3 -m http.server 8765
 - **翻譯**：複製 `_locales/zh_TW/messages.json` 到 `_locales/<語系>/messages.json`，翻譯 `message` 欄位（保留 `{name}` 具名佔位符）；新增介面文字時四個語系都要補上，測試會檢查鍵值一致
 
 開 PR 前請保持：零外部依賴與免建置、不新增權限、不偽造聊天 API 請求、介面文字放入 `_locales`，並通過 `test/` 測試。
+
+## AI 輔助維護
+
+[CLAUDE.md](CLAUDE.md) 是寫給 Claude Code 等 AI 程式助理的專案說明，記錄架構重點、防止重複送出的不變量、發版步驟與設計約束（例如不新增權限、debug log 不記錄訊息內容）。請 AI 協助修改前會自動讀取這份文件，人類貢獻者也可以拿它當作快速了解架構的入口。修改架構或流程時，請一併更新 CLAUDE.md。
 
 ## 授權
 
