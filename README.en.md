@@ -14,7 +14,9 @@
 
 [**Add to Chrome**](https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb) ・ [Website and getting-started guide](https://ivantw829.github.io/gemini-queue/en/) ・ [Discord community](https://discord.gg/yEpS7vSJtv)
 
-<img src="docs/og-image-en.jpg" width="720" alt="Gemini Queue: when your limit is reached, your message waits in a queue">
+<img src="docs/og-image-en.jpg" width="720" alt="Gemini Queue: when your limit is reached, your message waits in a queue. On the right is the toolbar popup with 5-hour and weekly usage above and the queued message below">
+
+<sub>On the right is the toolbar popup: the 5-hour and weekly usage bars at the top, with "Limit reached" in the card's footer, and the queue below, where each message shows a status badge, the chat id, the time it was queued and its attachments.</sub>
 
 </div>
 
@@ -81,7 +83,7 @@ If several messages are queued for the same conversation, the next one is handle
 
 ### Managing the queue
 
-Click the toolbar icon to see the queue. Each message can be **edited**, **tried now** (opens the original conversation and restores it) or **deleted**. The ⚙ in the top right opens the options page, where you can adjust notifications, how often usage is refreshed, auto-send and auto reset.
+Click the toolbar icon to see the queue. Each message can be **edited**, **tried now** (opens the original conversation and restores it) or **deleted**. There are two icons in the top right: the circular arrow is "Refresh usage", and the sliders icon opens the options page, where you can adjust notifications, how often usage is refreshed, auto-send and auto reset.
 
 ### Auto reset (optional, off by default)
 
@@ -229,9 +231,11 @@ Other behavior:
 
 ## Other options
 
+The options page has a section nav on the left (a strip across the top in narrow windows) with six sections: Sending, Notifications, Auto reset, Data, Debugging and About, with Updates under About. Checkboxes are shown as switches, and dark mode follows your system appearance.
+
 - Desktop notifications on/off, usage polling interval, automatic new-version check on/off
 - Debug log on/off with view / copy / clear, simulate "limit reached" (for testing, see [TESTING.md](TESTING.md)), clear all data
-- The popup also shows the countdown to reset and the data source; deleting a queue item takes a two-step confirmation
+- The popup also shows the countdown to reset, and the strip at the bottom of the usage card shows whether you are at the limit and where the data came from; deleting a queue item takes a two-step confirmation
 
 ## Edge cases
 
