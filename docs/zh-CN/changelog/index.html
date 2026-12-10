@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>更新日志 — Gemini Queue</title>
+  <meta name="description" content="Gemini Queue 每个版本的更新内容，从首次发布的 v0.1.0 到最新版，包括新功能、界面改版与修复。">
+  <meta name="author" content="ivantw829">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://ivantw829.github.io/gemini-queue/zh-CN/changelog/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://ivantw829.github.io/gemini-queue/changelog/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://ivantw829.github.io/gemini-queue/zh-CN/changelog/">
+  <link rel="alternate" hreflang="en" href="https://ivantw829.github.io/gemini-queue/en/changelog/">
+  <link rel="alternate" hreflang="ja" href="https://ivantw829.github.io/gemini-queue/ja/changelog/">
+  <link rel="alternate" hreflang="x-default" href="https://ivantw829.github.io/gemini-queue/en/changelog/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ivantw829.github.io/gemini-queue/zh-CN/changelog/">
+  <meta property="og:site_name" content="Gemini Queue">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:title" content="更新日志 — Gemini Queue">
+  <meta property="og:description" content="Gemini Queue 每个版本的更新内容，从首次发布的 v0.1.0 到最新版，包括新功能、界面改版与修复。">
+  <meta property="og:image" content="https://ivantw829.github.io/gemini-queue/og-image-zh-CN.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="更新日志 — Gemini Queue">
+  <meta name="twitter:description" content="Gemini Queue 每个版本的更新内容，从首次发布的 v0.1.0 到最新版，包括新功能、界面改版与修复。">
+  <meta name="twitter:image" content="https://ivantw829.github.io/gemini-queue/og-image-zh-CN.jpg">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon32.png">
+  <link rel="icon" type="image/png" sizes="128x128" href="../../assets/icon128.png">
+  <link rel="apple-touch-icon" href="../../assets/icon128.png">
+
+  <link rel="stylesheet" href="../../styles.css">
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem('gq-docs-theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (dark ? 'dark' : 'light'));
+    })();
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://ivantw829.github.io/gemini-queue/zh-CN/changelog/#webpage",
+  "url": "https://ivantw829.github.io/gemini-queue/zh-CN/changelog/",
+  "name": "更新日志 — Gemini Queue",
+  "description": "Gemini Queue 每个版本的更新内容，从首次发布的 v0.1.0 到最新版，包括新功能、界面改版与修复。",
+  "inLanguage": "zh-Hans",
+  "isPartOf": {
+    "@id": "https://ivantw829.github.io/gemini-queue/#website"
+  },
+  "about": {
+    "@id": "https://ivantw829.github.io/gemini-queue/#app"
+  },
+  "dateModified": "2026-12-10",
+  "primaryImageOfPage": "https://ivantw829.github.io/gemini-queue/og-image-zh-CN.jpg"
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#top">跳到主要内容</a>
+
+  <!-- 由各語系 index.html 的 header 轉換而來，改首頁的 header 時這裡要跟著改 -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../#top" aria-label="Gemini Queue 首页">
+        <img src="../../assets/icon32.png" alt="Gemini Queue 图标" width="28" height="28">
+        <span>Gemini Queue</span>
+        <span class="version-tag">v0.2.5</span>
+      </a>
+
+      <nav aria-label="主导航">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="../#workflow">工作流程</a></li>
+          <li><a href="../#features">核心特色</a></li>
+          <li><a href="../#install">安装教程</a></li>
+          <li><a href="../#advanced">进阶功能</a></li>
+          <li><a href="../#privacy">隐私安全</a></li>
+          <li><a href="../#faq">常见问题</a></li>
+          <li><a href="./" class="active" aria-current="page">更新日志</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <details class="lang-menu">
+          <summary class="icon-btn lang-btn" aria-label="切换语言" title="切换语言">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          </summary>
+          <ul class="lang-list">
+            <li><a href="../../changelog/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+            <li><a href="../../zh-CN/changelog/" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">简体中文</a></li>
+            <li><a href="../../en/changelog/" hreflang="en" lang="en">English</a></li>
+            <li><a href="../../ja/changelog/" hreflang="ja" lang="ja">日本語</a></li>
+          </ul>
+        </details>
+
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
+          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a class="btn btn-ghost btn-sm nav-cta" href="https://github.com/ivantw829/gemini-queue" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn-primary btn-sm nav-cta" href="https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">添加到 Chrome</a>
+
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navLinks">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="section changelog">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">更新日志</p>
+          <h2>每个版本改了什么</h2>
+          <p class="lead">从 Chrome 应用商店安装会自动更新。当前的版本号可以在设置页的“关于”区块看到。</p>
+        </div>
+
+        <div class="release-list">
+        <article class="release" id="v0.2.6">
+          <div class="release-meta">
+            <a class="release-version" href="#v0.2.6">v0.2.6</a>
+            <time datetime="2026-12-10">2026 年 12 月 10 日</time>
+            <span class="release-latest">最新版本</span>
+          </div>
+          <div class="release-body">
+            <h3>更新日志页</h3>
+            <ul>
+            <li>官网新增这个更新日志页，繁中、简中、英文、日文都有。</li>
+            <li>更新后 popup 出现的“查看更新内容”链接，现在会打开这一页，并直接跳到你刚更新的版本。扩展界面是哪个语言，就打开哪个语言的页面。原本这个链接打开的是 GitHub 上的提交记录，普通用户不容易看懂。</li>
+            </ul>
+          </div>
+        </article>
+        <article class="release" id="v0.2.5">
+          <div class="release-meta">
+            <a class="release-version" href="#v0.2.5">v0.2.5</a>
+            <time datetime="2026-12-10">2026 年 12 月 10 日</time>
+          </div>
+          <div class="release-body">
+            <h3>用词跟上新版 popup</h3>
+            <ul>
+            <li>popup 的用量提示原本写“点右上角 ⟳”，改成“点右上角的循环箭头图标”，和新版 popup 的图标对得上。</li>
+            <li>新手教程、README 与官网的说明，都改为描述新版的 popup 与设置页。</li>
+            </ul>
+          </div>
+        </article>
+        <article class="release" id="v0.2.4">
+          <div class="release-meta">
+            <a class="release-version" href="#v0.2.4">v0.2.4</a>
+            <time datetime="2026-12-10">2026 年 12 月 10 日</time>
+          </div>
+          <div class="release-body">
+            <h3>popup 改版</h3>
+            <ul>
+            <li>popup 换成和设置页一致的配色与版面，区块之间用细线分隔。</li>
+            <li>右上角的刷新、设置与移除按钮，从 ⟳、⚙、× 符号改成线条图标。</li>
+            <li>队列标题加上图标，消息数量从“(n)”改成小标签。</li>
+            <li>每条消息的状态改用柔和色块的标签，百分比等数字改用等宽字体，更容易对齐。</li>
+            <li>用量卡片的状态说明移到卡片底部的状态栏。</li>
+            </ul>
+          </div>
+        </article>
+        <article class="release" id="v0.2.3">
+          <div class="release-meta">
+            <a class="release-version" href="#v0.2.3">v0.2.3</a>
+            <time datetime="2026-12-10">2026 年 12 月 10 日</time>
+          </div>
+          <div class="release-body">
+            <h3>设置页改版</h3>
+            <ul>
+            <li>设置页左侧新增区块导航，滚动时会标出当前所在的区块。窗口宽度在 860px 以下时，导航改成页面上方的横条。</li>
+            <li>设置分成六个区块：发送、通知、自动重置、数据、调试，以及包含版本更新的“关于”。</li>
+            <li>复选框改成开关，各项设置的控件靠右对齐，提醒与状态消息的样式也重新设计。</li>
+            <li>原有的设置值都会保留，更新后不必重新设置。</li>
+            </ul>
+          </div>
+        </article>
+        <article class="release" id="v0.2.2">
+          <div class="release-meta">
+            <a class="release-version" href="#v0.2.2">v0.2.2</a>
+            <time datetime="2026-12-09">2026 年 12 月 9 日</time>
+          </div>
+          <div class="release-body">
+            <h3>上架 Chrome 应用商店</h3>
+            <ul>
+            <li>Gemini Queue 开始在 Chrome 应用商店提供。从商店安装后，新版本会自动更新。</li>
+            <li>官网与说明文档里的安装链接都改为商店页面。</li>
+            <li>扩展本身的功能没有变动。</li>
+            </ul>
+          </div>
+        </article>
+        <article class="release" id="v0.2.1">
+          <div class="release-meta">
+            <a class="release-version" href="#v0.2.1">v0.2.1</a>
+            <time datetime="2026-12-09">2026 年 12 月 9 日</time>
+          </div>
+          <div class="release-body">
+            <h3>新图标</h3>
+            <ul>
+            <li>换上新图标：蓝色底上一个白色播放箭头，旁边三条渐淡的横条代表排队中的消息。</li>
+            <li>16px 与 32px 的小尺寸图标逐一对齐像素，放在工具栏上更清晰。</li>
+            </ul>
+          </div>
+        </article>
+        <article class="release" id="v0.2.0">
+          <div class="release-meta">
+            <a class="release-version" href="#v0.2.0">v0.2.0</a>
+            <time datetime="2026-12-09">2026 年 12 月 9 日</time>
+          </div>
+          <div class="release-body">
+            <h3>英文、日文、简体中文界面</h3>
+            <ul>
+            <li>界面新增 English、日本語、简体中文，根据 Chrome 的界面语言自动切换。其他语言会显示英文。</li>
+            <li>可以识别以日文或简体中文显示的 Gemini 页面，包括发送、停止与移除附件按钮、用量上限提示、<code>/usage</code> 页面的用量卡片，以及各种重置时间的写法。</li>
+            <li>Gemini 的显示语言跟随 Google 账号设置，与 Chrome 的语言无关，所以即使扩展是中文界面，Gemini 是日文也一样能用。</li>
+            </ul>
+          </div>
+        </article>
+        <article class="release" id="v0.1.1">
+          <div class="release-meta">
+            <a class="release-version" href="#v0.1.1">v0.1.1</a>
+            <time datetime="2026-11-26">2026 年 11 月 26 日</time>
+          </div>
+          <div class="release-body">
+            <h3>链接到新官网</h3>
+            <ul>
+            <li>设置页的新手教程链接，以及新版本通知的“如何更新”，都改为打开新的官网。</li>
+            </ul>
+          </div>
+        </article>
+        <article class="release" id="v0.1.0">
+          <div class="release-meta">
+            <a class="release-version" href="#v0.1.0">v0.1.0</a>
+            <time datetime="2026-11-25">2026 年 11 月 25 日</time>
+          </div>
+          <div class="release-body">
+            <h3>首次发布</h3>
+            <ul>
+            <li>从姊妹项目 Claude Queue 改编，支持 gemini.google.com。</li>
+            <li>5 小时或每周额度用完时照常点发送，消息和本地附件（图片、PDF）会存进本地队列，确认存好才清空输入框。</li>
+            <li>popup 显示 5 小时与每周两条用量进度，数据读取自 <code>gemini.google.com/usage</code>。</li>
+            <li>额度重置后发出桌面通知，点一下就打开原来的对话，填回文字和附件，由你点击发送；也可以在设置页开启倒计时自动发送。</li>
+            <li>支持多个 Google 账号（<code>/u/0</code>、<code>/u/1</code>…）与 Gems 的对话。</li>
+            <li>可选的自动重置：5 小时工作时段归零后，自动在专用对话发一条短消息，让下一个 5 小时马上开始计时。</li>
+            <li>有新版本时会通知你。界面当时只有繁体中文。</li>
+            </ul>
+          </div>
+        </article>
+        </div>
+
+        <p class="changelog-back"><a class="btn btn-secondary" href="../">回到首页</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="brand">
+          <img src="../../assets/icon32.png" alt="Gemini Queue" width="26" height="26">
+          <span>Gemini Queue</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/ivantw829/gemini-queue" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/ivantw829/gemini-queue/blob/main/GUIDE.md" target="_blank" rel="noopener noreferrer">新手教程</a>
+          <a href="./">更新日志</a>
+          <a href="https://github.com/ivantw829/gemini-queue/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">隐私政策</a>
+          <a href="https://github.com/ivantw829/gemini-queue/issues" target="_blank" rel="noopener noreferrer">问题反馈</a>
+          <a href="https://discord.gg/yEpS7vSJtv" target="_blank" rel="noopener noreferrer">Discord</a>
+          <a href="https://github.com/ivantw829/claude-queue" target="_blank" rel="noopener noreferrer">Claude Queue</a>
+          <a href="https://github.com/ivantw829/gemini-queue/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+        </div>
+      </div>
+      <p class="disclaimer">
+        <strong>免责声明：</strong>Gemini Queue 是非官方的社区开源项目（MIT License），与 Google 没有任何隶属、合作、赞助或背书关系。“Gemini”是 Google LLC 的商标，本页仅用于说明本工具适用的网站。
+      </p>
+    </div>
+  </footer>
+
+  <script src="../../script.js" defer></script>
+</body>
+</html>

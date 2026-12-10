@@ -353,7 +353,7 @@
     } else {
       box.querySelector('.msg').textContent = t('updateDone', { version: current });
       link.textContent = t('updateChanges');
-      link.href = GQ.version.CHANGES_URL;
+      link.href = GQ.version.changesUrl(t('htmlLang'), current);
     }
     box.dataset.kind = kind;
   }

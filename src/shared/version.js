@@ -33,14 +33,23 @@
     return 0;
   }
 
+  // 官網各語系的路徑，以 _locales 的 htmlLang 為鍵；其他語言用英文頁
+  const SITE_LANG_PATH = { 'zh-Hant': '', 'zh-Hans': 'zh-CN/', en: 'en/', ja: 'ja/' };
+
+  /** 官網更新紀錄頁；有版本號時跳到該版（錨點 #v0.2.6） */
+  function changesUrl(lang, version) {
+    const dir = Object.prototype.hasOwnProperty.call(SITE_LANG_PATH, lang) ? SITE_LANG_PATH[lang] : 'en/';
+    return GUIDE_URL + dir + 'changelog/' + (isValid(version) ? '#v' + version.trim() : '');
+  }
+
   GQ.version = Object.freeze({
     parse,
     isValid,
     compare,
+    changesUrl,
     GUIDE_URL,
     UPDATE_GUIDE_URL: GUIDE_URL + '#install', // 說明頁「安裝與更新」區塊
     MANIFEST_URL: 'https://raw.githubusercontent.com/ivantw829/gemini-queue/main/manifest.json',
-    CHANGES_URL: 'https://github.com/ivantw829/gemini-queue/commits/main',
     CHECK_INTERVAL_MS: 24 * 60 * 60 * 1000
   });
 })(globalThis);

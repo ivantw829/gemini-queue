@@ -39,6 +39,13 @@ for page in docs/index.html docs/en/index.html docs/zh-CN/index.html docs/ja/ind
 done
 grep -q "| 版本 | $VERSION" store/STORE_LISTING.md \
   || fail "store/STORE_LISTING.md 的版本列不是 $VERSION"
+# 更新紀錄頁：最新一筆就是這一版，header 的版本標籤也跟上（由 scripts/changelog.py 產生）
+for page in docs/changelog/index.html docs/en/changelog/index.html docs/zh-CN/changelog/index.html docs/ja/changelog/index.html; do
+  [ "$(grep -o 'class="release" id="v[^"]*"' "$page" | head -1)" = "class=\"release\" id=\"v$VERSION\"" ] \
+    || fail "$page 最新一筆不是 v$VERSION，請在 scripts/changelog.py 補上並重新產生"
+  grep -q "version-tag[^>]*>v\?$VERSION<" "$page" \
+    || fail "$page 的 version-tag 不是 $VERSION，請重跑 scripts/changelog.py"
+done
 ok "版本號一致：$VERSION"
 
 # ── 2. manifest 與語系檢查 ───────────────────────────────────────

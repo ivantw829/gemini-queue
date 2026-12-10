@@ -1863,6 +1863,123 @@ h3 {
   color: var(--ink-2);
 }
 
+/* ---------- 更新紀錄（docs/*/changelog/，由 scripts/changelog.py 產生） ---------- */
+.changelog .section-head {
+  margin-bottom: 36px;
+}
+
+.release-list {
+  border-top: 1px solid var(--line);
+}
+
+.release {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 32px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 88px;
+}
+
+.release:target {
+  background: linear-gradient(90deg, var(--blue-soft), transparent 70%);
+  box-shadow: inset 3px 0 0 var(--blue);
+  padding-left: 18px;
+}
+
+.release-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.release-version {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.release-version:hover {
+  color: var(--blue-ink);
+}
+
+.release-meta time {
+  font-size: 14px;
+  color: var(--ink-3);
+}
+
+.release-latest {
+  margin-top: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--blue-ink);
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-line);
+}
+
+.release-body h3 {
+  margin: 2px 0 12px;
+}
+
+.release-body ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 1.2em;
+  max-width: 46em;
+  color: var(--ink-2);
+}
+
+.release-body li::marker {
+  color: var(--blue);
+}
+
+.release-body code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-sunk);
+  border: 1px solid var(--line);
+}
+
+.changelog-back {
+  margin-top: 40px;
+}
+
+@media (max-width: 640px) {
+  .release {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 26px 0;
+  }
+
+  .release:target {
+    padding-left: 14px;
+  }
+
+  .release-meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 14px;
+  }
+
+  .release-version {
+    font-size: 19px;
+  }
+
+  .release-latest {
+    margin-top: 0;
+  }
+}
+
 /* ---------- 404 ---------- */
 .notfound {
   min-height: 100vh;
@@ -1899,6 +2016,11 @@ h3 {
   .nav-cta.btn-ghost {
     display: none;
   }
+}
+
+/* 日文導覽字較長，加上「更新履歴」後放不下 header 的 GitHub 按鈕（頁尾與 CTA 仍有連結） */
+:lang(ja) .nav-cta.btn-ghost {
+  display: none;
 }
 
 @media (max-width: 1100px) {

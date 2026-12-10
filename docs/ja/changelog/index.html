@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>更新履歴 — Gemini Queue</title>
+  <meta name="description" content="Gemini Queue の各バージョンの変更内容。最初のリリース v0.1.0 から最新版までの新機能、デザイン変更、修正をまとめています。">
+  <meta name="author" content="ivantw829">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://ivantw829.github.io/gemini-queue/ja/changelog/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://ivantw829.github.io/gemini-queue/changelog/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://ivantw829.github.io/gemini-queue/zh-CN/changelog/">
+  <link rel="alternate" hreflang="en" href="https://ivantw829.github.io/gemini-queue/en/changelog/">
+  <link rel="alternate" hreflang="ja" href="https://ivantw829.github.io/gemini-queue/ja/changelog/">
+  <link rel="alternate" hreflang="x-default" href="https://ivantw829.github.io/gemini-queue/en/changelog/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ivantw829.github.io/gemini-queue/ja/changelog/">
+  <meta property="og:site_name" content="Gemini Queue">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="更新履歴 — Gemini Queue">
+  <meta property="og:description" content="Gemini Queue の各バージョンの変更内容。最初のリリース v0.1.0 から最新版までの新機能、デザイン変更、修正をまとめています。">
+  <meta property="og:image" content="https://ivantw829.github.io/gemini-queue/og-image-ja.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="更新履歴 — Gemini Queue">
+  <meta name="twitter:description" content="Gemini Queue の各バージョンの変更内容。最初のリリース v0.1.0 から最新版までの新機能、デザイン変更、修正をまとめています。">
+  <meta name="twitter:image" content="https://ivantw829.github.io/gemini-queue/og-image-ja.jpg">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icon32.png">
+  <link rel="icon" type="image/png" sizes="128x128" href="../../assets/icon128.png">
+  <link rel="apple-touch-icon" href="../../assets/icon128.png">
+
+  <link rel="stylesheet" href="../../styles.css">
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem('gq-docs-theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (dark ? 'dark' : 'light'));
+    })();
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://ivantw829.github.io/gemini-queue/ja/changelog/#webpage",
+  "url": "https://ivantw829.github.io/gemini-queue/ja/changelog/",
+  "name": "更新履歴 — Gemini Queue",
+  "description": "Gemini Queue の各バージョンの変更内容。最初のリリース v0.1.0 から最新版までの新機能、デザイン変更、修正をまとめています。",
+  "inLanguage": "ja",
+  "isPartOf": {
+    "@id": "https://ivantw829.github.io/gemini-queue/#website"
+  },
+  "about": {
+    "@id": "https://ivantw829.github.io/gemini-queue/#app"
+  },
+  "dateModified": "2026-12-10",
+  "primaryImageOfPage": "https://ivantw829.github.io/gemini-queue/og-image-ja.jpg"
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#top">メインコンテンツへ移動</a>
+
+  <!-- 由各語系 index.html 的 header 轉換而來，改首頁的 header 時這裡要跟著改 -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../#top" aria-label="Gemini Queue ホーム">
+        <img src="../../assets/icon32.png" alt="Gemini Queue アイコン" width="28" height="28">
+        <span>Gemini Queue</span>
+        <span class="version-tag">v0.2.5</span>
+      </a>
+
+      <nav aria-label="メインナビゲーション">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="../#workflow">しくみ</a></li>
+          <li><a href="../#features">主な特長</a></li>
+          <li><a href="../#install">インストール</a></li>
+          <li><a href="../#advanced">高度な機能</a></li>
+          <li><a href="../#privacy">プライバシー</a></li>
+          <li><a href="../#faq">よくある質問</a></li>
+          <li><a href="./" class="active" aria-current="page">更新履歴</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <details class="lang-menu">
+          <summary class="icon-btn lang-btn" aria-label="言語を切り替え" title="言語を切り替え">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          </summary>
+          <ul class="lang-list">
+            <li><a href="../../changelog/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+            <li><a href="../../zh-CN/changelog/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+            <li><a href="../../en/changelog/" hreflang="en" lang="en">English</a></li>
+            <li><a href="../../ja/changelog/" hreflang="ja" lang="ja" aria-current="page">日本語</a></li>
+          </ul>
+        </details>
+
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="ライト／ダークテーマを切り替え" title="ライト／ダークテーマを切り替え">
+          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a class="btn btn-ghost btn-sm nav-cta" href="https://github.com/ivantw829/gemini-queue" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn-primary btn-sm nav-cta" href="https://chromewebstore.google.com/detail/migfemmibpedmkkgdjbekjeeiohpcnei?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">Chrome に追加</a>
+
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="ナビゲーションメニューを開く" aria-expanded="false" aria-controls="navLinks">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="section changelog">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">更新履歴</p>
+          <h2>バージョンごとの変更点</h2>
+          <p class="lead">Chrome ウェブストアからインストールした場合、更新は自動で届きます。現在のバージョンは設定ページの「情報」セクションで確認できます。</p>
+        </div>
+
+        <div class="release-list">
+        <article class="release" id="v0.2.6">
+          <div class="release-meta">
+            <a class="release-version" href="#v0.2.6">v0.2.6</a>
+            <time datetime="2026-12-10">2026年12月10日</time>
+            <span class="release-latest">最新</span>
+          </div>
+          <div class="release-body">
+            <h3>更新履歴ページ</h3>
+            <ul>
+            <li>公式サイトにこの更新履歴ページを追加しました。繁体字中国語、簡体字中国語、英語、日本語で読めます。</li>
+            <li>更新後にポップアップに表示される「更新内容を見る」リンクは、このページの該当バージョンを開くようになりました。拡張機能の表示言語と同じ言語のページが開きます。以前は GitHub のコミット履歴が開き、開発者でないと読みにくいものでした。</li>
+            </ul>
+          </div>
+        </article>
+        <article class="release" id="v0.2.5">
+          <div class="release-meta">
+            <a class="release-version" href="#v0.2.5">v0.2.5</a>
+            <time datetime="2026-12-10">2026年12月10日</time>
+          </div>
+          <div class="release-body">
+            <h3>新しいポップアップに合わせた表記</h3>
+            <ul>
+            <li>ポップアップの使用量のヒントは「右上の ⟳ をクリック」となっていましたが、新しいポップアップに合わせて「右上の円形の矢印アイコン」に変えました。</li>
+            <li>初心者向けガイド、README、公式サイトの説明を、新しいポップアップと設定ページに合わせて書き直しました。</li>
+            </ul>
+          </div>
+        </article>
+        <article class="release" id="v0.2.4">
+          <div class="release-meta">
+            <a class="release-version" href="#v0.2.4">v0.2.4</a>
+            <time datetime="2026-12-10">2026年12月10日</time>
+          </div>
+          <div class="release-body">
+            <h3>ポップアップのデザイン変更</h3>
+            <ul>
+            <li>ポップアップの配色とレイアウトを設定ページにそろえ、各ブロックを細い線で区切りました。</li>
+            <li>右上の再読み込み・設定・削除ボタンを、⟳・⚙・× の記号から線画のアイコンに変えました。</li>
+            <li>キューの見出しにアイコンを付け、件数を「(n)」から小さなラベルに変えました。</li>
+            <li>メッセージごとの状態は淡い色のラベルで表示し、パーセントなどの数字は等幅フォントにしてそろえました。</li>
+            <li>使用量カードの状態表示をカード下部のステータス欄に移しました。</li>
+            </ul>
+          </div>
+        </article>
+        <article class="release" id="v0.2.3">
+          <div class="release-meta">
+            <a class="release-version" href="#v0.2.3">v0.2.3</a>
+            <time datetime="2026-12-10">2026年12月10日</time>
+          </div>
+          <div class="release-body">
+            <h3>設定ページのデザイン変更</h3>
+            <ul>
+            <li>設定ページの左側にセクションのナビゲーションを追加しました。スクロールすると現在のセクションが強調されます。幅 860px 以下ではページ上部の横並びになります。</li>
+            <li>設定を六つのセクションに分けました：送信、通知、自動リセット、データ、デバッグ、そして更新情報を含む「情報」です。</li>
+            <li>チェックボックスをスイッチにし、操作部分を右寄せにしました。注意書きや状態表示のデザインも新しくなっています。</li>
+            <li>これまでの設定はそのまま引き継がれるので、更新後に設定し直す必要はありません。</li>
+            </ul>
+          </div>
+        </article>
+        <article class="release" id="v0.2.2">
+          <div class="release-meta">
+            <a class="release-version" href="#v0.2.2">v0.2.2</a>
+            <time datetime="2026-12-09">2026年12月9日</time>
+          </div>
+          <div class="release-body">
+            <h3>Chrome ウェブストアで公開</h3>
+            <ul>
+            <li>Gemini Queue を Chrome ウェブストアで公開しました。ストアからインストールすると、新しいバージョンは自動で更新されます。</li>
+            <li>公式サイトとドキュメントのインストール用リンクをストアのページに変えました。</li>
+            <li>拡張機能の動作に変更はありません。</li>
+            </ul>
+          </div>
+        </article>
+        <article class="release" id="v0.2.1">
+          <div class="release-meta">
+            <a class="release-version" href="#v0.2.1">v0.2.1</a>
+            <time datetime="2026-12-09">2026年12月9日</time>
+          </div>
+          <div class="release-body">
+            <h3>新しいアイコン</h3>
+            <ul>
+            <li>新しいアイコンになりました。青い背景に白い再生マークと、キューに並んだメッセージを表す三本の薄くなっていく横線です。</li>
+            <li>16px と 32px の小さいサイズはピクセル単位で調整し、ツールバーでもくっきり見えるようにしました。</li>
+            </ul>
+          </div>
+        </article>
+        <article class="release" id="v0.2.0">
+          <div class="release-meta">
+            <a class="release-version" href="#v0.2.0">v0.2.0</a>
+            <time datetime="2026-12-09">2026年12月9日</time>
+          </div>
+          <div class="release-body">
+            <h3>英語・日本語・簡体字中国語に対応</h3>
+            <ul>
+            <li>表示言語に English、日本語、简体中文を追加しました。Chrome の表示言語に合わせて自動で切り替わり、それ以外の言語では英語で表示されます。</li>
+            <li>日本語や簡体字中国語で表示された Gemini のページを認識できるようになりました。送信・停止・添付削除ボタン、使用量上限のお知らせ、<code>/usage</code> ページの使用量カード、さまざまなリセット時刻の書き方に対応しています。</li>
+            <li>Gemini の表示言語は Chrome ではなく Google アカウントの設定に従います。両者が違っていても問題なく動きます。</li>
+            </ul>
+          </div>
+        </article>
+        <article class="release" id="v0.1.1">
+          <div class="release-meta">
+            <a class="release-version" href="#v0.1.1">v0.1.1</a>
+            <time datetime="2026-11-26">2026年11月26日</time>
+          </div>
+          <div class="release-body">
+            <h3>新しい公式サイトへのリンク</h3>
+            <ul>
+            <li>設定ページの初心者向けガイドのリンクと、新しいバージョンのお知らせにある「更新方法」のリンクが、新しい公式サイトを開くようになりました。</li>
+            </ul>
+          </div>
+        </article>
+        <article class="release" id="v0.1.0">
+          <div class="release-meta">
+            <a class="release-version" href="#v0.1.0">v0.1.0</a>
+            <time datetime="2026-11-25">2026年11月25日</time>
+          </div>
+          <div class="release-body">
+            <h3>最初のリリース</h3>
+            <ul>
+            <li>姉妹プロジェクト Claude Queue をもとに、gemini.google.com 向けに作り直しました。</li>
+            <li>5 時間または週間の上限に達しても、いつもどおり送信を押せます。メッセージとローカルの添付ファイル（画像、PDF）はローカルのキューに保存され、保存を確認してから入力欄が空になります。</li>
+            <li>ポップアップに 5 時間と週間の二本の使用量バーを表示します。データは <code>gemini.google.com/usage</code> から読み取ります。</li>
+            <li>上限がリセットされるとデスクトップ通知が届きます。クリックすると元の会話が開き、テキストと添付ファイルが入力されるので、送信を押すだけです。設定でカウントダウン付きの自動送信もオンにできます。</li>
+            <li>複数の Google アカウント（<code>/u/0</code>、<code>/u/1</code>…）と Gems の会話に対応しています。</li>
+            <li>オプションの自動リセット：5 時間のセッションが終わると専用の会話に短いメッセージを送り、次の 5 時間がすぐに始まるようにします。</li>
+            <li>新しいバージョンが出るとお知らせします。表示言語は当時、繁体字中国語のみでした。</li>
+            </ul>
+          </div>
+        </article>
+        </div>
+
+        <p class="changelog-back"><a class="btn btn-secondary" href="../">ホームに戻る</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="brand">
+          <img src="../../assets/icon32.png" alt="Gemini Queue" width="26" height="26">
+          <span>Gemini Queue</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/ivantw829/gemini-queue" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/ivantw829/gemini-queue/blob/main/GUIDE.md" target="_blank" rel="noopener noreferrer">初心者向けガイド</a>
+          <a href="./">更新履歴</a>
+          <a href="https://github.com/ivantw829/gemini-queue/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>
+          <a href="https://github.com/ivantw829/gemini-queue/issues" target="_blank" rel="noopener noreferrer">問題を報告</a>
+          <a href="https://discord.gg/yEpS7vSJtv" target="_blank" rel="noopener noreferrer">Discord</a>
+          <a href="https://github.com/ivantw829/claude-queue" target="_blank" rel="noopener noreferrer">Claude Queue</a>
+          <a href="https://github.com/ivantw829/gemini-queue/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+        </div>
+      </div>
+      <p class="disclaimer">
+        <strong>免責事項：</strong>Gemini Queue は非公式のコミュニティによるオープンソースプロジェクト（MIT License）であり、Google とは所属、提携、後援、推奨などの関係は一切ありません。「Gemini」は Google LLC の商標であり、このページでは本ツールの対象サイトを説明するためにのみ使用しています。
+      </p>
+    </div>
+  </footer>
+
+  <script src="../../script.js" defer></script>
+</body>
+</html>

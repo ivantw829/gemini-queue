@@ -42,6 +42,16 @@ test('version.compare: numeric per segment, missing segments are 0, invalid comp
   assert.equal(V.isValid('1.2.3.4.5'), false);
 });
 
+test('version.changesUrl: site changelog per UI language, anchored at the version', () => {
+  const V = loadVersion();
+  assert.equal(V.changesUrl('zh-Hant', '0.2.6'), GUIDE + 'changelog/#v0.2.6');
+  assert.equal(V.changesUrl('zh-Hans', '0.2.6'), GUIDE + 'zh-CN/changelog/#v0.2.6');
+  assert.equal(V.changesUrl('en', '0.2.6'), GUIDE + 'en/changelog/#v0.2.6');
+  assert.equal(V.changesUrl('ja', '0.2.6'), GUIDE + 'ja/changelog/#v0.2.6');
+  assert.equal(V.changesUrl('fr', '0.2.6'), GUIDE + 'en/changelog/#v0.2.6');
+  assert.equal(V.changesUrl('toString', 'bad'), GUIDE + 'en/changelog/');
+});
+
 test('update check: newer version on GitHub notifies once, later checks do not repeat', async () => {
   const requests = [];
   const env = createEnv({ fetch: manifestFetch('0.4.0', requests) });
