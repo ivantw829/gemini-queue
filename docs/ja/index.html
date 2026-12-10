@@ -313,47 +313,57 @@
                     <img src="../assets/icon32.png" alt="" width="20" height="20">
                     <span>Gemini Queue</span>
                   </div>
-                  <span class="demo-status-pill" id="demoStatus">上限に達しました</span>
+                  <span class="demo-head-actions" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"></path><path d="M20 4v7h-7"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg></span>
                 </div>
 
                 <div class="demo-card">
-                  <div class="meter">
-                    <div class="meter-head">
-                      <span>現在の使用量（5 時間）</span>
-                      <span id="demoFivePct">100%</span>
+                  <div class="demo-meters">
+                    <div class="meter">
+                      <div class="meter-head">
+                        <span>現在の使用量（5 時間）</span>
+                        <span id="demoFivePct">100%</span>
+                      </div>
+                      <div class="meter-bar">
+                        <div class="meter-fill full" id="demoFiveFill" style="width: 100%"></div>
+                      </div>
+                      <div class="meter-meta" id="demoFiveMeta">15:30 にリセット予定（残り 1 時間 12 分）</div>
                     </div>
-                    <div class="meter-bar">
-                      <div class="meter-fill full" id="demoFiveFill" style="width: 100%"></div>
+                    <div class="meter">
+                      <div class="meter-head">
+                        <span>週間上限</span>
+                        <span id="demoWeekPct">42%</span>
+                      </div>
+                      <div class="meter-bar">
+                        <div class="meter-fill" id="demoWeekFill" style="width: 42%"></div>
+                      </div>
+                      <div class="meter-meta" id="demoWeekMeta">日曜 08:00 にリセット</div>
                     </div>
-                    <div class="meter-meta" id="demoFiveMeta">15:30 にリセット予定（残り 1 時間 12 分）</div>
                   </div>
-                  <div class="meter">
-                    <div class="meter-head">
-                      <span>週間上限</span>
-                      <span id="demoWeekPct">42%</span>
-                    </div>
-                    <div class="meter-bar">
-                      <div class="meter-fill" id="demoWeekFill" style="width: 42%"></div>
-                    </div>
-                    <div class="meter-meta" id="demoWeekMeta">日曜 08:00 にリセット</div>
+                  <div class="demo-usage-foot">
+                    <span class="demo-status-line" id="demoStatus">上限に達しました</span>
+                    <span class="meter-meta">gemini.google.com/usage</span>
                   </div>
                 </div>
 
                 <div class="demo-queue-head">
-                  <span id="demoQueueCount">送信待ちキュー（1）</span>
-                  <span>/u/0/app/a8f2…</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg>
+                  <span>キュー</span>
+                  <span class="demo-count" id="demoQueueCount">1</span>
                 </div>
 
                 <div class="demo-queue-item" id="demoQueueCard">
                   <div class="demo-item-top">
                     <span class="badge badge-waiting" id="demoBadge">リセット待ち</span>
-                    <span class="meter-meta" id="demoItemTime">15:30 に通知予定</span>
+                    <span class="demo-conv">a8f2…</span>
+                    <span class="demo-item-clock">14:18</span>
                   </div>
                   <p class="demo-item-text">この仕様書の API 変更点を整理して、互換性に関する潜在的なリスクを挙げてください...</p>
                   <div class="demo-item-files">
                     <span class="file-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"></path></svg>spec-v2.pdf</span>
                     <span class="file-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"></path></svg>diagram.png</span>
                   </div>
+                  <div class="meter-meta demo-item-meta" id="demoItemTime">15:30 に通知予定</div>
+                  <div class="demo-item-actions" aria-hidden="true"><span>編集</span><span>今すぐ試す</span><span class="danger">削除</span></div>
                 </div>
               </div>
             </div>
@@ -580,49 +590,50 @@
           </ul>
         </div>
 
-        <div class="table-wrap" role="region" aria-label="設定ページのオプション一覧" tabindex="0">
-          <table>
-            <thead>
-              <tr>
-                <th>設定項目</th>
-                <th>初期設定</th>
-                <th>説明</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>リセット後に自動送信（確認なし）</strong></td>
-                <td>オフ</td>
-                <td>オンにする前に確認ダイアログが表示されます。有効にすると、リセット時に元の会話を自動で開き、テキストと添付ファイルを入力して、3 秒のカウントダウン後に送信します。</td>
-              </tr>
-              <tr>
-                <td><strong>自動リセット（専用の会話）</strong></td>
-                <td>オフ</td>
-                <td>5 時間のセッションがリセットされたとき、短いメッセージ（初期設定は <code>Hello World!</code>、変更可能）を自動送信して、次のサイクルのカウントダウンを早めに開始します。</td>
-              </tr>
-              <tr>
-                <td><strong>使用するモデルと思考レベル</strong></td>
-                <td><code>4 Hydrogen</code> ／ <code>低</code></td>
-                <td><code>4 Hydrogen</code>、<code>自動</code>、<code>4 Neon</code>、<code>4 Carbon</code>、または切り替えないを選べます。思考レベルは低／中／高／変更しないから選べます。</td>
-              </tr>
-              <tr>
-                <td><strong>デスクトップ通知</strong></td>
-                <td>オン</td>
-                <td>利用枠のリセット、自動送信の状況、手動での確認が必要なときに、OS のデスクトップ通知を送ります。</td>
-              </tr>
-              <tr>
-                <td><strong>使用量の確認間隔</strong></td>
-                <td>2 分ごと</td>
-                <td>バックグラウンドで <code>/usage</code> を更新する頻度を設定します（最長 30 分）。複数のタブで最新のスナップショットを共有し、重複して取得しません。</td>
-              </tr>
-              <tr>
-                <td><strong>新しいバージョンを自動で確認</strong></td>
-                <td>オン</td>
-                <td>ストア版は Chrome が自動で更新するため、別途確認は行いません。</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <ul class="settings-panel" aria-label="設定ページのオプション一覧">
+            <li class="set-row">
+              <div class="set-text">
+                <strong>リセット後に自動送信（確認なし）</strong>
+                <span class="set-desc">オンにする前に確認ダイアログが表示されます。有効にすると、リセット時に元の会話を自動で開き、テキストと添付ファイルを入力して、3 秒のカウントダウン後に送信します。</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">初期設定</span><span class="mock-switch" aria-hidden="true"></span><span class="set-value">オフ</span></div>
+            </li>
+            <li class="set-row">
+              <div class="set-text">
+                <strong>自動リセット（専用の会話）</strong>
+                <span class="set-desc">5 時間のセッションがリセットされたとき、短いメッセージ（初期設定は <code>Hello World!</code>、変更可能）を自動送信して、次のサイクルのカウントダウンを早めに開始します。</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">初期設定</span><span class="mock-switch" aria-hidden="true"></span><span class="set-value">オフ</span></div>
+            </li>
+            <li class="set-row">
+              <div class="set-text">
+                <strong>使用するモデルと思考レベル</strong>
+                <span class="set-desc"><code>4 Hydrogen</code>、<code>自動</code>、<code>4 Neon</code>、<code>4 Carbon</code>、または切り替えないを選べます。思考レベルは低／中／高／変更しないから選べます。</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">初期設定</span><span class="set-value"><code>4 Hydrogen</code> ／ <code>低</code></span></div>
+            </li>
+            <li class="set-row">
+              <div class="set-text">
+                <strong>デスクトップ通知</strong>
+                <span class="set-desc">利用枠のリセット、自動送信の状況、手動での確認が必要なときに、OS のデスクトップ通知を送ります。</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">初期設定</span><span class="mock-switch on" aria-hidden="true"></span><span class="set-value">オン</span></div>
+            </li>
+            <li class="set-row">
+              <div class="set-text">
+                <strong>使用量の確認間隔</strong>
+                <span class="set-desc">バックグラウンドで <code>/usage</code> を更新する頻度を設定します（最長 30 分）。複数のタブで最新のスナップショットを共有し、重複して取得しません。</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">初期設定</span><span class="set-value">2 分ごと</span></div>
+            </li>
+            <li class="set-row">
+              <div class="set-text">
+                <strong>新しいバージョンを自動で確認</strong>
+                <span class="set-desc">ストア版は Chrome が自動で更新するため、別途確認は行いません。</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">初期設定</span><span class="mock-switch on" aria-hidden="true"></span><span class="set-value">オン</span></div>
+            </li>
+          </ul>
       </div>
     </section>
 
@@ -787,7 +798,6 @@
       "statusText": "上限に達しました",
       "fiveMeta": "15:30 にリセット予定（残り 1 時間 12 分）",
       "weekMeta": "日曜 08:00 にリセット",
-      "queueCount": "送信待ちキュー（1）",
       "badgeText": "リセット待ち",
       "itemTime": "15:30 に通知予定",
       "hint": "現在は「上限到達」の状態です。送信ボタンを押したメッセージと添付ファイルは、ローカルのキューに安全に保存されました。"
@@ -796,7 +806,6 @@
       "statusText": "利用枠がリセットされました",
       "fiveMeta": "5 時間のセッションがリセットされました。いつでも送信できます",
       "weekMeta": "日曜 08:00 にリセット",
-      "queueCount": "送信待ちキュー（1）",
       "badgeText": "送信可能",
       "itemTime": "デスクトップ通知を送信しました",
       "hint": "/usage で利用枠の回復を確認しました。デスクトップ通知をクリックすると、元の会話が自動で開いてテキストと添付ファイルが入力されます！"
@@ -805,7 +814,6 @@
       "statusText": "正常に動作中",
       "fiveMeta": "新しいセッションのカウントダウン中（20:30 にリセット予定）",
       "weekMeta": "日曜 08:00 にリセット",
-      "queueCount": "送信待ちキュー（0）",
       "badgeText": "送信して削除済み",
       "itemTime": "ローカルの添付ファイルを自動で削除しました",
       "hint": "メッセージが会話に表示されたことを確認すると、キューとローカルに一時保存した添付ファイルはすぐに削除され、干渉ゼロのモードに戻ります。"

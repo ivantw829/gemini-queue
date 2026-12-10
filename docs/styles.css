@@ -690,38 +690,44 @@ strong {
   border-radius: 5px;
 }
 
-.demo-status-pill {
+/* popup 頂端的重新整理、設定圖示（跟擴充功能 popup 同樣的線條圖示） */
+.demo-head-actions {
   display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: var(--full-soft);
-  color: var(--full);
-  transition: background-color 0.3s, color 0.3s;
-}
-
-.demo-status-pill::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.demo-status-pill.ok {
-  background: var(--ok-soft);
-  color: var(--ok);
+  gap: 12px;
+  padding-right: 4px;
+  color: var(--ink-3);
 }
 
 .demo-card,
 .demo-queue-item {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.demo-meters {
   padding: 11px 13px;
+}
+
+/* 用量卡片底部的狀態欄：跟 popup 一樣是淺灰底、上方一條髮絲線 */
+.demo-usage-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 8px 13px 9px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-sunk);
+}
+
+.demo-status-line {
+  font-weight: 700;
+  color: var(--full);
+  transition: color 0.3s;
+}
+
+.demo-status-line.ok {
+  color: var(--ok);
 }
 
 .meter + .meter {
@@ -737,8 +743,7 @@ strong {
 }
 
 .meter-head span:last-child,
-.meter-meta,
-.demo-queue-head span:last-child {
+.meter-meta {
   font-variant-numeric: tabular-nums;
 }
 
@@ -772,21 +777,30 @@ strong {
 
 .demo-queue-head {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
+  align-items: center;
+  gap: 6px;
   margin: 14px 2px 7px;
   font-weight: 700;
 }
 
-.demo-queue-head span:last-child {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 400;
+.demo-queue-head svg {
   color: var(--ink-3);
 }
 
+.demo-count {
+  padding: 0 7px;
+  border-radius: 9px;
+  background: var(--bg-sunk);
+  color: var(--ink-3);
+  font: 600 11px/18px var(--font-mono);
+}
+
+.demo-count[hidden] {
+  display: none;
+}
+
 .demo-queue-item {
+  padding: 10px 12px 0;
   transition: border-color 0.3s;
 }
 
@@ -797,18 +811,33 @@ strong {
 .demo-item-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   margin-bottom: 7px;
+}
+
+.demo-conv {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--blue-ink);
+}
+
+.demo-item-clock {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
-  font-size: 11.5px;
-  font-weight: 700;
-  padding: 1px 9px;
-  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
 }
 
 .badge-waiting {
@@ -817,8 +846,8 @@ strong {
 }
 
 .badge-ready {
-  background: var(--ok);
-  color: var(--surface);
+  background: var(--ok-soft);
+  color: var(--ok);
 }
 
 .badge-sent {
@@ -852,6 +881,33 @@ strong {
 
 .file-chip svg {
   color: var(--ink-3);
+}
+
+.demo-item-meta {
+  margin-top: 7px;
+}
+
+/* 項目底部的按鈕列（示意，不可點） */
+.demo-item-actions {
+  display: flex;
+  gap: 6px;
+  margin: 9px -12px 0;
+  padding: 7px 12px;
+  border-top: 1px solid var(--line);
+}
+
+.demo-item-actions span {
+  padding: 2px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-size: 11.5px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.demo-item-actions .danger {
+  border-color: var(--full);
+  color: var(--full);
 }
 
 /* 三個時間點的軌道，同時是切換示範狀態的按鈕 */
@@ -1453,46 +1509,101 @@ h3 {
   color: var(--ink-2);
 }
 
-.table-wrap {
-  overflow-x: auto;
+/* 設定總覽：跟擴充功能設定頁同樣的白底框、髮絲線分隔列、右側是預設值 */
+.settings-panel {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 16px;
+  overflow: hidden;
 }
 
-table {
-  width: 100%;
-  min-width: 620px;
-  border-collapse: collapse;
-  font-size: 14.5px;
-  text-align: left;
-}
-
-th, td {
+.set-row {
+  display: flex;
+  align-items: center;
+  gap: 10px 28px;
   padding: 16px 22px;
-  border-bottom: 1px solid var(--line);
-  vertical-align: top;
 }
 
-th {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--ink-3);
-  background: var(--bg);
-  white-space: nowrap;
+.set-row + .set-row {
+  border-top: 1px solid var(--line);
 }
 
-td {
-  color: var(--ink-2);
+.set-text {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
-td:nth-child(2) {
-  white-space: nowrap;
+.set-text strong {
+  display: block;
+  font-size: 15px;
   color: var(--ink);
 }
 
-tr:last-child td {
-  border-bottom: 0;
+.set-desc {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+
+.set-default {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  font-size: 13.5px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.set-default-label {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.set-value {
+  min-width: 2.5em;
+}
+
+/* 示意用的切換開關，跟設定頁的開關同尺寸 */
+.mock-switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 36px;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--line-strong);
+}
+
+.mock-switch::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.mock-switch.on {
+  background: var(--blue);
+}
+
+.mock-switch.on::before {
+  transform: translateX(16px);
+}
+
+@media (max-width: 640px) {
+  .set-row {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 16px;
+  }
 }
 
 /* ---------- 隱私 ---------- */

@@ -67,6 +67,8 @@ scripts/package.sh            # 檢查並產生商店用的 dist/gemini-queue-<�
 
 升版另開一個「Release x.y.z」commit。要上架商店時執行 `scripts/package.sh`，它會先檢查三處版本號是否一致並跑完測試，再打包；上架表單要填的內容在 `store/STORE_LISTING.md`。`docs/` 是 GitHub Pages 官網，推送到 `main` 且改到 `docs/**` 時，會由 `.github/workflows/pages.yml` 自動部署。官網有繁中（根目錄）、`zh-CN/`、`en/`、`ja/` 四頁，以 hreflang 互相標註；改內容時四頁要同步，hero 示範動畫的文字放在各頁的 `<script id="demoStrings">`，新增或移除頁面時也要更新 `docs/sitemap.xml`。
 
+官網 hero 的示範圖（`.demo-popup`）與分享預覽圖右側都是照擴充功能 popup 畫的（線條圖示、用量卡片底部狀態欄、佇列數量標籤、柔和色塊的狀態標籤），「進階功能」的設定總覽（`.settings-panel`）照設定頁的列與開關畫；popup 或設定頁改版時這三處要一起改。示範的佇列數量由 `script.js` 的 `queueNum` 控制。
+
 官網分享預覽圖每個語系各一張：繁中是 `docs/og-image.jpg`，英文、日文、簡中是 `docs/og-image-{en,ja,zh-CN}.jpg`，分別由 `store/og-image-{zh-TW,en,ja,zh-CN}.html` 用 Chrome 無頭模式截圖產生，指令寫在各檔開頭的註解；四份共用 `store/og-image.css`（色票與官網淺色主題一致），改版型時四張都要重新產生。換圖時，該頁的 `og:image`、`twitter:image`、JSON-LD 的 `image`／`screenshot`／`primaryImageOfPage`，以及 `sitemap.xml` 對應項目都要一起改。
 
 ## 設計約束

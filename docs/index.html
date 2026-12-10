@@ -313,47 +313,57 @@
                     <img src="assets/icon32.png" alt="" width="20" height="20">
                     <span>Gemini Queue</span>
                   </div>
-                  <span class="demo-status-pill" id="demoStatus">用量已滿</span>
+                  <span class="demo-head-actions" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"></path><path d="M20 4v7h-7"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg></span>
                 </div>
 
                 <div class="demo-card">
-                  <div class="meter">
-                    <div class="meter-head">
-                      <span>目前用量（5 小時）</span>
-                      <span id="demoFivePct">100%</span>
+                  <div class="demo-meters">
+                    <div class="meter">
+                      <div class="meter-head">
+                        <span>目前用量（5 小時）</span>
+                        <span id="demoFivePct">100%</span>
+                      </div>
+                      <div class="meter-bar">
+                        <div class="meter-fill full" id="demoFiveFill" style="width: 100%"></div>
+                      </div>
+                      <div class="meter-meta" id="demoFiveMeta">預計 15:30 重置（剩餘 1 小時 12 分）</div>
                     </div>
-                    <div class="meter-bar">
-                      <div class="meter-fill full" id="demoFiveFill" style="width: 100%"></div>
+                    <div class="meter">
+                      <div class="meter-head">
+                        <span>每週上限</span>
+                        <span id="demoWeekPct">42%</span>
+                      </div>
+                      <div class="meter-bar">
+                        <div class="meter-fill" id="demoWeekFill" style="width: 42%"></div>
+                      </div>
+                      <div class="meter-meta" id="demoWeekMeta">週日 08:00 重置</div>
                     </div>
-                    <div class="meter-meta" id="demoFiveMeta">預計 15:30 重置（剩餘 1 小時 12 分）</div>
                   </div>
-                  <div class="meter">
-                    <div class="meter-head">
-                      <span>每週上限</span>
-                      <span id="demoWeekPct">42%</span>
-                    </div>
-                    <div class="meter-bar">
-                      <div class="meter-fill" id="demoWeekFill" style="width: 42%"></div>
-                    </div>
-                    <div class="meter-meta" id="demoWeekMeta">週日 08:00 重置</div>
+                  <div class="demo-usage-foot">
+                    <span class="demo-status-line" id="demoStatus">用量已滿</span>
+                    <span class="meter-meta">gemini.google.com/usage</span>
                   </div>
                 </div>
 
                 <div class="demo-queue-head">
-                  <span id="demoQueueCount">待送出佇列（1）</span>
-                  <span>/u/0/app/a8f2…</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg>
+                  <span>佇列</span>
+                  <span class="demo-count" id="demoQueueCount">1</span>
                 </div>
 
                 <div class="demo-queue-item" id="demoQueueCard">
                   <div class="demo-item-top">
                     <span class="badge badge-waiting" id="demoBadge">等待重置</span>
-                    <span class="meter-meta" id="demoItemTime">預計 15:30 提醒</span>
+                    <span class="demo-conv">a8f2…</span>
+                    <span class="demo-item-clock">14:18</span>
                   </div>
                   <p class="demo-item-text">請幫我整理這份規格書的 API 變更重點，並列出潛在的相容性風險...</p>
                   <div class="demo-item-files">
                     <span class="file-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"></path></svg>spec-v2.pdf</span>
                     <span class="file-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"></path></svg>diagram.png</span>
                   </div>
+                  <div class="meter-meta demo-item-meta" id="demoItemTime">預計 15:30 提醒</div>
+                  <div class="demo-item-actions" aria-hidden="true"><span>編輯</span><span>立即嘗試</span><span class="danger">刪除</span></div>
                 </div>
               </div>
             </div>
@@ -580,49 +590,50 @@
           </ul>
         </div>
 
-        <div class="table-wrap" role="region" aria-label="設定頁選項總覽" tabindex="0">
-          <table>
-            <thead>
-              <tr>
-                <th>設定項目</th>
-                <th>預設值</th>
-                <th>功能說明</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>重置後自動送出</strong></td>
-                <td>關閉</td>
-                <td>開啟前會跳出確認視窗。啟用後重置時自動開啟原對話、填回文字與附件，倒數 3 秒後送出。</td>
-              </tr>
-              <tr>
-                <td><strong>自動重設（專用對話）</strong></td>
-                <td>關閉</td>
-                <td>5 小時工作階段歸零時自動送出短訊息（預設 <code>Hello World!</code>，可自訂）以提早啟動下一輪倒數。</td>
-              </tr>
-              <tr>
-                <td><strong>自動重設模型與思考程度</strong></td>
-                <td><code>4 Hydrogen</code> ／ <code>低</code></td>
-                <td>可選 <code>4 Hydrogen</code>、<code>自動</code>、<code>4 Neon</code>、<code>4 Carbon</code> 或不切換；思考程度可選低／中等／高／不調整。</td>
-              </tr>
-              <tr>
-                <td><strong>桌面通知</strong></td>
-                <td>開啟</td>
-                <td>額度重置、自動送出狀態或需要手動確認時發送系統桌面通知。</td>
-              </tr>
-              <tr>
-                <td><strong>用量輪詢頻率</strong></td>
-                <td>每 2 分鐘</td>
-                <td>控制背景更新 <code>/usage</code> 的頻率（最長可設 30 分鐘），多分頁共用最新快照不重複抓取。</td>
-              </tr>
-              <tr>
-                <td><strong>自動檢查新版本</strong></td>
-                <td>開啟</td>
-                <td>商店版由 Chrome 自動更新，不會另外檢查。</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <ul class="settings-panel" aria-label="設定頁選項總覽">
+            <li class="set-row">
+              <div class="set-text">
+                <strong>重置後自動送出</strong>
+                <span class="set-desc">開啟前會跳出確認視窗。啟用後重置時自動開啟原對話、填回文字與附件，倒數 3 秒後送出。</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">預設值</span><span class="mock-switch" aria-hidden="true"></span><span class="set-value">關閉</span></div>
+            </li>
+            <li class="set-row">
+              <div class="set-text">
+                <strong>自動重設（專用對話）</strong>
+                <span class="set-desc">5 小時工作階段歸零時自動送出短訊息（預設 <code>Hello World!</code>，可自訂）以提早啟動下一輪倒數。</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">預設值</span><span class="mock-switch" aria-hidden="true"></span><span class="set-value">關閉</span></div>
+            </li>
+            <li class="set-row">
+              <div class="set-text">
+                <strong>自動重設模型與思考程度</strong>
+                <span class="set-desc">可選 <code>4 Hydrogen</code>、<code>自動</code>、<code>4 Neon</code>、<code>4 Carbon</code> 或不切換；思考程度可選低／中等／高／不調整。</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">預設值</span><span class="set-value"><code>4 Hydrogen</code> ／ <code>低</code></span></div>
+            </li>
+            <li class="set-row">
+              <div class="set-text">
+                <strong>桌面通知</strong>
+                <span class="set-desc">額度重置、自動送出狀態或需要手動確認時發送系統桌面通知。</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">預設值</span><span class="mock-switch on" aria-hidden="true"></span><span class="set-value">開啟</span></div>
+            </li>
+            <li class="set-row">
+              <div class="set-text">
+                <strong>用量輪詢頻率</strong>
+                <span class="set-desc">控制背景更新 <code>/usage</code> 的頻率（最長可設 30 分鐘），多分頁共用最新快照不重複抓取。</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">預設值</span><span class="set-value">每 2 分鐘</span></div>
+            </li>
+            <li class="set-row">
+              <div class="set-text">
+                <strong>自動檢查新版本</strong>
+                <span class="set-desc">商店版由 Chrome 自動更新，不會另外檢查。</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">預設值</span><span class="mock-switch on" aria-hidden="true"></span><span class="set-value">開啟</span></div>
+            </li>
+          </ul>
       </div>
     </section>
 
@@ -787,7 +798,6 @@
       "statusText": "用量已滿",
       "fiveMeta": "預計 15:30 重置（剩餘 1 小時 12 分）",
       "weekMeta": "週日 08:00 重置",
-      "queueCount": "待送出佇列（1）",
       "badgeText": "等待重置",
       "itemTime": "預計 15:30 提醒",
       "hint": "目前為「用量已滿」狀態：按下送出後訊息與附件已安全存入本機佇列。"
@@ -796,7 +806,6 @@
       "statusText": "額度已重置",
       "fiveMeta": "5 小時工作階段已歸零，隨時可送出",
       "weekMeta": "週日 08:00 重置",
-      "queueCount": "待送出佇列（1）",
       "badgeText": "可送出",
       "itemTime": "已發出桌面通知",
       "hint": "額度已透過 /usage 確認恢復：點桌面通知就會自動開啟原對話並填回文字與附件！"
@@ -805,7 +814,6 @@
       "statusText": "正常運作中",
       "fiveMeta": "新工作階段倒數中（預計 20:30 重置）",
       "weekMeta": "週日 08:00 重置",
-      "queueCount": "待送出佇列（0）",
       "badgeText": "已送出並清除",
       "itemTime": "本機附件已自動清除",
       "hint": "訊息確認出現在對話後，佇列與本機暫存附件立即清除，回到零干擾模式。"

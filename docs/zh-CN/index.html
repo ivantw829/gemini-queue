@@ -313,47 +313,57 @@
                     <img src="../assets/icon32.png" alt="" width="20" height="20">
                     <span>Gemini Queue</span>
                   </div>
-                  <span class="demo-status-pill" id="demoStatus">用量已满</span>
+                  <span class="demo-head-actions" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"></path><path d="M20 4v7h-7"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg></span>
                 </div>
 
                 <div class="demo-card">
-                  <div class="meter">
-                    <div class="meter-head">
-                      <span>当前用量（5 小时）</span>
-                      <span id="demoFivePct">100%</span>
+                  <div class="demo-meters">
+                    <div class="meter">
+                      <div class="meter-head">
+                        <span>当前用量（5 小时）</span>
+                        <span id="demoFivePct">100%</span>
+                      </div>
+                      <div class="meter-bar">
+                        <div class="meter-fill full" id="demoFiveFill" style="width: 100%"></div>
+                      </div>
+                      <div class="meter-meta" id="demoFiveMeta">预计 15:30 重置（剩余 1 小时 12 分）</div>
                     </div>
-                    <div class="meter-bar">
-                      <div class="meter-fill full" id="demoFiveFill" style="width: 100%"></div>
+                    <div class="meter">
+                      <div class="meter-head">
+                        <span>每周上限</span>
+                        <span id="demoWeekPct">42%</span>
+                      </div>
+                      <div class="meter-bar">
+                        <div class="meter-fill" id="demoWeekFill" style="width: 42%"></div>
+                      </div>
+                      <div class="meter-meta" id="demoWeekMeta">周日 08:00 重置</div>
                     </div>
-                    <div class="meter-meta" id="demoFiveMeta">预计 15:30 重置（剩余 1 小时 12 分）</div>
                   </div>
-                  <div class="meter">
-                    <div class="meter-head">
-                      <span>每周上限</span>
-                      <span id="demoWeekPct">42%</span>
-                    </div>
-                    <div class="meter-bar">
-                      <div class="meter-fill" id="demoWeekFill" style="width: 42%"></div>
-                    </div>
-                    <div class="meter-meta" id="demoWeekMeta">周日 08:00 重置</div>
+                  <div class="demo-usage-foot">
+                    <span class="demo-status-line" id="demoStatus">用量已满</span>
+                    <span class="meter-meta">gemini.google.com/usage</span>
                   </div>
                 </div>
 
                 <div class="demo-queue-head">
-                  <span id="demoQueueCount">待发送队列（1）</span>
-                  <span>/u/0/app/a8f2…</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg>
+                  <span>队列</span>
+                  <span class="demo-count" id="demoQueueCount">1</span>
                 </div>
 
                 <div class="demo-queue-item" id="demoQueueCard">
                   <div class="demo-item-top">
                     <span class="badge badge-waiting" id="demoBadge">等待重置</span>
-                    <span class="meter-meta" id="demoItemTime">预计 15:30 提醒</span>
+                    <span class="demo-conv">a8f2…</span>
+                    <span class="demo-item-clock">14:18</span>
                   </div>
                   <p class="demo-item-text">请帮我整理这份规格说明书中 API 变更的重点，并列出潜在的兼容性风险...</p>
                   <div class="demo-item-files">
                     <span class="file-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"></path></svg>spec-v2.pdf</span>
                     <span class="file-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"></path></svg>diagram.png</span>
                   </div>
+                  <div class="meter-meta demo-item-meta" id="demoItemTime">预计 15:30 提醒</div>
+                  <div class="demo-item-actions" aria-hidden="true"><span>编辑</span><span>立即尝试</span><span class="danger">删除</span></div>
                 </div>
               </div>
             </div>
@@ -580,49 +590,50 @@
           </ul>
         </div>
 
-        <div class="table-wrap" role="region" aria-label="设置页选项总览" tabindex="0">
-          <table>
-            <thead>
-              <tr>
-                <th>设置项</th>
-                <th>默认值</th>
-                <th>功能说明</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>重置后自动发送</strong></td>
-                <td>关闭</td>
-                <td>开启前会弹出确认窗口。启用后，重置时自动打开原对话、填回文字与附件，倒计时 3 秒后发送。</td>
-              </tr>
-              <tr>
-                <td><strong>自动重置（专用对话）</strong></td>
-                <td>关闭</td>
-                <td>5 小时会话归零时自动发送一条短消息（默认 <code>Hello World!</code>，可自定义），提前开始下一轮倒计时。</td>
-              </tr>
-              <tr>
-                <td><strong>自动重置的模型与思考程度</strong></td>
-                <td><code>4 Hydrogen</code> ／ <code>低</code></td>
-                <td>可选 <code>4 Hydrogen</code>、<code>自动</code>、<code>4 Neon</code>、<code>4 Carbon</code> 或不切换；思考程度可选低／中等／高／不调整。</td>
-              </tr>
-              <tr>
-                <td><strong>桌面通知</strong></td>
-                <td>开启</td>
-                <td>额度重置、自动发送状态变化或需要手动确认时，发送系统桌面通知。</td>
-              </tr>
-              <tr>
-                <td><strong>用量轮询频率</strong></td>
-                <td>每 2 分钟</td>
-                <td>控制后台更新 <code>/usage</code> 的频率（最长可设为 30 分钟），多个标签页共享最新快照，不会重复抓取。</td>
-              </tr>
-              <tr>
-                <td><strong>自动检查新版本</strong></td>
-                <td>开启</td>
-                <td>商店版由 Chrome 自动更新，不会另外检查。</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <ul class="settings-panel" aria-label="设置页选项总览">
+            <li class="set-row">
+              <div class="set-text">
+                <strong>重置后自动发送</strong>
+                <span class="set-desc">开启前会弹出确认窗口。启用后，重置时自动打开原对话、填回文字与附件，倒计时 3 秒后发送。</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">默认值</span><span class="mock-switch" aria-hidden="true"></span><span class="set-value">关闭</span></div>
+            </li>
+            <li class="set-row">
+              <div class="set-text">
+                <strong>自动重置（专用对话）</strong>
+                <span class="set-desc">5 小时会话归零时自动发送一条短消息（默认 <code>Hello World!</code>，可自定义），提前开始下一轮倒计时。</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">默认值</span><span class="mock-switch" aria-hidden="true"></span><span class="set-value">关闭</span></div>
+            </li>
+            <li class="set-row">
+              <div class="set-text">
+                <strong>自动重置的模型与思考程度</strong>
+                <span class="set-desc">可选 <code>4 Hydrogen</code>、<code>自动</code>、<code>4 Neon</code>、<code>4 Carbon</code> 或不切换；思考程度可选低／中等／高／不调整。</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">默认值</span><span class="set-value"><code>4 Hydrogen</code> ／ <code>低</code></span></div>
+            </li>
+            <li class="set-row">
+              <div class="set-text">
+                <strong>桌面通知</strong>
+                <span class="set-desc">额度重置、自动发送状态变化或需要手动确认时，发送系统桌面通知。</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">默认值</span><span class="mock-switch on" aria-hidden="true"></span><span class="set-value">开启</span></div>
+            </li>
+            <li class="set-row">
+              <div class="set-text">
+                <strong>用量轮询频率</strong>
+                <span class="set-desc">控制后台更新 <code>/usage</code> 的频率（最长可设为 30 分钟），多个标签页共享最新快照，不会重复抓取。</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">默认值</span><span class="set-value">每 2 分钟</span></div>
+            </li>
+            <li class="set-row">
+              <div class="set-text">
+                <strong>自动检查新版本</strong>
+                <span class="set-desc">商店版由 Chrome 自动更新，不会另外检查。</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">默认值</span><span class="mock-switch on" aria-hidden="true"></span><span class="set-value">开启</span></div>
+            </li>
+          </ul>
       </div>
     </section>
 
@@ -787,7 +798,6 @@
       "statusText": "用量已满",
       "fiveMeta": "预计 15:30 重置（剩余 1 小时 12 分）",
       "weekMeta": "周日 08:00 重置",
-      "queueCount": "待发送队列（1）",
       "badgeText": "等待重置",
       "itemTime": "预计 15:30 提醒",
       "hint": "当前为“用量已满”状态：点击发送后，消息与附件已安全存入本地队列。"
@@ -796,7 +806,6 @@
       "statusText": "额度已重置",
       "fiveMeta": "5 小时会话已归零，随时可以发送",
       "weekMeta": "周日 08:00 重置",
-      "queueCount": "待发送队列（1）",
       "badgeText": "可发送",
       "itemTime": "已发出桌面通知",
       "hint": "已通过 /usage 确认额度恢复：点击桌面通知会自动打开原对话，并填回文字与附件！"
@@ -805,7 +814,6 @@
       "statusText": "正常运行中",
       "fiveMeta": "新会话倒计时中（预计 20:30 重置）",
       "weekMeta": "周日 08:00 重置",
-      "queueCount": "待发送队列（0）",
       "badgeText": "已发送并清除",
       "itemTime": "本地附件已自动清除",
       "hint": "确认消息已出现在对话中后，队列与本地暂存附件会立即清除，回到零打扰模式。"

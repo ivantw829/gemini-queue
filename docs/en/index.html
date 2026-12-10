@@ -313,47 +313,57 @@
                     <img src="../assets/icon32.png" alt="" width="20" height="20">
                     <span>Gemini Queue</span>
                   </div>
-                  <span class="demo-status-pill" id="demoStatus">Limit reached</span>
+                  <span class="demo-head-actions" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"></path><path d="M20 4v7h-7"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg></span>
                 </div>
 
                 <div class="demo-card">
-                  <div class="meter">
-                    <div class="meter-head">
-                      <span>Current usage (5 hours)</span>
-                      <span id="demoFivePct">100%</span>
+                  <div class="demo-meters">
+                    <div class="meter">
+                      <div class="meter-head">
+                        <span>Current usage (5 hours)</span>
+                        <span id="demoFivePct">100%</span>
+                      </div>
+                      <div class="meter-bar">
+                        <div class="meter-fill full" id="demoFiveFill" style="width: 100%"></div>
+                      </div>
+                      <div class="meter-meta" id="demoFiveMeta">Expected reset at 15:30 (1 h 12 min left)</div>
                     </div>
-                    <div class="meter-bar">
-                      <div class="meter-fill full" id="demoFiveFill" style="width: 100%"></div>
+                    <div class="meter">
+                      <div class="meter-head">
+                        <span>Weekly limit</span>
+                        <span id="demoWeekPct">42%</span>
+                      </div>
+                      <div class="meter-bar">
+                        <div class="meter-fill" id="demoWeekFill" style="width: 42%"></div>
+                      </div>
+                      <div class="meter-meta" id="demoWeekMeta">Resets Sunday 08:00</div>
                     </div>
-                    <div class="meter-meta" id="demoFiveMeta">Expected reset at 15:30 (1 h 12 min left)</div>
                   </div>
-                  <div class="meter">
-                    <div class="meter-head">
-                      <span>Weekly limit</span>
-                      <span id="demoWeekPct">42%</span>
-                    </div>
-                    <div class="meter-bar">
-                      <div class="meter-fill" id="demoWeekFill" style="width: 42%"></div>
-                    </div>
-                    <div class="meter-meta" id="demoWeekMeta">Resets Sunday 08:00</div>
+                  <div class="demo-usage-foot">
+                    <span class="demo-status-line" id="demoStatus">Limit reached</span>
+                    <span class="meter-meta">gemini.google.com/usage</span>
                   </div>
                 </div>
 
                 <div class="demo-queue-head">
-                  <span id="demoQueueCount">Queue (1)</span>
-                  <span>/u/0/app/a8f2…</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg>
+                  <span>Queue</span>
+                  <span class="demo-count" id="demoQueueCount">1</span>
                 </div>
 
                 <div class="demo-queue-item" id="demoQueueCard">
                   <div class="demo-item-top">
                     <span class="badge badge-waiting" id="demoBadge">Waiting for reset</span>
-                    <span class="meter-meta" id="demoItemTime">Reminder expected at 15:30</span>
+                    <span class="demo-conv">a8f2…</span>
+                    <span class="demo-item-clock">14:18</span>
                   </div>
                   <p class="demo-item-text">Please summarize the key API changes in this spec and list any potential compatibility risks...</p>
                   <div class="demo-item-files">
                     <span class="file-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"></path></svg>spec-v2.pdf</span>
                     <span class="file-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"></path></svg>diagram.png</span>
                   </div>
+                  <div class="meter-meta demo-item-meta" id="demoItemTime">Reminder expected at 15:30</div>
+                  <div class="demo-item-actions" aria-hidden="true"><span>Edit</span><span>Try now</span><span class="danger">Delete</span></div>
                 </div>
               </div>
             </div>
@@ -580,49 +590,50 @@
           </ul>
         </div>
 
-        <div class="table-wrap" role="region" aria-label="Settings page options overview" tabindex="0">
-          <table>
-            <thead>
-              <tr>
-                <th>Setting</th>
-                <th>Default</th>
-                <th>Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Auto-send after reset</strong></td>
-                <td>Off</td>
-                <td>A confirmation dialog appears before turning it on. When enabled, at reset time it opens the original conversation, fills the text and attachments back in, and sends after a 3-second countdown.</td>
-              </tr>
-              <tr>
-                <td><strong>Auto reset (dedicated conversation)</strong></td>
-                <td>Off</td>
-                <td>Automatically sends a short message when the 5-hour session resets (default <code>Hello World!</code>, customizable) to start the next countdown early.</td>
-              </tr>
-              <tr>
-                <td><strong>Auto reset model and thinking level</strong></td>
-                <td><code>4 Hydrogen</code> / <code>Low</code></td>
-                <td>Choose <code>4 Hydrogen</code>, <code>Auto</code>, <code>4 Neon</code>, <code>4 Carbon</code>, or don't switch; thinking level can be Low / Medium / High / Don't change.</td>
-              </tr>
-              <tr>
-                <td><strong>Desktop notifications</strong></td>
-                <td>On</td>
-                <td>Sends system desktop notifications when the quota resets, for auto-send status, or when manual confirmation is needed.</td>
-              </tr>
-              <tr>
-                <td><strong>Usage polling interval</strong></td>
-                <td>Every 2 minutes</td>
-                <td>Controls how often <code>/usage</code> is refreshed in the background (up to 30 minutes). Multiple tabs share the latest snapshot without fetching it again.</td>
-              </tr>
-              <tr>
-                <td><strong>Check for new versions automatically</strong></td>
-                <td>On</td>
-                <td>The store version is updated automatically by Chrome, so no separate check is made.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <ul class="settings-panel" aria-label="Settings page options overview">
+            <li class="set-row">
+              <div class="set-text">
+                <strong>Auto-send after reset</strong>
+                <span class="set-desc">A confirmation dialog appears before turning it on. When enabled, at reset time it opens the original conversation, fills the text and attachments back in, and sends after a 3-second countdown.</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">Default</span><span class="mock-switch" aria-hidden="true"></span><span class="set-value">Off</span></div>
+            </li>
+            <li class="set-row">
+              <div class="set-text">
+                <strong>Auto reset (dedicated conversation)</strong>
+                <span class="set-desc">Automatically sends a short message when the 5-hour session resets (default <code>Hello World!</code>, customizable) to start the next countdown early.</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">Default</span><span class="mock-switch" aria-hidden="true"></span><span class="set-value">Off</span></div>
+            </li>
+            <li class="set-row">
+              <div class="set-text">
+                <strong>Auto reset model and thinking level</strong>
+                <span class="set-desc">Choose <code>4 Hydrogen</code>, <code>Auto</code>, <code>4 Neon</code>, <code>4 Carbon</code>, or don't switch; thinking level can be Low / Medium / High / Don't change.</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">Default</span><span class="set-value"><code>4 Hydrogen</code> / <code>Low</code></span></div>
+            </li>
+            <li class="set-row">
+              <div class="set-text">
+                <strong>Desktop notifications</strong>
+                <span class="set-desc">Sends system desktop notifications when the quota resets, for auto-send status, or when manual confirmation is needed.</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">Default</span><span class="mock-switch on" aria-hidden="true"></span><span class="set-value">On</span></div>
+            </li>
+            <li class="set-row">
+              <div class="set-text">
+                <strong>Usage polling interval</strong>
+                <span class="set-desc">Controls how often <code>/usage</code> is refreshed in the background (up to 30 minutes). Multiple tabs share the latest snapshot without fetching it again.</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">Default</span><span class="set-value">Every 2 minutes</span></div>
+            </li>
+            <li class="set-row">
+              <div class="set-text">
+                <strong>Check for new versions automatically</strong>
+                <span class="set-desc">The store version is updated automatically by Chrome, so no separate check is made.</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">Default</span><span class="mock-switch on" aria-hidden="true"></span><span class="set-value">On</span></div>
+            </li>
+          </ul>
       </div>
     </section>
 
@@ -787,7 +798,6 @@
       "statusText": "Limit reached",
       "fiveMeta": "Expected reset at 15:30 (1 h 12 min left)",
       "weekMeta": "Resets Sunday 08:00",
-      "queueCount": "Queue (1)",
       "badgeText": "Waiting for reset",
       "itemTime": "Reminder expected at 15:30",
       "hint": "Current state: \"Limit reached\". After you press send, the message and attachments are safely saved to the local queue."
@@ -796,7 +806,6 @@
       "statusText": "Quota has reset",
       "fiveMeta": "The 5-hour session has reset; ready to send anytime",
       "weekMeta": "Resets Sunday 08:00",
-      "queueCount": "Queue (1)",
       "badgeText": "Ready",
       "itemTime": "Desktop notification sent",
       "hint": "The quota has been confirmed via /usage: click the desktop notification to open the original conversation and fill the text and attachments back in automatically!"
@@ -805,7 +814,6 @@
       "statusText": "Running normally",
       "fiveMeta": "New session counting down (expected reset at 20:30)",
       "weekMeta": "Resets Sunday 08:00",
-      "queueCount": "Queue (0)",
       "badgeText": "Sent and cleared",
       "itemTime": "Local attachments cleared automatically",
       "hint": "Once the message is confirmed in the conversation, the queue and locally stored attachments are cleared immediately and it goes back to staying out of your way."

@@ -31,26 +31,30 @@
   <div class="panel">
     <div class="p-top">
       <div class="p-title"><img src="../icons/icon32.png" alt="">Gemini Queue</div>
-      <span class="pill">用量已满</span>
+      <span class="p-icons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>
     </div>
-    <div class="meter">
-      <div class="m-head"><span>当前用量（5 小时）</span><span class="num full">100%</span></div>
-      <div class="bar"><div class="fill full" style="width:100%"></div></div>
-      <div class="meta">预计 <span class="mono">15:30</span> 重置（剩余 1 小时 12 分）</div>
+    <div class="u-card">
+      <div class="meter">
+        <div class="m-head"><span>当前用量（5 小时）</span><span class="num full">100%</span></div>
+        <div class="bar"><div class="fill full" style="width:100%"></div></div>
+        <div class="meta">预计 <span class="mono">15:30</span> 重置（剩余 1 小时 12 分）</div>
+      </div>
+      <div class="meter">
+        <div class="m-head"><span>每周上限</span><span class="num ok">42%</span></div>
+        <div class="bar"><div class="fill" style="width:42%"></div></div>
+        <div class="meta">周日 <span class="mono">08:00</span> 重置</div>
+      </div>
+      <div class="u-foot">用量已满</div>
     </div>
-    <div class="meter">
-      <div class="m-head"><span>每周上限</span><span class="num ok">42%</span></div>
-      <div class="bar"><div class="fill" style="width:42%"></div></div>
-      <div class="meta">周日 <span class="mono">08:00</span> 重置</div>
-    </div>
-    <div class="q-head"><span>待发送队列（1）</span><span class="mono">/u/0/app/a8f2…</span></div>
+    <div class="q-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>队列</span><span class="count">1</span></div>
     <div class="item">
-      <div class="i-top"><span class="badge">等待重置</span><span class="meta">预计 <span class="mono">15:30</span> 提醒</span></div>
+      <div class="i-top"><span class="badge">等待重置</span><span class="conv">a8f2…</span><span class="clock">14:18</span></div>
       <p class="i-text">请帮我整理这份规格说明书中 API 变更的重点，并列出潜在的兼容性风险…</p>
       <div class="files">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l9-9a3.7 3.7 0 0 1 5.2 5.2l-9 9a1.8 1.8 0 0 1-2.6-2.6l8.3-8.3"/></svg>
         spec-v2.pdf · diagram.png
       </div>
+      <div class="meta">预计 <span class="mono">15:30</span> 提醒</div>
     </div>
     <div class="notify">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>

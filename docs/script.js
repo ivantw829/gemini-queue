@@ -64,10 +64,10 @@
       statusText: '用量已滿',
       statusOk: false,
       fivePct: 100,
+      queueNum: 1,
       fiveMeta: '預計 15:30 重置（剩餘 1 小時 12 分）',
       weekPct: 42,
       weekMeta: '週日 08:00 重置',
-      queueCount: '待送出佇列（1）',
       badgeClass: 'badge badge-waiting',
       badgeText: '等待重置',
       itemTime: '預計 15:30 提醒',
@@ -80,10 +80,10 @@
       statusText: '額度已重置',
       statusOk: true,
       fivePct: 0,
+      queueNum: 1,
       fiveMeta: '5 小時工作階段已歸零，隨時可送出',
       weekPct: 42,
       weekMeta: '週日 08:00 重置',
-      queueCount: '待送出佇列（1）',
       badgeClass: 'badge badge-ready',
       badgeText: '可送出',
       itemTime: '已發出桌面通知',
@@ -96,10 +96,10 @@
       statusText: '正常運作中',
       statusOk: true,
       fivePct: 6,
+      queueNum: 0,
       fiveMeta: '新工作階段倒數中（預計 20:30 重置）',
       weekPct: 43,
       weekMeta: '週日 08:00 重置',
-      queueCount: '待送出佇列（0）',
       badgeClass: 'badge badge-sent',
       badgeText: '已送出並清除',
       itemTime: '本機附件已自動清除',
@@ -151,7 +151,9 @@
     els.weekPct.textContent = `${s.weekPct}%`;
     els.weekFill.style.width = `${s.weekPct}%`;
     els.weekMeta.textContent = s.weekMeta;
-    els.queueCount.textContent = s.queueCount;
+    // 佇列數量跟 popup 一樣是小標籤，0 時隱藏
+    els.queueCount.textContent = String(s.queueNum);
+    els.queueCount.hidden = !s.queueNum;
     els.queueCard.classList.toggle('ready', s.itemReady);
     els.badge.className = s.badgeClass;
     els.badge.textContent = s.badgeText;
