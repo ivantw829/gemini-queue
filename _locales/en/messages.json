@@ -284,6 +284,12 @@
   "optSectionSend": {
     "message": "Sending"
   },
+  "optSectionNotify": {
+    "message": "Notifications"
+  },
+  "optNavLabel": {
+    "message": "Settings sections"
+  },
   "optAutoSend": {
     "message": "Auto-send after reset (no confirmation)"
   },

@@ -1,5 +1,6 @@
 /*
- * Options：自動送出、通知、輪詢頻率、debug log、模擬用量已滿、清除所有資料。
+ * Options：自動送出、通知、輪詢頻率、自動重設、debug log、模擬用量已滿、清除所有資料。
+ * 版面是左側區塊導覽加右側內容（見 options.css），控制項 id 與儲存邏輯跟舊版相同。
  */
 (function () {
   const { STORAGE_KEYS: K, MSG } = GQ;
@@ -11,6 +12,67 @@
   $('version').textContent = 'v' + chrome.runtime.getManifest().version;
   $('guideLink').href = GQ.version.GUIDE_URL;
   $('guideLink').textContent = t('optGuideLink');
+
+  // ───────────── 區塊導覽：標示目前捲到哪一區 ─────────────
+
+  const nav = $('sideNav');
+  nav.setAttribute('aria-label', t('optNavLabel'));
+  const navLinks = [...nav.querySelectorAll('a[href^="#"]')];
+  const navSections = navLinks.map((a) => $(a.getAttribute('href').slice(1)));
+  let navCurrent = null;
+  let navLock = null; // 點了導覽之後、捲動完成之前，標示固定在被點的那一項
+  let navLockTimer = null;
+
+  function setNavCurrent(idx) {
+    if (idx === navCurrent) return;
+    navCurrent = idx;
+    navLinks.forEach((a, i) => {
+      if (i === idx) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    // 窄版的導覽是橫向捲動列，把目前項目帶進可見範圍
+    if (nav.scrollWidth > nav.clientWidth) {
+      const a = navLinks[idx];
+      nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
+    }
+  }
+
+  function updateNav() {
+    if (navLock !== null) return;
+    // 目前區塊：頂端已捲過基準線的最後一個；捲到頁尾時一律算最後一區（它可能短到碰不到基準線）
+    const navBottom = nav.getBoundingClientRect().bottom;
+    const line = navBottom < 120 ? navBottom + 24 : 120;
+    let idx = 0;
+    navSections.forEach((sec, i) => {
+      if (sec.getBoundingClientRect().top <= line) idx = i;
+    });
+    const doc = document.documentElement;
+    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) idx = navSections.length - 1;
+    setNavCurrent(idx);
+  }
+
+  function unlockNav() {
+    clearTimeout(navLockTimer);
+    navLock = null;
+  }
+
+  // 自己處理點擊，不依賴原生 #錨點（頁面有 <base> 時錨點會被導到別的網址）
+  navLinks.forEach((a, i) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      navLock = i;
+      setNavCurrent(i);
+      clearTimeout(navLockTimer);
+      navLockTimer = setTimeout(unlockNav, 1000);
+      navSections[i].scrollIntoView();
+      history.replaceState(null, '', location.href.split('#')[0] + a.getAttribute('href'));
+    });
+  });
+  // 使用者自己捲動（滾輪、觸控、鍵盤）就解除固定，標示重新跟著捲動位置走
+  ['wheel', 'touchstart', 'keydown'].forEach((ev) => window.addEventListener(ev, unlockNav, { passive: true }));
+  window.addEventListener('scroll', updateNav, { passive: true });
+  window.addEventListener('resize', updateNav);
+  updateNav();
 
   let savedTimer = null;
   function flashSaved(msg = t('optSaved')) {

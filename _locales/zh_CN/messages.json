@@ -284,6 +284,12 @@
   "optSectionSend": {
     "message": "发送"
   },
+  "optSectionNotify": {
+    "message": "通知"
+  },
+  "optNavLabel": {
+    "message": "设置分区"
+  },
   "optAutoSend": {
     "message": "重置后自动发送（无需确认）"
   },

@@ -54,6 +54,7 @@ scripts/package.sh            # 檢查並產生商店用的 dist/gemini-queue-<�
   - 所有 DOM 選擇器都集中在 `src/content/selectors.js`，每項都有多個備援；改版時把新選擇器加在清單最前面（README「gemini.google.com 改版時最容易壞的地方」有症狀對照表）。
   - 輸入框是 `rich-textarea .ql-editor`（Quill）。`editor.js` 會處理 `.ql-blank` 與 `<p><br></p>`，每次變更後觸發 bubbling `input` 事件，讓 Angular 同步狀態。
   - Gemini 生成回應時，同一個 `.send-button` 可能變成停止鈕（`.stop` class 或 `aria-label` 改成「停止」），所以 `isStopButtonElement()` 會在找送出鈕時排除這個狀態。
+- **設定頁設計（`src/options/`）**：先載入 `src/shared/ui.css`（色票、各語系 `:lang()` 字型、`.ico-*` 遮罩圖示），再載入 `options.css`。色票取自官網 `docs/styles.css` 的品牌藍，改色時兩邊同步；深色模式只跟隨 `prefers-color-scheme`。popup 仍用自己的 `popup.css`。版面是 sticky 區塊導覽（860px 以下變成頂端橫列）加六個區塊（`#send`、`#notify`、`#auto-reset`、`#data`、`#debug`、`#about`），新增區塊時導覽連結與 `data-i18n` 一起加。checkbox 以 CSS 畫成切換開關；同一列還有其他輸入框時，checkbox 必須排在 DOM 最前面（CSS `order` 把它移到最右），點標題文字才會切換它。導覽點擊由 JS 處理，不依賴原生 `#錨點`。
 - **新版本檢查**：service worker 每天讀一次 GitHub `main` 上的 `manifest.json`（`src/shared/version.js` 的 `MANIFEST_URL`）比較版本號；從商店安裝時略過。因此推送到 `main` 的 `manifest.json` 版本號就是對使用者發布的版本。
 
 ## 發版
