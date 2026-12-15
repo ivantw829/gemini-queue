@@ -8,6 +8,7 @@
 
   const DEFAULTS = Object.freeze({
     autoSend: false, // 重置後自動送出（不需確認）
+    replyQueue: true, // 生成中排隊：回應生成中按送出時先排隊，回完後自動送出
     autoReset: false, // 自動重設：工作階段歸零時送出一則訊息，讓下一個工作階段馬上開始倒數
     autoResetText: 'Hello World!', // 自動重設送出的文字（可在設定頁修改）
     autoResetModel: 'hydrogen', // 自動重設在專用對話使用的模型：none / auto / hydrogen / neon / carbon

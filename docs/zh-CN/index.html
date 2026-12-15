@@ -115,6 +115,7 @@
         "description": "免费开源的 Chrome 扩展程序。gemini.google.com 达到 5 小时算力周期上限或每周上限时，自动把你要发送的消息与本地附件存入队列，等额度重置后发出桌面通知，并协助填回原对话发送。",
         "featureList": [
           "Gemini 用量达到上限时自动拦截消息并排队",
+          "Gemini 回复中按发送先排队、回复完自动依次发送",
           "5 小时与每周两条用量进度条",
           "图片与 PDF 本地附件排队",
           "支持多个 Google 账号（/u/n）与 Gems",
@@ -386,7 +387,7 @@
         <div class="section-head">
           <p class="eyebrow">工作流程</p>
           <h2>把“复制文字、记时间、找对话”全部自动化</h2>
-          <p class="lead">用量未满时完全零打扰，和没装一样；遇到额度上限时，四个步骤无缝接手。</p>
+          <p class="lead">平常不打扰你，Gemini 回复到一半时按发送也会先排队、回复完自动发送；遇到额度上限时，四个步骤无缝接手。</p>
         </div>
 
         <ol class="flow">
@@ -476,9 +477,9 @@
             <p>内置多标签页 claim token 互斥锁，自动排除生成中的停止按钮，检测已手动发送的内容；如果输入框里已有草稿，自动模式会先备份草稿再覆盖。</p>
           </article>
           <article class="feature-item">
-            <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2.5 4.5 13.5 11 13.5 10 21.5 19.5 10 13 10 13 2.5"></polygon></svg>
-            <h3>零打扰、零依赖、免构建</h3>
-            <p>纯 JavaScript + Manifest V3，从 Chrome 应用商店一键安装。用量没满时完全不拦截任何操作，也不影响原本的打字和快捷键体验。</p>
+            <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12"></path><path d="M4 12h7"></path><path d="M4 18h5"></path><circle cx="17" cy="16" r="4.5"></circle><polyline points="17 13.6 17 16 18.6 17"></polyline></svg>
+            <h3>回复中也能先发</h3>
+            <p>Gemini 还在回复时照常按 Enter，消息先排队，回复完后倒计时 3 秒依次自动发送；输入框上方的提示栏可以取消下一条或全部清除，你正在输入时不会抢着发送。</p>
           </article>
           <article class="feature-item">
             <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"></path><path d="M13.5 6.5l4 4"></path></svg>
@@ -487,8 +488,8 @@
           </article>
           <article class="feature-item">
             <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5"></path><polyline points="4 4 4 8.5 8.5 8.5"></polyline><path d="M4 13a8 8 0 0 0 14.3 4.3L20 15.5"></path><polyline points="20 20 20 15.5 15.5 15.5"></polyline></svg>
-            <h3>自动更新</h3>
-            <p>从 Chrome 应用商店安装，有新版本时 Chrome 会自动更新，队列与设置都会保留。</p>
+            <h3>零依赖、自动更新</h3>
+            <p>纯 JavaScript + Manifest V3，从 Chrome 应用商店一键安装；有新版本时 Chrome 会自动更新，队列与设置都会保留。</p>
           </article>
         </div>
       </div>
@@ -587,11 +588,19 @@
             <li><strong>在 <code>/app</code> 新对话中连续排队</strong>：第一条发送并取得 <code>/app/&lt;id&gt;</code> 后，同一组的后续消息会自动重新绑定，依次发送到同一个对话。</li>
             <li><strong>浏览器重启</strong>：<code>onStartup</code> 与每次 Service Worker 唤醒时，都会根据队列自动重建计划任务，并清理残留的临时标签页。</li>
             <li><strong>原对话已删除或网址变更</strong>：手动模式会询问是否改在当前对话发送；自动模式重试一次仍不符合时会安全停止并通知你。</li>
+            <li><strong>回复中排队后切换对话或关掉标签页</strong>：切到别的对话会暂停，切回原对话才发送，不会发错对话；关掉标签页则留在队列，可从工具栏图标发送。</li>
             <li><strong>改版时易于维护</strong>：DOM 选择器与 <code>/usage</code> 解析都独立集中在单一文件中，找不到元素时会清楚提示。</li>
           </ul>
         </div>
 
         <ul class="settings-panel" aria-label="设置页选项总览">
+            <li class="set-row">
+              <div class="set-text">
+                <strong>回复生成中也能发送（排队等回复完）</strong>
+                <span class="set-desc">Gemini 回复中按发送时先排队，回复完后倒计时 3 秒依次发送。关闭后恢复 Gemini 原本的行为。</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">默认值</span><span class="mock-switch on" aria-hidden="true"></span><span class="set-value">开启</span></div>
+            </li>
             <li class="set-row">
               <div class="set-text">
                 <strong>重置后自动发送</strong>

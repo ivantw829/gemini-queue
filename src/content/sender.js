@@ -103,8 +103,12 @@
       log.info('send button clicked', { beforeCount: before.count });
     } else {
       log.warn('send button unavailable, trying Enter fallback');
-      if (!pressEnter()) return { ok: false, error: 'send-button-unavailable', safeToRetry: true };
+      if (!pressEnter()) {
+        GQ.interceptor.endAllow();
+        return { ok: false, error: 'send-button-unavailable', safeToRetry: true };
+      }
     }
+    GQ.interceptor.endAllow();
     const r = await detectSent(text, before);
     if (r.ok) return r;
 

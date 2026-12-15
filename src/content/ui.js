@@ -28,6 +28,14 @@
     button.primary { background: #1a73e8; border-color: #1557b0; color: #fff; }
     button.danger { color: #b3261e; }
     .tag { font-size: 11px; font-weight: 600; color: #1a73e8; margin-right: 6px; }
+    .chip { order: -1; pointer-events: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px;
+      padding: 6px 8px 6px 12px; border-radius: 999px; font-size: 13px; color: #1f1f1f;
+      background: #eef3fd; border: 1px solid #c6d6f5; box-shadow: 0 2px 10px rgba(0,0,0,.10); }
+    .chip .msg { flex: 1 1 auto; min-width: 0; }
+    .chip .sub { color: #5f6368; margin-left: 6px; }
+    .chip .btns { display: flex; gap: 4px; }
+    .chip button { font-size: 12px; padding: 2px 10px; border-radius: 999px; }
+    button:disabled { opacity: .5; cursor: default; filter: none; }
     @media (prefers-color-scheme: dark) {
       .toast, .bar { background: #1e1f20; color: #e3e3e3; border-color: #444746; }
       .toast.warn { background: #3a3020; } .toast.error { background: #3d2322; }
@@ -35,6 +43,8 @@
       .bar { border-color: #8ab4f8; }
       .bar .sub { color: #9aa0a6; }
       .tag { color: #8ab4f8; }
+      .chip { background: #1e2a3d; color: #e3e3e3; border-color: #3c4a63; }
+      .chip .sub { color: #9aa0a6; }
       button { background: #2d2e30; color: #e3e3e3; border-color: #5f6368; }
       button.primary { background: #8ab4f8; border-color: #8ab4f8; color: #062e6f; font-weight: 600; }
       button.danger { color: #f28b82; }
@@ -46,6 +56,7 @@
   let wrap = null;
   let barEl = null;
   let barResolve = null;
+  let chipEl = null;
 
   function ensureHost() {
     if (host && host.isConnected) return;
@@ -82,7 +93,8 @@
   /**
    * 顯示浮動確認列，回傳使用者點選的按鈕 id。
    * 同時只會有一個 bar；開新的會讓舊的以 'dismissed' 結束。
-   * @param {{message: string, sub?: string, buttons: Array<{id, label, kind?: 'primary'|'danger'}>}} opts
+   * @param {{message: string, sub?: string, focus?: boolean, buttons: Array<{id, label, kind?: 'primary'|'danger'}>}} opts
+   *   focus: false 時不把焦點移到主要按鈕（使用者可能正在輸入框打字）
    * @returns {Promise<string>}
    */
   function showBar(opts) {
@@ -126,7 +138,7 @@
     barEl.append(msg, btns);
     wrap.appendChild(barEl);
     const primary = btns.querySelector('button.primary');
-    if (primary) primary.focus({ preventScroll: true });
+    if (primary && opts.focus !== false) primary.focus({ preventScroll: true });
     return new Promise((resolve) => {
       barResolve = resolve;
     });
@@ -152,5 +164,50 @@
     return !!barEl;
   }
 
-  GQ.ui = { toast, showBar, updateBar, hideBar, isBarOpen };
+  /**
+   * 輸入框上方的常駐小提示列（生成中排隊用），與確認列互不干擾。再次呼叫會更新內容。
+   * @param {{message: string, sub?: string, buttons?: Array<{id, label, disabled?: boolean, onClick: Function}>}} opts
+   */
+  function setChip(opts) {
+    ensureHost();
+    if (!chipEl || !chipEl.isConnected) {
+      chipEl = document.createElement('div');
+      chipEl.className = 'chip';
+      wrap.appendChild(chipEl);
+    }
+    const msg = document.createElement('span');
+    msg.className = 'msg';
+    const tag = document.createElement('span');
+    tag.className = 'tag';
+    tag.textContent = 'Gemini Queue';
+    msg.append(tag, document.createTextNode(opts.message));
+    if (opts.sub) {
+      const sub = document.createElement('span');
+      sub.className = 'sub';
+      sub.textContent = opts.sub;
+      msg.appendChild(sub);
+    }
+    const btns = document.createElement('span');
+    btns.className = 'btns';
+    for (const b of opts.buttons || []) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = b.label;
+      btn.dataset.id = b.id;
+      btn.disabled = !!b.disabled;
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!btn.disabled && b.onClick) b.onClick(e);
+      });
+      btns.appendChild(btn);
+    }
+    chipEl.replaceChildren(msg, btns);
+  }
+
+  function hideChip() {
+    if (chipEl) chipEl.remove();
+    chipEl = null;
+  }
+
+  GQ.ui = { toast, showBar, updateBar, hideBar, isBarOpen, setChip, hideChip };
 })(globalThis);

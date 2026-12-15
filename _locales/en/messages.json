@@ -721,5 +721,47 @@
   },
   "usageFetchingPage": {
     "message": "Reading gemini.google.com/usage…"
+  },
+  "optReplyQueue": {
+    "message": "Send while Gemini is replying (queue until the reply ends)"
+  },
+  "optReplyQueueDesc": {
+    "message": "If you press send while Gemini is still replying, the message is queued and sent automatically, in order, after a 3-second countdown once the reply ends. Turn this off to keep Gemini's own behavior (you have to wait for the reply to finish)."
+  },
+  "toastReplyQueued": {
+    "message": "Gemini is still replying. Message queued; it will be sent when the reply ends"
+  },
+  "toastReplyQueuedWithFiles": {
+    "message": "Gemini is still replying. Message and {count} attachment(s) queued; they will be sent when the reply ends"
+  },
+  "toastReplyNewChatFailed": {
+    "message": "The new chat isn't ready yet, so the message can't be queued. Your text is still in the input box; send it after the reply ends"
+  },
+  "toastReplyLimitHit": {
+    "message": "Usage limit reached. Queued messages will now wait for the reset, expected at {time}"
+  },
+  "toastReplyRemoved": {
+    "message": "Removed {count} message(s) from the queue"
+  },
+  "barReplyCountdown": {
+    "message": "Reply finished. Sending the next message in {seconds} s"
+  },
+  "chipReplyPending": {
+    "message": "{count} message(s) will be sent after the reply"
+  },
+  "chipReplyEditorBusy": {
+    "message": "{count} queued: the input box isn't empty. Send or clear it to continue"
+  },
+  "btnSkipNext": {
+    "message": "Cancel next"
+  },
+  "btnClearReplyQueue": {
+    "message": "Clear all"
+  },
+  "statusAfterReply": {
+    "message": "After reply"
+  },
+  "metaAfterReply": {
+    "message": "Sent automatically when the reply in its tab ends"
   }
 }

@@ -7,7 +7,9 @@
  *   2. 若同步判斷為「已滿」，先擋下，再非同步重新查一次用量（最多 3 秒）：
  *      - 其實已恢復 → 不排隊，提示你再按一次送出（文字仍在輸入框）
  *      - 仍然已滿 → 存入佇列，確認存檔成功後才清空輸入框
- *   3. 用量未滿 → 完全不干涉
+ *   3. 用量未滿，但 Gemini 正在生成回應（或這個分頁已有排隊等回應的訊息）→「生成中排隊」：
+ *      存入佇列並標記 afterReply，回應完成後由 reply-queue.js 依序自動送出（設定可關閉）
+ *   4. 其他情況 → 完全不干涉
  *
  * 附件：輸入區有附件時，用 GQ.attachments.collect() 取得你加入的檔案，連同文字一起排隊。
  * 對不上（例如 Google Drive 附件）或超過大小限制 → 照原本行為放行並提示。沒有文字只有附件 → 不排隊。
@@ -37,6 +39,11 @@
     allowUntil = Date.now() + 2000;
   }
 
+  /** 我們的送出已派送完（click / keydown 是同步派送）→ 之後你自己按的送出照常判斷（例如生成中排隊） */
+  function endAllow() {
+    allowUntil = 0;
+  }
+
   function stop(e) {
     e.preventDefault();
     e.stopPropagation();
@@ -57,6 +64,22 @@
       return { block: true, ...pickReset(snap) };
     }
     return { block: false };
+  }
+
+  /** Gemini 正在生成回應（送出鈕變成停止鈕） */
+  function isGenerating() {
+    return !!GQ.selectors.find('stopButton');
+  }
+
+  /** 生成中排隊：這次送出要不要先排隊、等回應完成再送 */
+  function shouldQueueAfterReply() {
+    if (!GQ.settings.get().replyQueue) return false;
+    if (GQ.text.isUsageUrl(location.href)) return false;
+    // 生成中 Gemini 本來就送不出去 → 一律排隊（包括我們剛自動送出、還原流程還在收尾的時候）
+    if (isGenerating()) return true;
+    // 正在還原或倒數：交給 trackManualSend（你自己按送出會被偵測到並移除該項目，不會重複送）
+    if (GQ.restore && GQ.restore.getCurrentId()) return false;
+    return !!(GQ.replyQueue && GQ.replyQueue.hasPending());
   }
 
   function pickReset(snap) {
@@ -94,8 +117,9 @@
     }
     const decision = decideSync();
     const text = GQ.editor.getText();
+    const reply = !decision.block && shouldQueueAfterReply();
 
-    if (!decision.block) {
+    if (!decision.block && !reply) {
       if (text) trackManualSend(text);
       return; // 不干涉
     }
@@ -116,13 +140,17 @@
 
     stop(e);
     handling = true;
-    log.info('send blocked (usage full)', {
-      via,
-      length: text.length,
-      files: files.length,
-      reasons: decision.reasons
-    });
-    queueMessage(text, decision, files)
+    if (reply) {
+      log.info('send queued until the response is done', { via, length: text.length, files: files.length });
+    } else {
+      log.info('send blocked (usage full)', {
+        via,
+        length: text.length,
+        files: files.length,
+        reasons: decision.reasons
+      });
+    }
+    (reply ? queueAfterReply(text, files) : queueMessage(text, decision, files))
       .catch((err) => {
         log.error('queue message failed', err);
         GQ.ui.toast(t('toastSaveFailed'), { kind: 'error' });
@@ -155,20 +183,8 @@
       estimated = true;
     }
 
-    // 附件先交給 SW 暫存（失敗就不排隊，輸入框與附件都保持原樣）
-    let stageIds = [];
-    if (files.length) {
-      const staged = await GQ.attachments.stageAll(files);
-      if (staged.error) {
-        log.warn('stage attachments failed', { error: staged.error });
-        GQ.ui.toast(t(STAGE_ERROR_TOAST[staged.error] || 'toastAttachmentSaveFailed'), {
-          kind: 'error',
-          duration: 8000
-        });
-        return;
-      }
-      stageIds = staged.ids;
-    }
+    const stageIds = await stageFiles(files);
+    if (!stageIds) return;
 
     const res = await GQ.bg.send(MSG.QUEUE_ADD, {
       item: {
@@ -185,8 +201,63 @@
       GQ.ui.toast(t('toastSaveFailed'), { kind: 'error' });
       return;
     }
+    await clearQueued(text, files);
 
-    // 已確認存檔成功，才清空輸入框；若等待期間內容被改過，就不清空
+    const clock = GQ.i18n.formatClock(res.item.resetAt);
+    GQ.ui.toast(
+      (files.length
+        ? t('toastQueuedWithFiles', { time: clock, count: files.length })
+        : t('toastQueued', { time: clock })) + (res.item.resetEstimated ? t('estimatedSuffix') : ''),
+      { kind: 'info', duration: 8000 }
+    );
+  }
+
+  /** 生成中排隊：存入佇列，回應完成後由 reply-queue.js 依序送出 */
+  async function queueAfterReply(text, files = []) {
+    let url = location.href;
+    if (GQ.text.isNewChatUrl(url)) {
+      // 新對話的第一則還在生成，網址還沒變成 /app/<id> → 等它出現，排隊的訊息才知道要送去哪個對話
+      url = await GQ.sender.waitForConversationUrl();
+      if (!url) {
+        log.warn('new chat url not found, not queueing after reply');
+        GQ.ui.toast(t('toastReplyNewChatFailed'), { kind: 'warn', duration: 8000 });
+        return;
+      }
+    }
+
+    const stageIds = await stageFiles(files);
+    if (!stageIds) return;
+
+    const res = await GQ.bg.send(MSG.QUEUE_ADD, {
+      item: { text, url, afterReply: true, attachments: stageIds }
+    });
+    if (!res || !res.ok || !res.item) {
+      GQ.ui.toast(t('toastSaveFailed'), { kind: 'error' });
+      return;
+    }
+    await clearQueued(text, files);
+    GQ.ui.toast(
+      files.length ? t('toastReplyQueuedWithFiles', { count: files.length }) : t('toastReplyQueued'),
+      { kind: 'info' }
+    );
+  }
+
+  /** 附件先交給 SW 暫存。失敗回傳 null（不排隊，輸入框與附件都保持原樣） */
+  async function stageFiles(files) {
+    if (!files.length) return [];
+    const staged = await GQ.attachments.stageAll(files);
+    if (!staged.error) return staged.ids;
+    log.warn('stage attachments failed', { error: staged.error });
+    GQ.ui.toast(t(STAGE_ERROR_TOAST[staged.error] || 'toastAttachmentSaveFailed'), {
+      kind: 'error',
+      duration: 8000
+    });
+    return null;
+  }
+
+  /** 已確認存檔成功，才清空輸入框與附件 */
+  async function clearQueued(text, files) {
+    // 若等待期間內容被改過，就不清空
     if (GQ.text.sameText(GQ.editor.getText(), text)) {
       const cleared = await GQ.editor.clear();
       if (!cleared) GQ.ui.toast(t('toastClearFailed'), { kind: 'warn' });
@@ -198,14 +269,6 @@
       const removed = GQ.attachments.count() === files.length && (await GQ.attachments.removeAll());
       if (!removed) GQ.ui.toast(t('toastAttachmentsNotRemoved'), { kind: 'warn', duration: 8000 });
     }
-
-    const clock = GQ.i18n.formatClock(res.item.resetAt);
-    GQ.ui.toast(
-      (files.length
-        ? t('toastQueuedWithFiles', { time: clock, count: files.length })
-        : t('toastQueued', { time: clock })) + (res.item.resetEstimated ? t('estimatedSuffix') : ''),
-      { kind: 'info', duration: 8000 }
-    );
   }
 
   /** 你在額度可用時手動送出了與佇列中相同的內容 → 確認送出後將該項目標記為已送出 */
@@ -241,5 +304,13 @@
   }
 
   // _handleSendAttempt：測試頁用（合成的鍵盤事件不是 isTrusted）
-  GQ.interceptor = { install, allowNextSend, decideSync, onNavigate, _handleSendAttempt: handleSendAttempt };
+  GQ.interceptor = {
+    install,
+    allowNextSend,
+    endAllow,
+    decideSync,
+    isGenerating,
+    onNavigate,
+    _handleSendAttempt: handleSendAttempt
+  };
 })(globalThis);

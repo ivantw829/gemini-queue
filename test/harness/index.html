@@ -43,7 +43,14 @@
     'queue:claim': () => ({ ok: true, token: 'T' }),
     'restore:check': () => ({ item: null }),
     'restore:next': () => ({ item: null }),
-    'queue:add': (m) => ({ ok: true, item: { id: 'draft1', ...m.item } })
+    'queue:add': (m) => ({ ok: true, item: { id: 'draft1', ...m.item } }),
+    'tab:info': () => ({ tabId: 1 })
+  };
+  const storageListeners = [];
+  // 模擬 SW 寫入佇列：更新 storage 並通知 content script（queueCache、reply-queue 會跟著更新）
+  window.setQueue = (q) => {
+    mem.queue = q;
+    for (const fn of storageListeners) fn({ queue: { newValue: JSON.parse(JSON.stringify(q)) } }, 'local');
   };
   window.chrome = {
     runtime: {
@@ -66,7 +73,7 @@
         async set(o) { Object.assign(mem, o); },
         async remove(k) { delete mem[k]; }
       },
-      onChanged: { addListener() {} }
+      onChanged: { addListener: (fn) => storageListeners.push(fn) }
     }
   };
 </script>
@@ -79,7 +86,9 @@
     SEND_BUTTON_WAIT_MS: 1500,
     COMPOSER_WAIT_MS: 3000,
     ATTACH_APPEAR_WAIT_MS: 800,
-    ATTACH_UPLOAD_WAIT_MS: 3000
+    ATTACH_UPLOAD_WAIT_MS: 3000,
+    REPLY_IDLE_MS: 800,
+    REPLY_AFTER_SEND_WAIT_MS: 3000
   });
 </script>
 <script src="/src/shared/i18n.js"></script>
@@ -96,6 +105,7 @@
 <script src="/src/content/sender.js"></script>
 <script src="/src/content/interceptor.js"></script>
 <script src="/src/content/restore.js"></script>
+<script src="/src/content/reply-queue.js"></script>
 <script src="/src/content/main.js"></script>
 </head>
 <body>
@@ -117,7 +127,7 @@
   const btn = document.querySelector('button.send-button');
   const msgs = document.getElementById('msgs');
   const switcher = document.querySelector('bard-mode-switcher');
-  window.fake = { mode: 'normal', attachMode: 'normal', lastSentFiles: null };
+  window.fake = { mode: 'normal', attachMode: 'normal', lastSentFiles: null, genMs: 600 };
   // mode: normal | stale | enterOnly | ignore | clearOnly | markdown
   // attachMode: normal（選檔後顯示卡片，上傳 400ms）| broken（不接受檔案）| stuck（一直上傳中）
   const atts = document.getElementById('atts');
@@ -172,15 +182,20 @@
     qt.textContent = fake.mode === 'markdown' ? GQ.text.stripMarkdown(text).replace(/(.{10})/g, '$1 ') : text;
     uq.appendChild(qt);
     msgs.appendChild(uq);
-    // 模擬生成中：按鈕切換為停止狀態，600ms 後恢復
-    btn.classList.add('stop');
-    btn.setAttribute('aria-label', 'Stop response');
-    setTimeout(() => {
-      btn.classList.remove('stop');
-      btn.setAttribute('aria-label', 'Send message');
-    }, 600);
+    // 模擬生成中：按鈕切換為停止狀態，fake.genMs（預設 600ms）後恢復
+    startGenerating(fake.genMs);
     if (GQ.text.isNewChatUrl(location.href)) setTimeout(() => history.pushState({}, '', '/app/new123'), 300);
   }
+  let genTimer = null;
+  window.startGenerating = (ms) => {
+    clearTimeout(genTimer);
+    btn.classList.add('stop');
+    btn.setAttribute('aria-label', 'Stop response');
+    genTimer = setTimeout(() => {
+      btn.classList.remove('stop');
+      btn.setAttribute('aria-label', 'Send message');
+    }, ms);
+  };
   btn.addEventListener('click', () => {
     if (btn.classList.contains('stop')) return;
     doSend();
@@ -276,8 +291,14 @@
   }
   async function reset(path, { mode = 'normal', draft = '', banner = false } = {}) {
     await waitIdle();
+    startGenerating(0);
+    await sleep(10);
+    setQueue([]);
+    GQ.ui.hideBar('dismissed');
+    await GQ.settings.update({ replyQueue: true });
     fake.mode = mode;
     fake.attachMode = 'normal';
+    fake.genMs = 600;
     fake.lastSentFiles = null;
     fake.picker = null;
     closePicker();
@@ -308,6 +329,60 @@
     };
   }
   const item = (over = {}) => ({ id: 'x' + Math.random().toString(36).slice(2, 7), text: 'hello world', url: origin + '/app/aaa', ...over });
+
+  // ── 生成中排隊：頁面內的迷你 SW（佇列寫入 mem.queue 並通知 content script） ──
+  function replySW() {
+    let n = 0;
+    const upd = (id, f) => setQueue((mem.queue || []).map((i) => (i.id === id ? f({ ...i }) : i)));
+    Object.assign(window.__swReply, {
+      'queue:add': (m) => {
+        const it = {
+          id: 'r' + n++, text: m.item.text, url: m.item.url, createdAt: Date.now() + n,
+          status: m.item.afterReply ? 'ready' : 'waiting',
+          afterReply: m.item.afterReply ? { tabId: 1, at: Date.now() } : null,
+          attachments: [], claim: null, draft: !!m.item.draft
+        };
+        setQueue([...(mem.queue || []), it]);
+        return { ok: true, item: it };
+      },
+      'reply:next': (m) => {
+        const it = (mem.queue || []).filter((i) => i.afterReply && i.status === 'ready' && !i.claim)
+          .sort((a, b) => a.createdAt - b.createdAt)[0];
+        return { item: it ? JSON.parse(JSON.stringify(it)) : null, mode: 'auto' };
+      },
+      'queue:claim': (m) => { upd(m.id, (i) => ({ ...i, claim: { token: 'T' } })); return { ok: true, token: 'T' }; },
+      'queue:markSent': (m) => { setQueue(mem.queue.filter((i) => i.id !== m.id)); return { ok: true }; },
+      'queue:markSentByText': (m) => { setQueue(mem.queue.filter((i) => i.id !== m.id)); return { ok: true }; },
+      'queue:delete': (m) => { setQueue(mem.queue.filter((i) => i.id !== m.id)); return { ok: true }; },
+      'queue:release': (m) => {
+        upd(m.id, (i) => ({
+          ...i, claim: null, status: m.status === 'waiting' ? 'waiting' : 'ready',
+          afterReply: m.detach ? null : i.afterReply
+        }));
+        return { ok: true };
+      }
+    });
+  }
+  async function waitFor(cond, timeout = 15000) {
+    const end = Date.now() + timeout;
+    while (Date.now() < end) {
+      if (cond()) return true;
+      await sleep(100);
+    }
+    return false;
+  }
+  const uiRoot = () => document.querySelector('gemini-queue-ui').shadowRoot;
+  const chipText = () => { const c = uiRoot().querySelector('.chip'); return c ? c.textContent : null; };
+  const barText = () => { const b = uiRoot().querySelector('.bar'); return b ? b.textContent : null; };
+  const clickBar = (id) => uiRoot().querySelector(`.bar button[data-id="${id}"]`).click();
+  const sentTexts = () => Array.from(msgs.children).map((m) => m.textContent);
+  function typeAndEnter(text) {
+    ed.innerHTML = `<p>${text}</p>`;
+    syncBtn();
+    const ev = new KeyboardEvent('keydown', { key: 'Enter', cancelable: true });
+    GQ.interceptor._handleSendAttempt(ev, 'enter');
+    return ev;
+  }
 
   const scenarios = {
     async autoHappyPath() {
@@ -626,13 +701,141 @@
       await waitIdle();
       const g = call('restore:giveUp');
       return { pass: lastMsg() === null && g && g.reason === 'composer-has-attachments' && !call('queue:add'), types: types() };
+    },
+    // ── 生成中排隊 ──
+    async replyQueuedWhileGenerating() {
+      await reset('/app/aaa');
+      replySW();
+      startGenerating(1500);
+      const ev = typeAndEnter('second question');
+      await sleep(300);
+      const add = call('queue:add');
+      const queued = ev.defaultPrevented && add && add.item.afterReply === true && editorText() === '' && msgs.children.length === 0;
+      const chip = chipText();
+      const sent = await waitFor(() => lastMsg() === 'second question' && !!call('queue:markSent'));
+      await sleep(300);
+      return {
+        pass: queued && /1 則/.test(chip || '') && sent && !!call('queue:markSent') && !mem.queue.length && !chipText(),
+        chip, types: types()
+      };
+    },
+    async replyTwoMessagesInOrder() {
+      await reset('/app/aaa');
+      replySW();
+      fake.genMs = 1500;
+      startGenerating(1200);
+      typeAndEnter('q1');
+      await sleep(300);
+      typeAndEnter('q2');
+      await sleep(300);
+      const chip = chipText();
+      const done = await waitFor(() => msgs.children.length === 2, 25000);
+      return { pass: done && sentTexts().join() === 'q1,q2' && /2 則/.test(chip || ''), chip, sent: sentTexts(), types: types() };
+    },
+    async replyKeepsOrderAfterGenerationEnds() {
+      await reset('/app/aaa');
+      replySW();
+      fake.genMs = 1500;
+      startGenerating(800);
+      typeAndEnter('q1');
+      // 回應結束後 q1 進入倒數
+      const restoring = await waitFor(() => !!GQ.restore.getCurrentId());
+      const done = await waitFor(() => msgs.children.length === 1);
+      // q1 剛送出、還原流程還在收尾，但已經開始生成 → q2 也要排隊
+      await waitFor(() => GQ.interceptor.isGenerating());
+      const ev = typeAndEnter('q2');
+      const done2 = await waitFor(() => msgs.children.length === 2, 20000);
+      return { pass: restoring && done && ev.defaultPrevented && done2 && sentTexts().join() === 'q1,q2', sent: sentTexts(), types: types() };
+    },
+    async replyWaitsWhileUserTypes() {
+      await reset('/app/aaa');
+      replySW();
+      startGenerating(600);
+      typeAndEnter('queued one');
+      await sleep(300);
+      ed.innerHTML = '<p>still typing</p>';
+      syncBtn();
+      await sleep(3000);
+      const held = msgs.children.length === 0 && !GQ.restore.getCurrentId();
+      const chip = chipText();
+      ed.innerHTML = '<p><br></p>';
+      syncBtn();
+      const sent = await waitFor(() => lastMsg() === 'queued one');
+      return { pass: held && /輸入框有內容/.test(chip || '') && sent, chip, types: types() };
+    },
+    async replyOffLetsThrough() {
+      await reset('/app/aaa');
+      replySW();
+      await GQ.settings.update({ replyQueue: false });
+      startGenerating(1000);
+      const ev = typeAndEnter('not queued');
+      await sleep(300);
+      await GQ.settings.update({ replyQueue: true });
+      return { pass: !ev.defaultPrevented && !call('queue:add'), types: types() };
+    },
+    async replyNotWhenIdle() {
+      await reset('/app/aaa');
+      replySW();
+      const ev = typeAndEnter('normal send');
+      await sleep(300);
+      return { pass: !ev.defaultPrevented && !call('queue:add'), types: types() };
+    },
+    async replyLimitTurnsIntoWaiting() {
+      await reset('/app/aaa');
+      replySW();
+      startGenerating(1000);
+      typeAndEnter('after limit');
+      await sleep(300);
+      document.getElementById('banner').innerHTML =
+        '<rate-limit-banner role="alert">You\'ve reached your limit on Gemini Pro until 3:00 PM</rate-limit-banner>';
+      const released = await waitFor(() => !!call('queue:release'));
+      const r = call('queue:release');
+      await sleep(500);
+      return {
+        pass: released && r.status === 'waiting' && r.detach === true && msgs.children.length === 0 && !call('queue:claim') &&
+          mem.queue[0] && mem.queue[0].status === 'waiting' && !mem.queue[0].afterReply,
+        types: types()
+      };
+    },
+    async replyCancelAutoThenKeep() {
+      await reset('/app/aaa');
+      replySW();
+      startGenerating(500);
+      typeAndEnter('keep me');
+      const counting = await waitFor(() => /秒後送出下一則/.test(barText() || ''));
+      clickBar('cancelAuto');
+      await waitFor(() => !!uiRoot().querySelector('.bar button[data-id="keep"]'));
+      clickBar('keep');
+      await waitIdle();
+      const r = call('queue:release');
+      await sleep(1500);
+      return {
+        pass: counting && r && r.detach === true && msgs.children.length === 0 && mem.queue.length === 1 && !mem.queue[0].afterReply,
+        types: types()
+      };
+    },
+    async replySkipNextFromChip() {
+      await reset('/app/aaa');
+      replySW();
+      startGenerating(3000);
+      typeAndEnter('drop me');
+      await sleep(200);
+      typeAndEnter('send me');
+      await waitFor(() => /2 則/.test(chipText() || ''));
+      uiRoot().querySelector('.chip button[data-id="skip"]').click();
+      const sent = await waitFor(() => msgs.children.length === 1);
+      await sleep(500);
+      return { pass: sent && sentTexts().join() === 'send me', sent: sentTexts(), types: types() };
     }
   };
 
   (async () => {
     await sleep(1500);
     const results = {};
+    // ?only=reply 只跑名稱含有 reply 的情境
+    const only = new URLSearchParams(location.search).get('only');
     for (const [name, fn] of Object.entries(scenarios)) {
+      if (only && !only.split(",").some((o) => name.includes(o))) continue;
       try {
         results[name] = await fn();
       } catch (e) {

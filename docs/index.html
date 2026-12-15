@@ -115,6 +115,7 @@
         "description": "免費開源的 Chrome 擴充功能。當 gemini.google.com 達到 5 小時算力循環上限或每週上限時，自動把你要送出的訊息與本機附件存入佇列，等額度重置後發出桌面通知並協助填回原對話送出。",
         "featureList": [
           "Gemini 用量達上限時自動攔截並排隊訊息",
+          "Gemini 回覆中按送出先排隊、回完自動依序送出",
           "5 小時與每週雙用量進度條",
           "圖片與 PDF 本機附件排隊",
           "多 Google 帳號（/u/n）與 Gems 支援",
@@ -386,7 +387,7 @@
         <div class="section-head">
           <p class="eyebrow">運作流程</p>
           <h2>把「複製文字、記時間、找對話」全部自動化</h2>
-          <p class="lead">用量未滿時完全零干擾，跟沒裝一樣；遇到額度上限時，四個步驟無縫接手。</p>
+          <p class="lead">平常不打擾你，Gemini 回覆到一半時按送出也會先排隊、回完自動送出；遇到額度上限時，四個步驟無縫接手。</p>
         </div>
 
         <ol class="flow">
@@ -476,9 +477,9 @@
             <p>內建多分頁 claim token 互斥鎖、自動排除生成中的停止鈕、偵測手動已送出內容；若輸入框已有草稿，自動模式會先備份草稿再覆蓋。</p>
           </article>
           <article class="feature-item">
-            <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2.5 4.5 13.5 11 13.5 10 21.5 19.5 10 13 10 13 2.5"></polygon></svg>
-            <h3>零干擾、零依賴免建置</h3>
-            <p>純 JavaScript + Manifest V3，從 Chrome 線上應用程式商店一鍵安裝。用量沒滿時完全不攔截任何動作，也不影響原本的打字與快捷鍵體驗。</p>
+            <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12"></path><path d="M4 12h7"></path><path d="M4 18h5"></path><circle cx="17" cy="16" r="4.5"></circle><polyline points="17 13.6 17 16 18.6 17"></polyline></svg>
+            <h3>回覆中也能先送</h3>
+            <p>Gemini 還在回覆時照常按 Enter，訊息先排隊，回完後倒數 3 秒依序自動送出；輸入框上方的提示列可以取消下一則或全部清除，你正在打字時不會搶著送。</p>
           </article>
           <article class="feature-item">
             <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"></path><path d="M13.5 6.5l4 4"></path></svg>
@@ -487,8 +488,8 @@
           </article>
           <article class="feature-item">
             <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5"></path><polyline points="4 4 4 8.5 8.5 8.5"></polyline><path d="M4 13a8 8 0 0 0 14.3 4.3L20 15.5"></path><polyline points="20 20 20 15.5 15.5 15.5"></polyline></svg>
-            <h3>自動更新</h3>
-            <p>從 Chrome 線上應用程式商店安裝，有新版本時 Chrome 會自動更新，佇列與設定都會保留。</p>
+            <h3>零依賴、自動更新</h3>
+            <p>純 JavaScript + Manifest V3，從 Chrome 線上應用程式商店一鍵安裝；有新版本時 Chrome 會自動更新，佇列與設定都會保留。</p>
           </article>
         </div>
       </div>
@@ -587,11 +588,19 @@
             <li><strong>在 <code>/app</code> 新對話連續排隊</strong>：第一則送出取得 <code>/app/&lt;id&gt;</code> 後，後續同群組訊息自動重新綁定並依序送入同一對話。</li>
             <li><strong>瀏覽器重啟</strong>：<code>onStartup</code> 與每次 Service Worker 喚醒都會依佇列自動重建排程並清理殘留暫時分頁。</li>
             <li><strong>原對話已刪除或網址變更</strong>：手動模式詢問是否改於目前對話送出；自動模式重試一次仍不符則安全停止並通知。</li>
+            <li><strong>回覆中排隊後切換對話或關掉分頁</strong>：切到別的對話會暫停、切回原對話才送出，不會送錯對話；關掉分頁則留在佇列，可從工具列圖示送出。</li>
             <li><strong>改版易於維護</strong>：DOM 選擇器與 <code>/usage</code> 解析皆獨立集中於單一檔案，找不到元素時會清楚提示。</li>
           </ul>
         </div>
 
         <ul class="settings-panel" aria-label="設定頁選項總覽">
+            <li class="set-row">
+              <div class="set-text">
+                <strong>回應生成中也能送出（排隊等回完）</strong>
+                <span class="set-desc">Gemini 回覆中按送出時先排隊，回完後倒數 3 秒依序送出。關閉後恢復 Gemini 原本的行為。</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">預設值</span><span class="mock-switch on" aria-hidden="true"></span><span class="set-value">開啟</span></div>
+            </li>
             <li class="set-row">
               <div class="set-text">
                 <strong>重置後自動送出</strong>

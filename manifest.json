@@ -51,6 +51,7 @@
         "src/content/sender.js",
         "src/content/interceptor.js",
         "src/content/restore.js",
+        "src/content/reply-queue.js",
         "src/content/main.js"
       ]
     }

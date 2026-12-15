@@ -414,6 +414,7 @@ async function notifyAutoFailed(item, reason) {
  */
 function isAutoEligible(item, queue, now = Date.now()) {
   if (item.status !== STATUS.READY || item.claim || item.draft) return false;
+  if (item.afterReply) return false; // 生成中排隊的項目由排入它的分頁自己送
   if (item.restoring && now - item.restoring.at < RESTORING_TTL_MS) return false;
   if (item.awaitRebind) return false;
   if (item.newChatGroup) {
@@ -444,6 +445,7 @@ async function giveUp(id, token, reason) {
     }
     it.claim = null;
     it.restoring = null;
+    it.afterReply = null; // 失敗的項目交給你處理，不再等回應自動送出
     it.status = STATUS.FAILED;
     it.lastError = String(reason || 'unknown');
     await saveQueue(q);
@@ -774,7 +776,8 @@ async function openNext(mode, itemId) {
     mode === 'auto'
       ? queue.filter((i) => isAutoEligible(i, queue, now))
       : queue.filter(
-          (i) => i.status === STATUS.READY && !i.claim && !i.draft && !i.awaitRebind && !i.keepalive
+          (i) =>
+            i.status === STATUS.READY && !i.claim && !i.draft && !i.awaitRebind && !i.keepalive && !i.afterReply
         );
   const item = itemId ? queue.find((i) => i.id === itemId) : candidates[0];
   if (!item) {
@@ -795,6 +798,11 @@ chrome.tabs.onRemoved.addListener((tabId) => {
     for (const it of q) {
       if (it.restoring && it.restoring.tabId === tabId) {
         it.restoring = null;
+        changed = true;
+      }
+      if (it.afterReply && it.afterReply.tabId === tabId) {
+        // 排入它的分頁關掉了 → 留成一般「可送出」項目，之後可從工具列圖示送出
+        it.afterReply = null;
         changed = true;
       }
       if (it.claim && it.claim.tabId === tabId) {
@@ -944,12 +952,25 @@ async function handleInstalled(details) {
 
 // ─────────────────────────── reconcile（啟動時重建） ───────────────────────────
 
+async function tabExists(tabId) {
+  try {
+    return !!(await chrome.tabs.get(tabId));
+  } catch (_) {
+    return false;
+  }
+}
+
 async function reconcile() {
   await locked(async () => {
     const q = await getQueue();
     const now = Date.now();
     let changed = false;
     for (const it of q) {
+      if (it.afterReply && !(await tabExists(it.afterReply.tabId))) {
+        // 排入它的分頁已不存在（瀏覽器重啟後 tabId 也會變）→ 留成一般「可送出」項目
+        it.afterReply = null;
+        changed = true;
+      }
       if (it.keepalive && !it.claim && now - it.createdAt > KEEPALIVE_STALE_MS) {
         // 自動重設項目一直沒被分頁領取（例如分頁載入失敗）→ 移除，之後再試
         it.status = STATUS.SENT; // 下面的過濾會移除
@@ -958,6 +979,7 @@ async function reconcile() {
       }
       if (it.claim && now - it.claim.at > TIMING.CLAIM_TTL_MS) {
         it.claim = null;
+        it.afterReply = null;
         it.status = STATUS.FAILED;
         it.lastError = 'send-interrupted';
         changed = true;
@@ -1031,25 +1053,29 @@ chrome.storage.onChanged.addListener((changes, area) => {
 // ─────────────────────────── 訊息處理 ───────────────────────────
 
 const handlers = {
-  async [MSG.QUEUE_ADD]({ item }) {
+  async [MSG.QUEUE_ADD]({ item }, sender) {
     const text = typeof item?.text === 'string' ? item.text : '';
     if (!text.trim()) return { ok: false, error: 'empty text' };
     if (text.length > 200000) return { ok: false, error: 'text too long' };
     const now = Date.now();
+    // 生成中排隊：只由排入它的分頁在回應完成後送出（不排 alarm、不由 SW 開分頁）
+    const replyTabId = item.afterReply && sender && sender.tab ? sender.tab.id : null;
+    const afterReply = replyTabId != null && !item.draft;
     const newItem = {
       id: GQ.text.uuid(),
       text,
       url: String(item.url || NEW_CHAT_URL),
       createdAt: now,
-      resetAt: Number(item.resetAt) > now ? Number(item.resetAt) : now + TIMING.FALLBACK_RESET_MS,
-      resetEstimated: !!item.resetEstimated || !(Number(item.resetAt) > now),
+      resetAt: afterReply ? now : Number(item.resetAt) > now ? Number(item.resetAt) : now + TIMING.FALLBACK_RESET_MS,
+      resetEstimated: afterReply ? false : !!item.resetEstimated || !(Number(item.resetAt) > now),
       reasons: Array.isArray(item.reasons) ? item.reasons.slice(0, 5) : [],
       // 草稿：自動送出時從輸入框救下來的你的草稿，不會被自動送出
       draft: !!item.draft,
       // 新對話群組：同一次在新對話頁排的多則，之後要依序送進同一個新對話
-      newChatGroup: typeof item.newChatGroup === 'string' ? item.newChatGroup.slice(0, 64) : null,
+      newChatGroup: afterReply ? null : typeof item.newChatGroup === 'string' ? item.newChatGroup.slice(0, 64) : null,
+      afterReply: afterReply ? { tabId: replyTabId, at: now } : null,
       attachments: [],
-      status: item.draft ? STATUS.READY : STATUS.WAITING,
+      status: item.draft || afterReply ? STATUS.READY : STATUS.WAITING,
       attempts: 0,
       lastError: null,
       claim: null
@@ -1079,7 +1105,8 @@ const handlers = {
       bytes: newItem.attachments.reduce((n, a) => n + a.size, 0),
       resetAt: newItem.resetAt,
       draft: newItem.draft,
-      group: !!newItem.newChatGroup
+      group: !!newItem.newChatGroup,
+      afterReply: !!newItem.afterReply
     });
     await scheduleResetAlarm();
     return { ok: true, item: newItem };
@@ -1147,6 +1174,7 @@ const handlers = {
       const it = q.find((i) => i.id === id);
       if (!it || it.claim) return null;
       it.status = STATUS.READY;
+      it.afterReply = null; // 你從工具列圖示手動送 → 走一般還原流程
       it.lastError = null;
       it.checkGaveUp = false;
       await saveQueue(q);
@@ -1225,6 +1253,7 @@ const handlers = {
       }
       it.claim = null;
       it.restoring = null;
+      it.afterReply = null;
       it.status = STATUS.FAILED;
       it.lastError = String(error || 'unknown');
       await saveQueue(q);
@@ -1239,7 +1268,7 @@ const handlers = {
     });
   },
 
-  async [MSG.QUEUE_RELEASE]({ id, token, status, resetAt, resetEstimated }) {
+  async [MSG.QUEUE_RELEASE]({ id, token, status, resetAt, resetEstimated, detach }) {
     const res = await locked(async () => {
       const q = await getQueue();
       const it = q.find((i) => i.id === id);
@@ -1253,6 +1282,7 @@ const handlers = {
       }
       it.claim = null;
       it.restoring = null;
+      if (detach) it.afterReply = null; // 生成中排隊 → 改成一般佇列項目（保留或改等額度重置）
       it.status = status === STATUS.WAITING ? STATUS.WAITING : STATUS.READY;
       if (it.status === STATUS.WAITING && Number(resetAt) > Date.now()) {
         it.resetAt = Number(resetAt);
@@ -1296,6 +1326,32 @@ const handlers = {
     if (peek) return { item: { id: item.id } };
     const settings = await GQ.settings.load();
     return { item, mode: settings.autoSend ? 'auto' : 'manual' };
+  },
+
+  /** 生成中排隊：這個分頁、這個對話的下一則（依排入順序） */
+  async [MSG.REPLY_NEXT]({ url, peek }, sender) {
+    const tabId = sender && sender.tab ? sender.tab.id : null;
+    if (tabId == null) return { item: null };
+    const key = GQ.text.conversationKey(url);
+    const q = await getQueue();
+    const item = q
+      .filter(
+        (i) =>
+          i.afterReply &&
+          i.afterReply.tabId === tabId &&
+          i.status === STATUS.READY &&
+          !i.claim &&
+          !i.draft &&
+          GQ.text.conversationKey(i.url) === key
+      )
+      .sort((a, b) => a.createdAt - b.createdAt)[0];
+    if (!item) return { item: null };
+    if (peek) return { item: { id: item.id } };
+    return { item, mode: 'auto' };
+  },
+
+  async [MSG.TAB_INFO](_msg, sender) {
+    return { tabId: sender && sender.tab ? sender.tab.id : null };
   },
 
   /** 確定還沒送出、但頁面狀態不對 → 重新整理分頁後重試（有上限） */

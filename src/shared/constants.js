@@ -52,7 +52,10 @@
     ATTACH_UPLOAD_WAIT_MS: 2 * 60 * 1000, // 等附件上傳完成
     KEEPALIVE_BUFFER_MS: 90 * 1000, // 工作階段結束後再等 90 秒（比佇列的重置檢查晚，讓排隊的訊息先送）
     KEEPALIVE_COOLDOWN_MS: 10 * 60 * 1000, // 自動重設兩次嘗試之間的最短間隔
-    SESSION_LENGTH_MS: 5 * 60 * 60 * 1000 // 工作階段長度（API 沒給結束時間時用來估計）
+    SESSION_LENGTH_MS: 5 * 60 * 60 * 1000, // 工作階段長度（API 沒給結束時間時用來估計）
+    REPLY_IDLE_MS: 1500, // 生成中排隊：停止鈕消失後要連續穩定多久才算回完
+    REPLY_POLL_MS: 500, // 生成中排隊：檢查回應是否完成的間隔
+    REPLY_AFTER_SEND_WAIT_MS: 8000 // 生成中排隊：送出後若一直沒看到生成開始，最多等這麼久才送下一則
   });
 
   GQ.LIMITS = Object.freeze({
@@ -86,6 +89,8 @@
     RESTORE_DONE: 'restore:done', // 這個分頁的還原結束 → 自動模式繼續處理其他對話
     RESTORE_GIVE_UP: 'restore:giveUp', // 自動送出無法完成 → 標記失敗並通知
     QUEUE_REBIND: 'queue:rebind', // 新對話群組：把後續項目改指向剛建立的對話
+    REPLY_NEXT: 'reply:next', // 生成中排隊：取這個分頁、這個對話的下一則等回應項目
+    TAB_INFO: 'tab:info', // content 取得自己的 tabId
     KEEPALIVE_BOUND: 'keepalive:bound', // 自動重設：回報專用對話的網址
     KEEPALIVE_MODEL_RESULT: 'keepalive:model', // 自動重設：回報送出前切換模型的結果
     USAGE_SNAPSHOT: 'usage:snapshot',

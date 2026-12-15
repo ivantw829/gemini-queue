@@ -25,7 +25,7 @@
 ## Contents
 
 - **Using it:** [What is it?](#what-is-it) ・ [Features](#features) ・ [Install](#install) ・ [How to use it](#how-to-use-it) ・ [Privacy and security](#privacy-and-security) ・ [FAQ](#faq) ・ [Getting help](#getting-help)
-- **Technical docs:** [Design principles](#design-principles) ・ [Overall flow](#overall-flow) ・ [Usage detection](#usage-detection) ・ [Interception and attachments](#interception-and-attachments) ・ [Filling the input box](#filling-the-input-box) ・ [Auto reset](#auto-reset) ・ [Other options](#other-options) ・ [Edge cases](#edge-cases) ・ [What usually breaks when gemini.google.com changes](#what-usually-breaks-when-geminigooglecom-changes) ・ [Project structure](#project-structure) ・ [Development and testing](#development-and-testing) ・ [Releasing](#releasing) ・ [Contributing](#contributing) ・ [Working with AI assistants](#working-with-ai-assistants) ・ [License](#license)
+- **Technical docs:** [Design principles](#design-principles) ・ [Overall flow](#overall-flow) ・ [Usage detection](#usage-detection) ・ [Interception and attachments](#interception-and-attachments) ・ [Queueing while Gemini replies](#queueing-while-gemini-replies) ・ [Filling the input box](#filling-the-input-box) ・ [Auto reset](#auto-reset) ・ [Other options](#other-options) ・ [Edge cases](#edge-cases) ・ [What usually breaks when gemini.google.com changes](#what-usually-breaks-when-geminigooglecom-changes) ・ [Project structure](#project-structure) ・ [Development and testing](#development-and-testing) ・ [Releasing](#releasing) ・ [Contributing](#contributing) ・ [Working with AI assistants](#working-with-ai-assistants) ・ [License](#license)
 
 ## What is it?
 
@@ -37,11 +37,12 @@ Gemini Queue is a Chrome extension that takes care of all that:
 2. **You get notified when your quota is back.** The extension confirms the quota has really reset before it sends a desktop notification.
 3. **One click takes you back to the conversation.** The text and attachments are filled back into the input box, and you press send.
 
-While you still have quota left, it intercepts nothing. It behaves as if it were not installed.
+Gemini also normally won't let you send the next message while it is still replying. With the extension, you can press send anyway: the message is queued and sent automatically once the reply ends. Apart from these two cases, it intercepts nothing.
 
 ## Features
 
 - **Messages are never lost.** The input box is cleared only after the message has been saved. If any step fails, the message stays in the queue, and you can copy its text directly.
+- **Send while Gemini is still replying.** Press send mid-reply and the message is queued, then sent automatically after a 3-second countdown once the reply ends, one after another. If you don't want this, turn off "Send while Gemini is replying (queue until the reply ends)" on the options page.
 - **Attachments queue too.** Images, PDFs and other files you pick, drag in or paste from your computer are saved with the text, added back after the reset, and sent only once they have finished uploading.
 - **Usage at a glance.** Click the toolbar icon to see the percentage and reset time for "Current usage (5 hours)" and "Weekly limit".
 - **You decide when to send.** By default you get a notification and a confirmation; nothing is sent on its own. If you want it fully automatic, turn on "Auto-send after reset" in the options page.
@@ -66,6 +67,21 @@ If this is your first time, see the [getting-started guide on the website](https
 
 Nothing to do. Click the toolbar icon whenever you want to check your usage.
 
+### While Gemini is still replying
+
+Gemini is halfway through a reply and you already know what to ask next: type it and press Enter as usual. The message is queued and this appears at the bottom of the page:
+
+> Gemini is still replying. Message queued; it will be sent when the reply ends
+
+A small bar above the input box shows something like "2 message(s) will be sent after the reply", with "Cancel next" and "Clear all" buttons. When the reply ends, a countdown bar says "Reply finished. Sending the next message in 3 s". Press "Send now" or "Cancel auto-send", or do nothing and it is sent; then it waits for that reply to end before sending the next one.
+
+- Messages only go into the conversation you queued them in. Switching to another conversation pauses the queue; it continues when you switch back.
+- Nothing is sent while you are typing something in the input box. It waits until you send it (it joins the end of the queue) or clear it.
+- If your usage limit is reached when the reply ends, the queued messages switch to waiting for the reset, just like in "When your limit is reached" below.
+- If you close the tab, the messages stay in the queue and you can send them from the toolbar icon later.
+
+If you don't need this, turn off "Send while Gemini is replying (queue until the reply ends)" in the "Sending" section of the options page to get Gemini's own behavior back.
+
 ### When your limit is reached
 
 Type your message, add attachments, and press Enter or the send button as usual. The extension intercepts the send, saves the message to the queue, and shows this at the bottom of the page:
@@ -88,7 +104,7 @@ If several messages are queued for the same conversation, the next one is handle
 
 ### Managing the queue
 
-Click the toolbar icon to see the queue. Each message can be **edited**, **tried now** (opens the original conversation and restores it) or **deleted**. There are two icons in the top right: the circular arrow is "Refresh usage", and the sliders icon opens the options page, where you can adjust notifications, how often usage is refreshed, auto-send and auto reset.
+Click the toolbar icon to see the queue. Each message can be **edited**, **tried now** (opens the original conversation and restores it) or **deleted**. Messages queued while Gemini was replying are labeled "After reply". Their own tab sends them when the reply ends, so they have no "Try now" button. There are two icons in the top right: the circular arrow is "Refresh usage", and the sliders icon opens the options page, where you can adjust queueing while Gemini replies, notifications, how often usage is refreshed, auto-send and auto reset.
 
 ### Auto reset (optional, off by default)
 
@@ -210,6 +226,19 @@ Files: `src/content/interceptor.js`, `src/content/attachments.js`
   - Attachments that cannot be matched (for example Google Drive files, or files added before the extension loaded) → the user is told and the send goes through as usual, rather than risk queuing a message with missing files
   - Limits: 30MB per file, 20 files per message, 300MB for the whole queue. Files are stored through the service worker in the extension's own IndexedDB (`gq-files`) and garbage-collected when the message is sent or deleted
 
+## Queueing while Gemini replies
+
+Files: `src/content/interceptor.js`, `src/content/reply-queue.js`, `src/content/restore.js`
+
+While Gemini generates a reply, `.send-button` turns into a stop button and Enter does nothing. With "Send while Gemini is replying (queue until the reply ends)" on (the default):
+
+1. **Interception**: when quota is left but the page shows a stop button (or this tab already has messages waiting for a reply, so later ones don't jump the queue), the send is stopped. In a new conversation (`/app`), it first waits for the URL to become `/app/<id>`. The input box and attachments are cleared only after the save succeeds.
+2. **Queue item**: `QUEUE_ADD` carries `afterReply`; the service worker stores it as `ready` with `afterReply.tabId`. These items get no reset alarm, and the service worker never opens a tab to send them (`isAutoEligible`, `openNext` and `RESTORE_NEXT` all skip them).
+3. **Waiting for the reply**: `reply-queue.js` checks every 500 ms. Once the stop button has been gone for 1.5 s, the input box is empty and no other restore is running, it takes the oldest item for this tab and conversation via `REPLY_NEXT` and hands it to `restore.js` in auto mode. After a send, it waits to see generation start (up to 8 s) before sending the next one.
+4. **Sending**: reuses the restore flow's claim token, filling, attachments, real send button and `user-query` confirmation, so the duplicate-send protections are the same. It takes a lighter path, though: outside the original conversation the item goes back to the queue (no tab is reopened); usage is judged only from the page's limit banner and the usage snapshot, without opening `/usage` in the background; there is no duplicate-content check; and if the input box holds your own text, the item goes back to the queue instead of overwriting it.
+
+An item becomes a regular queue item (its `afterReply` is removed) when: the usage limit is reached (it becomes `waiting` with a reset time), you cancel the countdown and choose "Keep in queue", the tab is closed, the tab no longer exists after a browser restart, or the send fails.
+
 ## Filling the input box
 
 File: `src/content/editor.js`
@@ -256,6 +285,8 @@ The options page has a section nav on the left (a strip across the top in narrow
 | Several messages queued in a row in a new `/app` conversation | Once the first one is sent and `/app/<id>` exists, the other messages in the group are rebound to it and sent into the same conversation in order |
 | You already sent the same content by hand | Detected and removed from the queue; on restore, you are also asked first if the same text is among the last 3 messages in the conversation |
 | The input box already holds a draft | Manual mode asks whether to overwrite it; auto mode first saves the draft to the queue (marked "Draft", never auto-sent), then overwrites |
+| Switching to another conversation after queueing mid-reply | Paused; nothing is sent into the current conversation. It continues when you switch back |
+| Closing the tab, or restarting the browser, after queueing mid-reply | Kept as a regular "Ready" item that you can send from the toolbar icon |
 
 Supported URL forms: `/app/<id>`, Google multi-account paths `/u/0/app/...` and `/u/1/app/...` (matched to the same account's `/u/<n>/usage`), and `/gem/<id>`.
 
@@ -302,8 +333,9 @@ src/
     attachments.js           ⚠ Capturing local files, matching on queue, adding back on restore
     ui.js                    In-page notices and confirmation bar (Shadow DOM: <gemini-queue-ui>)
     sender.js                Talks to the service worker, presses send, confirms the send succeeded
-    interceptor.js           Intercepts Enter and the send button
-    restore.js               Restore flow after reset
+    interceptor.js           Intercepts Enter and the send button (limit reached, or a reply in progress)
+    restore.js               Restore flow after reset (also sends messages queued mid-reply)
+    reply-queue.js           Queueing while Gemini replies: sends in order after each reply, plus the bar above the input box
     main.js                  Entry point: usage polling, automatic /usage reporting, SPA navigation detection
   popup/                     Toolbar popup
   options/                   Options page

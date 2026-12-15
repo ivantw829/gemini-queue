@@ -86,6 +86,11 @@ function createEnv({
       async query() {
         return clone(tabs);
       },
+      async get(id) {
+        const tab = tabs.find((tb) => tb.id === id);
+        if (!tab) throw new Error('No tab with id: ' + id);
+        return clone(tab);
+      },
       async update(id) {
         calls.focused.push(id);
       },

@@ -94,6 +94,7 @@
     if (item.claim) return { cls: 'sending', label: t('statusSending') };
     if (item.keepalive) return { cls: 'keepalive', label: t('popupKeepaliveTag') };
     if (item.draft && item.status === STATUS.READY) return { cls: 'draft', label: t('popupDraftTag') };
+    if (item.afterReply && item.status === STATUS.READY) return { cls: 'reply', label: t('statusAfterReply') };
     return (
       {
         [STATUS.WAITING]: { cls: 'waiting', label: t('statusWaiting') },
@@ -195,6 +196,8 @@
           meta.appendChild(est);
         }
         if (item.checkGaveUp) meta.textContent += ' · ' + t('metaGaveUp');
+      } else if (item.status === STATUS.READY && item.afterReply) {
+        meta.textContent = t('metaAfterReply');
       } else if (item.status === STATUS.READY) {
         meta.textContent = item.unverified ? t('metaReadyUnverified') : t('metaReady');
       }
@@ -209,6 +212,8 @@
 
       const sending = !!item.claim;
       li.querySelectorAll('button').forEach((btn) => (btn.disabled = sending));
+      // 生成中排隊的項目由原分頁在回應完成後送出，不提供「立即嘗試」
+      if (item.afterReply && item.status === STATUS.READY) li.querySelector('.btn-try').hidden = true;
       wireItem(li, item);
       if (editing.has(item.id)) enterEdit(li, item, drafts[item.id]);
       list.appendChild(li);

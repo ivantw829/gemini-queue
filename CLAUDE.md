@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 專案定位
 
-**Gemini Queue**：給 `https://gemini.google.com/*` 使用的 Chrome MV3 擴充功能，純 JavaScript（零依賴、不需建置），改編自原專案 Claude Queue。當 Gemini 的 5 小時算力循環或每週額度達上限時，攔截送出的訊息（含本機附件），存入本機佇列，並在額度重置後協助還原或自動送出。另有選用的「自動重設」：工作階段歸零後自動在專用對話送一則短訊息，讓下一個 5 小時視窗立刻開始計時。
+**Gemini Queue**：給 `https://gemini.google.com/*` 使用的 Chrome MV3 擴充功能，純 JavaScript（零依賴、不需建置），改編自原專案 Claude Queue。當 Gemini 的 5 小時算力循環或每週額度達上限時，攔截送出的訊息（含本機附件），存入本機佇列，並在額度重置後協助還原或自動送出。另有「生成中排隊」（預設開啟）：Gemini 還在回覆時按送出，訊息先排隊，回完後依序自動送出。以及選用的「自動重設」：工作階段歸零後自動在專用對話送一則短訊息，讓下一個 5 小時視窗立刻開始計時。
 
 介面支援繁體中文（`_locales/zh_TW`，文字基準）、简体中文（`zh_CN`）、日本語（`ja`）、English（`en`，`manifest.json` 的 `default_locale`），依 Chrome 介面語言自動切換。請以繁體中文與使用者溝通。
 
@@ -40,7 +40,12 @@ scripts/package.sh            # 檢查並產生商店用的 dist/gemini-queue-<�
   - `pendingRestore` 只能被領取一次。
   - 自動模式絕不在非目標對話送出。
   - `uncertain` 狀態要標為失敗，絕不自動重試。
-- **送出流程**：`interceptor.js` 在 capture 階段攔截 Enter 與送出鈕（只處理 `isTrusted`），排入佇列。重置後由 service worker 開啟原對話，`restore.js` 領取 `pendingRestore`，用 `editor.js` 填入並附回附件，最後由 `sender.js` 點擊真實送出鈕並確認 `user-query` 氣泡出現。
+- **送出流程**：`interceptor.js` 在 capture 階段攔截 Enter 與送出鈕（只處理 `isTrusted`），排入佇列。重置後由 service worker 開啟原對話，`restore.js` 領取 `pendingRestore`，用 `editor.js` 填入並附回附件，最後由 `sender.js` 點擊真實送出鈕並確認 `user-query` 氣泡出現。`sender.js` 點擊前呼叫 `interceptor.allowNextSend()`，點完立刻 `endAllow()`，之後使用者自己按的送出照常判斷。
+- **生成中排隊（`src/content/reply-queue.js`，設定 `replyQueue`）**：
+  - 用量未滿但頁面有停止鈕（或這個分頁已有等回應項目）時，`interceptor.js` 以 `afterReply: true` 排入。SW 存成 `READY` 並記下 `afterReply.tabId`，不排 alarm，`isAutoEligible`／`openNext`／`RESTORE_NEXT` 都排除它，只由排入它的分頁用 `REPLY_NEXT` 取出。
+  - `reply-queue.js` 等停止鈕消失並穩定 `TIMING.REPLY_IDLE_MS`、輸入框為空，才交給 `restore.start(item, 'auto')`。`restore.js` 看到 `item.afterReply` 走輕量分支：不 reopen、只用 `decideSync()` 判斷用量（不開 `/usage`）、不做重複檢查、輸入框有內容就放回佇列。
+  - 用量已滿、倒數取消後「保留」、分頁關閉或重啟後不存在、送出失敗時，會拿掉 `afterReply`，變成一般佇列項目（`QUEUE_RELEASE` 的 `detach`）。
+  - 正在生成時一律排隊；沒在生成、但有還原進行中時不攔，交給 `trackManualSend`。
 - **用量偵測（雙軌）**：
   1. **`/usage` 頁面擷取**：content script 送 `USAGE_FETCH_PAGE` 給 service worker。它會先找同帳號已開著的 `/usage` 分頁；找不到就開一個 `active: false` 的暫時分頁，讀完後關閉（`runUsagePageProbe`）。實際解析由 `usage.js` 的 `parseUsagePageText()` 與 `parseUsageCardSlice()` 處理。
   2. **聊天頁上限橫幅**：`detectLimitFromDom()` 只掃 `selectors.limitBanner` 範圍內的短文字，並排除輸入框與訊息氣泡，再用 `LIMIT_PATTERNS` 與 `parseResetTimeFromText()` 判斷。

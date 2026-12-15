@@ -115,6 +115,7 @@
         "description": "無料・オープンソースの Chrome 拡張機能です。gemini.google.com が 5 時間の計算リソースのサイクル上限または週間上限に達したとき、送信しようとしたメッセージとローカルの添付ファイルを自動でキューに保存し、利用枠のリセット後にデスクトップ通知を出して、元の会話への入力と送信をお手伝いします。",
         "featureList": [
           "Gemini の使用量が上限に達したときにメッセージを自動で捕捉してキューに追加",
+          "Gemini の応答中に送信するとキューに入り、応答が終わったら順番に自動送信",
           "5 時間と週間の 2 つの使用量バー",
           "画像と PDF のローカル添付ファイルもキューに保存",
           "複数の Google アカウント（/u/n）と Gems に対応",
@@ -386,7 +387,7 @@
         <div class="section-head">
           <p class="eyebrow">しくみ</p>
           <h2>「テキストをコピーして、時刻を覚えて、会話を探す」をすべて自動化</h2>
-          <p class="lead">上限に達していないときはまったく干渉せず、インストールしていないのと同じです。上限に達したときは、4 つのステップでシームレスに引き継ぎます。</p>
+          <p class="lead">ふだんは邪魔をせず、Gemini の応答中に送信してもキューに入れて、応答が終わったら自動で送信します。上限に達したときは、4 つのステップでシームレスに引き継ぎます。</p>
         </div>
 
         <ol class="flow">
@@ -476,9 +477,9 @@
             <p>複数タブ間の claim token による排他ロック、生成中の停止ボタンの自動除外、手動で送信済みの内容の検出を備えています。入力欄に下書きがある場合、自動モードは先に下書きをバックアップしてから上書きします。</p>
           </article>
           <article class="feature-item">
-            <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2.5 4.5 13.5 11 13.5 10 21.5 19.5 10 13 10 13 2.5"></polygon></svg>
-            <h3>干渉ゼロ、依存なし、ビルド不要</h3>
-            <p>純粋な JavaScript + Manifest V3 で、Chrome ウェブストアからワンクリックでインストールできます。上限に達していないときは一切の操作を捕捉せず、普段の入力やショートカットキーにも影響しません。</p>
+            <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12"></path><path d="M4 12h7"></path><path d="M4 18h5"></path><circle cx="17" cy="16" r="4.5"></circle><polyline points="17 13.6 17 16 18.6 17"></polyline></svg>
+            <h3>応答中でも先に送れる</h3>
+            <p>Gemini の応答中にいつも通り Enter を押すと、メッセージはキューに入り、応答が終わったら 3 秒のカウントダウン後に順番に自動送信されます。入力欄の上のバーから次の 1 件の取り消しやすべての削除ができ、入力中に勝手に送信することはありません。</p>
           </article>
           <article class="feature-item">
             <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"></path><path d="M13.5 6.5l4 4"></path></svg>
@@ -487,8 +488,8 @@
           </article>
           <article class="feature-item">
             <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5"></path><polyline points="4 4 4 8.5 8.5 8.5"></polyline><path d="M4 13a8 8 0 0 0 14.3 4.3L20 15.5"></path><polyline points="20 20 20 15.5 15.5 15.5"></polyline></svg>
-            <h3>自動更新</h3>
-            <p>Chrome ウェブストアからインストールすると、新しいバージョンが出たときに Chrome が自動で更新します。キューと設定はそのまま保持されます。</p>
+            <h3>依存なし、自動更新</h3>
+            <p>純粋な JavaScript + Manifest V3 で、Chrome ウェブストアからワンクリックでインストールできます。新しいバージョンが出ると Chrome が自動で更新し、キューと設定はそのまま保持されます。</p>
           </article>
         </div>
       </div>
@@ -587,11 +588,19 @@
             <li><strong><code>/app</code> の新しい会話で続けてキューに追加</strong>：最初の 1 件を送信して <code>/app/&lt;id&gt;</code> を取得したあと、同じグループの残りのメッセージを自動で再び関連付け、同じ会話に順番に送信します。</li>
             <li><strong>ブラウザの再起動</strong>：<code>onStartup</code> と Service Worker が起動するたびに、キューに基づいてスケジュールを自動で再設定し、残った一時タブを片付けます。</li>
             <li><strong>元の会話が削除された、または URL が変わった</strong>：手動モードでは現在の会話で送信するかを確認します。自動モードでは 1 回再試行しても一致しなければ、安全に停止して通知します。</li>
+            <li><strong>応答中にキューに入れたあと、会話を切り替えた・タブを閉じた</strong>：別の会話に切り替えると一時停止し、元の会話に戻ってから送信するので、別の会話に送ってしまうことはありません。タブを閉じた場合はキューに残り、ツールバーのアイコンから送信できます。</li>
             <li><strong>Gemini の変更に対応しやすい</strong>：DOM セレクタと <code>/usage</code> の解析はそれぞれ 1 つのファイルにまとめてあり、要素が見つからないときははっきりと表示します。</li>
           </ul>
         </div>
 
         <ul class="settings-panel" aria-label="設定ページのオプション一覧">
+            <li class="set-row">
+              <div class="set-text">
+                <strong>応答の生成中でも送信（応答が終わるまでキューで待機）</strong>
+                <span class="set-desc">Gemini の応答中に送信するとキューに入れ、応答が終わったら 3 秒のカウントダウン後に順番に送信します。オフにすると Gemini 本来の動作に戻ります。</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">初期設定</span><span class="mock-switch on" aria-hidden="true"></span><span class="set-value">オン</span></div>
+            </li>
             <li class="set-row">
               <div class="set-text">
                 <strong>リセット後に自動送信（確認なし）</strong>

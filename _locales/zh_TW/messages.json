@@ -721,5 +721,47 @@
   },
   "usageFetchingPage": {
     "message": "正在讀取 gemini.google.com/usage…"
+  },
+  "optReplyQueue": {
+    "message": "回應生成中也能送出（排隊等回完）"
+  },
+  "optReplyQueueDesc": {
+    "message": "Gemini 還在回覆時按送出，訊息會先排隊，回完後在 3 秒倒數後依序自動送出。關閉後恢復 Gemini 原本的行為（要等回完才能送）。"
+  },
+  "toastReplyQueued": {
+    "message": "Gemini 還在回覆，訊息已排隊，回完後會自動送出"
+  },
+  "toastReplyQueuedWithFiles": {
+    "message": "Gemini 還在回覆，訊息與 {count} 個附件已排隊，回完後會自動送出"
+  },
+  "toastReplyNewChatFailed": {
+    "message": "新對話還沒建立完成，無法排隊。文字仍保留在輸入框，等回完再送出"
+  },
+  "toastReplyLimitHit": {
+    "message": "用量已滿，排隊的訊息改為等額度重置，預計 {time} 重置"
+  },
+  "toastReplyRemoved": {
+    "message": "已從排隊移除 {count} 則訊息"
+  },
+  "barReplyCountdown": {
+    "message": "回應已完成，{seconds} 秒後送出下一則"
+  },
+  "chipReplyPending": {
+    "message": "回應完成後將送出 {count} 則"
+  },
+  "chipReplyEditorBusy": {
+    "message": "排隊中 {count} 則：輸入框有內容，送出或清空後繼續"
+  },
+  "btnSkipNext": {
+    "message": "取消下一則"
+  },
+  "btnClearReplyQueue": {
+    "message": "全部清除"
+  },
+  "statusAfterReply": {
+    "message": "等回應"
+  },
+  "metaAfterReply": {
+    "message": "原分頁中的回應完成後自動送出"
   }
 }

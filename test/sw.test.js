@@ -80,6 +80,11 @@ function createEnv({ tabs = [], autoSend = true, contentReply = { ok: true } } =
       async query() {
         return clone(tabs);
       },
+      async get(id) {
+        const tab = tabs.find((tb) => tb.id === id);
+        if (!tab) throw new Error('No tab with id: ' + id);
+        return clone(tab);
+      },
       async update(id) {
         calls.focused.push(id);
       },
@@ -299,4 +304,94 @@ test('markReady in auto mode opens the original conversation', async () => {
   assert.ok(start, 'restore started');
   assert.equal(start.id, 5, 'sent to the tab of the original conversation');
   assert.equal(start.msg.mode, 'auto');
+});
+
+// ─────────────────────────── 生成中排隊（afterReply） ───────────────────────────
+
+test('QUEUE_ADD with afterReply stores a ready item bound to the sending tab, with no reset alarm', async () => {
+  const env = createEnv();
+  await env.settle();
+  const r = await env.send(
+    { type: env.MSG.QUEUE_ADD, item: { text: 'next question', url: 'https://gemini.google.com/app/aaa', afterReply: true } },
+    5
+  );
+  assert.equal(r.ok, true);
+  const it = env.store.queue[0];
+  assert.equal(it.status, 'ready');
+  assert.equal(it.afterReply.tabId, 5);
+  assert.equal(it.newChatGroup, null);
+  assert.equal(env.chrome.alarms._a['gq-reset-check'], undefined);
+});
+
+test('afterReply items are never opened by the service worker', async () => {
+  const env = createEnv({ tabs: [{ id: 5, url: 'https://gemini.google.com/app/aaa', windowId: 1 }] });
+  await env.settle();
+  env.store.queue = [item({ id: 'r', afterReply: { tabId: 5, at: Date.now() } })];
+  await env.send({ type: env.MSG.RESTORE_DONE }, 5);
+  await env.settle();
+  assert.equal(env.calls.sent.length, 0, 'auto mode skips afterReply items');
+  const next = await env.send({ type: env.MSG.RESTORE_NEXT, url: 'https://gemini.google.com/app/aaa' }, 5);
+  assert.equal(next.item, null, 'RESTORE_NEXT skips afterReply items');
+});
+
+test('REPLY_NEXT returns the oldest item of this tab and conversation only', async () => {
+  const env = createEnv();
+  await env.settle();
+  const now = Date.now();
+  const url = 'https://gemini.google.com/app/aaa';
+  env.store.queue = [
+    item({ id: 'later', url, createdAt: now + 2, afterReply: { tabId: 5, at: now } }),
+    item({ id: 'other-tab', url, createdAt: now - 5, afterReply: { tabId: 6, at: now } }),
+    item({ id: 'other-chat', url: 'https://gemini.google.com/app/bbb', createdAt: now - 4, afterReply: { tabId: 5, at: now } }),
+    item({ id: 'plain', url, createdAt: now - 3 }),
+    item({ id: 'first', url, createdAt: now + 1, afterReply: { tabId: 5, at: now } })
+  ];
+  const peek = await env.send({ type: env.MSG.REPLY_NEXT, url, peek: true }, 5);
+  assert.equal(peek.item.id, 'first');
+  const r = await env.send({ type: env.MSG.REPLY_NEXT, url }, 5);
+  assert.equal(r.item.id, 'first');
+  assert.equal(r.mode, 'auto');
+
+  await env.send({ type: env.MSG.QUEUE_CLAIM, id: 'first' }, 5);
+  const r2 = await env.send({ type: env.MSG.REPLY_NEXT, url }, 5);
+  assert.equal(r2.item.id, 'later', 'claimed items are skipped');
+
+  const none = await env.send({ type: env.MSG.REPLY_NEXT, url }, 9);
+  assert.equal(none.item, null);
+  const info = await env.send({ type: env.MSG.TAB_INFO }, 5);
+  assert.equal(info.tabId, 5);
+});
+
+test('QUEUE_RELEASE with detach turns an afterReply item into a normal waiting item', async () => {
+  const env = createEnv();
+  await env.settle();
+  env.store.queue = [item({ id: 'r', afterReply: { tabId: 5, at: Date.now() } })];
+  const claim = await env.send({ type: env.MSG.QUEUE_CLAIM, id: 'r' }, 5);
+  const resetAt = Date.now() + 60 * 60 * 1000;
+  await env.send({ type: env.MSG.QUEUE_RELEASE, id: 'r', token: claim.token, status: 'waiting', resetAt, detach: true }, 5);
+  const it = env.store.queue[0];
+  assert.equal(it.afterReply, null);
+  assert.equal(it.status, 'waiting');
+  assert.equal(it.resetAt, resetAt);
+  assert.ok(env.chrome.alarms._a['gq-reset-check'], 'reset alarm scheduled');
+});
+
+test('closing the tab, or a restart, leaves afterReply items as normal ready items', async () => {
+  const env = createEnv({ tabs: [{ id: 6, url: 'https://gemini.google.com/app/aaa', windowId: 1 }] });
+  await env.settle();
+  env.store.queue = [
+    item({ id: 'closed', afterReply: { tabId: 5, at: Date.now() } }),
+    item({ id: 'alive', afterReply: { tabId: 6, at: Date.now() } }),
+    item({ id: 'gone', afterReply: { tabId: 7, at: Date.now() } })
+  ];
+  env.listeners.tabRemoved[0](5);
+  await env.settle();
+  assert.equal(env.store.queue.find((i) => i.id === 'closed').afterReply, null);
+  assert.equal(env.store.queue.find((i) => i.id === 'gone').afterReply.tabId, 7);
+
+  env.listeners.startup[0]();
+  await env.settle();
+  assert.equal(env.store.queue.find((i) => i.id === 'gone').afterReply, null);
+  assert.equal(env.store.queue.find((i) => i.id === 'alive').afterReply.tabId, 6);
+  assert.ok(env.store.queue.every((i) => i.status === 'ready'));
 });

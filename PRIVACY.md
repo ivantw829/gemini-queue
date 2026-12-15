@@ -1,6 +1,6 @@
 # Gemini Queue 隱私權政策 / Privacy Policy
 
-最後更新 / Last updated：2026-12-09
+最後更新 / Last updated：2026-12-15
 
 > 本頁同時提供繁體中文與英文版本，供 Chrome Web Store 審核與使用者參考。
 > This page provides both Traditional Chinese and English versions for Chrome Web Store review and user reference.
@@ -11,7 +11,7 @@
 
 ### 本擴充功能是什麼
 
-Gemini Queue 是一個非官方的社群 Chrome 擴充功能，用於 `gemini.google.com` 網頁聊天。當你的用量達到上限時，它會攔下你要送出的訊息（文字與你從電腦加入的附件）、存入本機佇列，並在額度重置後提醒你送出。
+Gemini Queue 是一個非官方的社群 Chrome 擴充功能，用於 `gemini.google.com` 網頁聊天。當你的用量達到上限時，它會攔下你要送出的訊息（文字與你從電腦加入的附件）、存入本機佇列，並在額度重置後提醒你送出。Gemini 還在回覆時按下送出，它也會先把訊息存入本機佇列，等回覆結束後再透過頁面的送出按鈕送出（可在設定頁關閉）。
 
 本專案與 Google 沒有隸屬、合作或背書關係。「Gemini」是 Google LLC 的商標，這裡僅用於說明本工具適用的網站。
 
@@ -23,7 +23,7 @@ Gemini Queue 是一個非官方的社群 Chrome 擴充功能，用於 `gemini.go
 
 | 資料 | 用途 | 儲存位置 |
 |---|---|---|
-| 你排入佇列的訊息文字 | 額度重置後自動填回輸入框 | 本機 `chrome.storage.local` |
+| 你排入佇列的訊息文字 | 額度重置後（或 Gemini 回覆結束後）自動填回輸入框 | 本機 `chrome.storage.local`；訊息送出或刪除時一併刪除 |
 | 你排入佇列的訊息附件（檔案內容、檔名、類型、大小） | 額度重置後透過頁面的上傳元件加回輸入框 | 本機擴充功能的 IndexedDB（`gq-files`）；訊息送出或刪除時一併刪除 |
 | 偵測到的用量狀態與重置時間 | 顯示狀態、判斷何時可以送出 | 本機 `chrome.storage.local` |
 | 你的設定（是否自動送出、通知開關、輪詢頻率等） | 記住你的偏好 | 本機 `chrome.storage.local` |
@@ -33,7 +33,7 @@ Gemini Queue 是一個非官方的社群 Chrome 擴充功能，用於 `gemini.go
 
 - 擴充功能不會呼叫任何分析服務，也不會傳送你的任何聊天資料：
   - **新版本檢查**：只有從 GitHub 原始碼安裝（開發人員模式）時，每天一次讀取 GitHub 上公開的 `manifest.json`（`raw.githubusercontent.com`）比較版本號。這是不帶任何參數、不帶 cookie 的 GET 請求。可在設定頁「更新」關閉；從 Chrome 線上應用程式商店安裝時完全不會發出這個請求。
-- 擴充功能只會在你按下「送出」、且系統判斷「用量已達上限」時，才讀取輸入框的文字內容，用途僅限於存入佇列。
+- 擴充功能只會在你按下「送出」、且系統判斷「用量已達上限」或「Gemini 還在回覆」時，才讀取輸入框的文字內容，用途僅限於存入佇列。
 - **用量讀取**：為了顯示 5 小時與每週用量，擴充功能會讀取你自己的 `gemini.google.com/usage` 頁面文字。若沒有開著的用量頁，會在背景開一個不搶焦點的分頁，讀完立即關閉。讀到的只有百分比與重置時間，存在本機，不會傳送到任何地方。
 - **自動重設（選用，預設關閉）**：開啟後，5 小時工作階段歸零時，擴充功能會在一個專用對話裡，透過頁面的輸入框與送出按鈕送出一則你設定的短訊息（預設為「Hello World!」）。這則訊息是你在 Gemini 帳號裡的正常對話，跟你手動送出完全一樣；擴充功能不會在其他對話送出。
 - 為了判斷訊息是否已成功送出、避免重複送出，擴充功能會在本機比對目前對話中**你自己最近幾則訊息**的文字；這項比對只在本機進行，不會保存或傳送。
@@ -60,7 +60,7 @@ Gemini Queue 是一個非官方的社群 Chrome 擴充功能，用於 `gemini.go
 
 ### What this extension is
 
-Gemini Queue is an unofficial, community-built Chrome extension for the `gemini.google.com` web chat. When your usage limit is reached, it intercepts the message you were about to send (its text and any local files you attached), stores it in a local queue, and reminds you to send it once your quota resets.
+Gemini Queue is an unofficial, community-built Chrome extension for the `gemini.google.com` web chat. When your usage limit is reached, it intercepts the message you were about to send (its text and any local files you attached), stores it in a local queue, and reminds you to send it once your quota resets. If you press send while Gemini is still replying, it also stores the message in the local queue and sends it through the page's Send button once the reply ends (this can be turned off in settings).
 
 This project is not affiliated with, endorsed by, or sponsored by Google. "Gemini" is a trademark of Google LLC, used here only to describe the site this tool works with.
 
@@ -72,7 +72,7 @@ The extension stores the following locally on your own browser device solely so 
 
 | Data | Purpose | Where it's stored |
 |---|---|---|
-| The text of messages you queue | Auto-filled back into the composer after your quota resets | Local `chrome.storage.local` |
+| The text of messages you queue | Auto-filled back into the composer after your quota resets (or after Gemini's reply ends) | Local `chrome.storage.local`; deleted when sent or removed |
 | Files attached to messages you queue | Re-attached through the page's upload control after reset | Extension's local IndexedDB (`gq-files`); deleted when sent or removed |
 | Detected limit status and reset times | Used to decide when sending is allowed | Local `chrome.storage.local` |
 | Your settings | Remembers your preferences | Local `chrome.storage.local` |
@@ -83,6 +83,7 @@ The extension stores the following locally on your own browser device solely so 
 - For unpacked (developer mode) installs only, the extension checks the public `manifest.json` on GitHub once a day with no parameters or cookies to notify of updates (configurable in settings; disabled for Chrome Web Store installs).
 - **Usage reading**: to show your 5-hour and weekly usage, the extension reads the text of your own `gemini.google.com/usage` page. If that page isn't open, it opens one in a background tab without stealing focus and closes it right after. Only percentages and reset times are kept, locally.
 - **Auto-reset (optional, off by default)**: when enabled, once the 5-hour session ends the extension sends one short message you choose (default "Hello World!") in a dedicated conversation, through the page's own composer and Send button, exactly as if you had sent it yourself. It never posts in any other conversation.
+- The extension reads the composer's text only when you press Send and it has determined that the usage limit is reached or that Gemini is still replying, solely to store it in the queue.
 - All message queuing, duplicate detection, and attachment storage happen strictly on your device.
 
 ### Permissions

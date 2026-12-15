@@ -13,9 +13,9 @@
 
 ## 2. 單一用途說明（Single purpose）
 
-> 在 gemini.google.com 用量達到上限時，自動保存你要送出的訊息，並在額度重置後協助你送出。
+> 在 gemini.google.com 暫時無法送出訊息時（用量達到上限，或 Gemini 還在回覆上一則），先把你要送出的訊息排進佇列，等可以送出時再協助你送出。
 >
-> (EN) Saves the message you tried to send when gemini.google.com's usage limit is reached, and helps you send it once your quota resets.
+> (EN) Queues the message you tried to send on gemini.google.com when it can't be sent yet (the usage limit is reached, or Gemini is still replying), and helps you send it once it can be.
 
 ## 3. 簡短描述（Short description，上限 132 字元）
 
@@ -42,6 +42,9 @@ Gemini Queue 解決重度使用者常遇到的困擾：訊息打完按下送出�
 2. 到了重置時間，發出桌面通知提醒。
 3. 點擊通知會開啟原本的對話（支援多帳號 /u/N 與 Gems），自動填回文字與附件並顯示確認列。
 4. 也可在設定頁開啟「重置後自動送出」（預設關閉，附有明確警告）。
+
+【回覆中也能先送】
+Gemini 還在回覆時，本來不能送出下一則。現在可以照常按送出，訊息會先排隊，回完後倒數 3 秒依序自動送出。輸入框上方的提示列可以取消下一則或全部清除；你正在打字時不會送，切到別的對話也會暫停。不需要的話可以在設定頁關閉。
 
 【用量進度條】
 工具列小視窗會顯示 5 小時與每週用量百分比及重置時間。資料來自你自己的 gemini.google.com/usage 頁面：若沒有開著的用量頁，擴充功能會在背景開一個不搶焦點的分頁讀取後立即關閉。
@@ -81,6 +84,7 @@ FEATURES
 - Usage bars: shows your 5-hour and weekly usage and reset times, read from your own gemini.google.com/usage page (if it isn't open, a background tab is opened without stealing focus and closed right after)
 - Optional auto-reset (off by default): when the 5-hour session ends, sends one short message (customizable) in a dedicated conversation so the next session starts counting right away. It never posts in your other conversations.
 - Auto-send after reset is also optional and off by default
+- Send while Gemini is still replying: press send mid-reply and the message is queued, then sent automatically, in order, after a 3-second countdown once the reply ends. A small bar above the input box lets you cancel the next one or clear them all. Can be turned off in Options.
 
 PRIVACY & SOURCE
 Privacy policy: https://github.com/ivantw829/gemini-queue/blob/main/PRIVACY.md
@@ -100,7 +104,7 @@ https://github.com/ivantw829/gemini-queue/blob/main/PRIVACY.md
 | `storage` | 在使用者本機儲存待送出的訊息佇列、狀態快照與設定，不涉及任何伺服器端儲存。 |
 | `alarms` | 在預估的額度重置時間排程檢查與通知，避免持續背景輪詢消耗資源。 |
 | `notifications` | 額度重置或自動送出需要使用者處理時，發送桌面通知提醒使用者。 |
-| Host permission `https://gemini.google.com/*` | 只在 gemini.google.com 網頁聊天運作：偵測頁面上限提示、攔截已滿時的送出動作、並在重置後填回輸入框。不存取其他網域。 |
+| Host permission `https://gemini.google.com/*` | 只在 gemini.google.com 網頁聊天運作：偵測頁面上限提示、攔截已滿時或回應生成中的送出動作、並在之後填回輸入框送出。不存取其他網域。 |
 
 ## 7. 隱私權實務（Privacy practices 分頁）
 
@@ -159,4 +163,5 @@ scripts/package.sh
 No account credentials are required beyond a regular Google account with access to gemini.google.com.
 To trigger the core feature without actually exhausting the quota: open the extension's Options page, enable the option Simulate "limit reached" in the Debugging section (set how many minutes until the simulated reset), then go to gemini.google.com and press Send. The message is saved to the queue (visible in the toolbar popup) and restored into the composer when the simulated reset time passes.
 Auto-send and auto-reset are both off by default and only run after the user enables them in Options.
+To try queueing while Gemini is replying (on by default, no simulation needed): ask Gemini something that takes a while to answer, type another message while it is still replying and press Enter. The message is queued, and sent automatically after a 3-second countdown once the reply ends.
 ```

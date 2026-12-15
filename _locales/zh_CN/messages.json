@@ -721,5 +721,47 @@
   },
   "usageFetchingPage": {
     "message": "正在读取 gemini.google.com/usage…"
+  },
+  "optReplyQueue": {
+    "message": "回复生成中也能发送（排队等回复完）"
+  },
+  "optReplyQueueDesc": {
+    "message": "Gemini 还在回复时按发送，消息会先排队，回复完后在 3 秒倒计时后依次自动发送。关闭后恢复 Gemini 原本的行为（要等回复完才能发送）。"
+  },
+  "toastReplyQueued": {
+    "message": "Gemini 还在回复，消息已排队，回复完后会自动发送"
+  },
+  "toastReplyQueuedWithFiles": {
+    "message": "Gemini 还在回复，消息与 {count} 个附件已排队，回复完后会自动发送"
+  },
+  "toastReplyNewChatFailed": {
+    "message": "新对话还没建立完成，无法排队。文字仍保留在输入框，请等回复完再发送"
+  },
+  "toastReplyLimitHit": {
+    "message": "用量已满，排队的消息改为等待额度重置，预计 {time} 重置"
+  },
+  "toastReplyRemoved": {
+    "message": "已从排队中移除 {count} 条消息"
+  },
+  "barReplyCountdown": {
+    "message": "回复已完成，{seconds} 秒后发送下一条"
+  },
+  "chipReplyPending": {
+    "message": "回复完成后将发送 {count} 条"
+  },
+  "chipReplyEditorBusy": {
+    "message": "排队中 {count} 条：输入框有内容，发送或清空后继续"
+  },
+  "btnSkipNext": {
+    "message": "取消下一条"
+  },
+  "btnClearReplyQueue": {
+    "message": "全部清除"
+  },
+  "statusAfterReply": {
+    "message": "等回复"
+  },
+  "metaAfterReply": {
+    "message": "原标签页中的回复完成后自动发送"
   }
 }

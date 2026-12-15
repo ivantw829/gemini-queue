@@ -84,6 +84,7 @@
   }
 
   function render(s) {
+    $('replyQueue').checked = s.replyQueue;
     $('autoSend').checked = s.autoSend;
     $('notifications').checked = s.notifications;
     $('updateCheck').checked = s.updateCheck;
@@ -117,6 +118,7 @@
     flashSaved();
   }
 
+  $('replyQueue').addEventListener('change', (e) => save({ replyQueue: e.target.checked }));
   $('autoSend').addEventListener('change', async (e) => {
     if (e.target.checked && !confirm(t('optAutoSendConfirm'))) {
       e.target.checked = false;

@@ -10,6 +10,11 @@
  *   - 可能已送出但無法確認時，標記失敗並通知，不自動重試
  *   - 任何無法完成的情況都以桌面通知結束，不會靜默卡住
  *
+ * 生成中排隊（item.afterReply）：由 reply-queue.js 在回應完成後以 auto 模式交給這裡，但走輕量分支：
+ *   - 不在原對話就先放回佇列（不重新開啟分頁，你切回原對話後會繼續）
+ *   - 只用頁面上的上限提示與用量快照判斷（不在背景開 /usage），已滿就改成一般的「等額度重置」項目
+ *   - 不做重複內容檢查（你可能故意連送相同內容）；輸入框有你的內容時先放回佇列，不覆蓋
+ *
  * 附件：先用頁面上的上傳元件把檔案加回輸入區、等上傳完成，才填文字與倒數。
  *   - 輸入區原本就有附件 → 自動模式不送（不把你的附件和佇列訊息混在一起）；手動模式讓你選
  *   - 有任何一個檔案加不回去 → 自動模式不送（重新整理後重試，仍失敗就通知）；手動模式可下載附件自己加
@@ -154,7 +159,9 @@
       .then((outcome) => {
         running = false;
         ctx = null;
-        if (outcome === 'sent') continueWithNext(c);
+        // 生成中排隊的下一則由 reply-queue.js 等回應完成後接手
+        if (outcome === 'sent' && !c.item.afterReply) continueWithNext(c);
+        if (GQ.replyQueue) GQ.replyQueue.refresh({ sent: outcome === 'sent' && !!c.item.afterReply });
         // 分頁忙碌時 SW 留下的工作，現在來領取
         setTimeout(check, 500);
       });
@@ -173,6 +180,11 @@
   }
 
   async function handleNavigatedAway(c) {
+    if (c.item.afterReply) {
+      // 生成中排隊：不重新開啟分頁，切回原對話後 reply-queue.js 會繼續
+      await release(c, 'ready');
+      return;
+    }
     if (c.mode === 'auto') {
       await reopen(c);
     } else {
@@ -185,6 +197,7 @@
   async function runInner(c) {
     const { item } = c;
     const auto = c.mode === 'auto';
+    const reply = !!item.afterReply;
 
     const editor = await waitForEditor();
     if (!editor) {
@@ -195,6 +208,10 @@
     }
 
     // 不是原對話（分頁被切到別的對話、對話已刪除被導向 /new…）
+    if (!inTargetConversation(c) && reply) {
+      await release(c, 'ready'); // 切回原對話後再送
+      return 'stopped';
+    }
     if (!inTargetConversation(c)) {
       log.warn('conversation url mismatch', {
         expectedNew: GQ.text.isNewChatUrl(item.url),
@@ -219,19 +236,23 @@
       c.targetKey = keyOf(location.href); // 你明確選擇在這個對話送出
     }
 
-    // 確認額度真的恢復
-    const snap = await GQ.usageState.refresh({ timeout: TIMING.USAGE_FETCH_TIMEOUT_MS });
-    if (item.keepalive) {
-      // 自動重設只看 API：頁面上殘留的上限提示不代表還不能送
-      if (await keepaliveBlocked(c, snap)) return 'stopped';
-      GQ.ui.toast(t('toastKeepalive'), { kind: 'info', duration: 8000 });
-    } else if (snap && snap.full === true) {
-      await handleStillFull(c, snap);
-      return 'stopped';
+    // 確認額度真的恢復（生成中排隊只看頁面與快照，不在背景開 /usage）
+    if (reply) {
+      if (await replyLimitHit(c)) return 'stopped';
+    } else {
+      const snap = await GQ.usageState.refresh({ timeout: TIMING.USAGE_FETCH_TIMEOUT_MS });
+      if (item.keepalive) {
+        // 自動重設只看 API：頁面上殘留的上限提示不代表還不能送
+        if (await keepaliveBlocked(c, snap)) return 'stopped';
+        GQ.ui.toast(t('toastKeepalive'), { kind: 'info', duration: 8000 });
+      } else if (snap && snap.full === true) {
+        await handleStillFull(c, snap);
+        return 'stopped';
+      }
     }
 
-    // 你可能已經手動送出過相同內容（自動重設的專用對話裡本來就有很多相同訊息，不檢查）
-    if (!item.keepalive && GQ.sender.findDuplicateInConversation(item.text)) {
+    // 你可能已經手動送出過相同內容（自動重設的專用對話裡本來就有很多相同訊息；生成中排隊是剛排的，都不檢查）
+    if (!item.keepalive && !reply && GQ.sender.findDuplicateInConversation(item.text)) {
       if (auto) {
         // 不確定是不是已經送過 → 不自動送，交給你決定
         await giveUp(c, 'duplicate');
@@ -259,6 +280,14 @@
         await release(c, 'ready');
         return 'stopped';
       }
+    }
+
+    // 生成中排隊：輸入區有你的內容 → 先放回佇列，等你送出或清空後再送（不覆蓋、不存草稿）
+    if (reply && (GQ.attachments.count() > 0 || !GQ.editor.isEmpty(editor)) &&
+        !GQ.text.sameText(GQ.editor.getText(editor), item.text)) {
+      log.info('composer not empty, reply item put back', { id: item.id });
+      await release(c, 'ready');
+      return 'stopped';
     }
 
     // 輸入區已有附件（你的附件草稿，或之前加到一半的）
@@ -337,7 +366,7 @@
     }
 
     let choice = c.navigated ? 'navigated' : 'manual';
-    if (auto && choice !== 'navigated') choice = await autoCountdown();
+    if (auto && choice !== 'navigated') choice = await autoCountdown(reply ? item : null);
     if (choice === 'manual' || choice === 'cancelAuto') {
       choice = await GQ.ui.showBar({
         message: t('barRestored'),
@@ -364,7 +393,8 @@
       await GQ.editor.clear();
       // 只在輸入區原本沒有你的附件時才移除（不動你自己加的）
       if ((item.attachments || []).length && !c.preexisting) await GQ.attachments.removeAll();
-      await release(c, 'ready');
+      // 生成中排隊的項目改成一般佇列項目，不會在下一次回應完成時又被自動送出
+      await release(c, 'ready', reply ? { detach: true } : {});
       GQ.ui.toast(t('toastKeptInQueue'), { kind: 'info' });
     } else {
       // 'gone'（項目在別處被處理掉）或 'dismissed'
@@ -375,12 +405,16 @@
 
   /**
    * 自動送出倒數。用截止時間計算（不是累加計數），背景分頁的計時器被節流也會準時結束。
+   * replyItem：生成中排隊的項目（換成「回應已完成」的文字，且不搶走輸入框的焦點）
    */
-  function autoCountdown() {
+  function autoCountdown(replyItem = null) {
     const deadline = Date.now() + TIMING.AUTO_SEND_COUNTDOWN_S * 1000;
     const secondsLeft = () => Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    const msgKey = replyItem ? 'barReplyCountdown' : 'barAutoSendCountdown';
     const p = GQ.ui.showBar({
-      message: t('barAutoSendCountdown', { seconds: secondsLeft() }),
+      message: t(msgKey, { seconds: secondsLeft() }),
+      sub: replyItem ? GQ.text.preview(replyItem.text) + filesSuffix(replyItem) : undefined,
+      focus: !replyItem,
       buttons: [
         { id: 'send', label: t('btnSendNow'), kind: 'primary' },
         { id: 'cancelAuto', label: t('btnCancelAutoSend') }
@@ -390,7 +424,7 @@
     const endTimer = setTimeout(finish, Math.max(0, deadline - Date.now()));
     const tick = setInterval(() => {
       if (Date.now() >= deadline) finish();
-      else GQ.ui.updateBar(t('barAutoSendCountdown', { seconds: secondsLeft() }));
+      else GQ.ui.updateBar(t(msgKey, { seconds: secondsLeft() }));
     }, 250);
     return p.finally(() => {
       clearTimeout(endTimer);
@@ -400,6 +434,7 @@
 
   /** 送出前再查一次用量。回傳 true 代表可以送出；false 代表已處理（打回佇列或重試） */
   async function usageAllowsSend(c) {
+    if (c.item.afterReply) return !(await replyLimitHit(c));
     const fresh = await GQ.usageState.refresh({ timeout: TIMING.PRE_SEND_RECHECK_TIMEOUT_MS });
     const snap = fresh || GQ.usageState.current();
     if (c.item.keepalive && GQ.session.hasApiData(snap)) return !(await keepaliveBlocked(c, snap));
@@ -617,6 +652,24 @@
       GQ.ui.toast(t('toastAttachmentsNotReady'), { kind: 'warn', duration: 8000 });
     }
     return false;
+  }
+
+  /**
+   * 生成中排隊：頁面顯示用量已滿（或快照判定已滿）→ 改成一般的「等額度重置」項目。
+   * 回傳 true 代表已處理（流程應結束）。
+   */
+  async function replyLimitHit(c) {
+    const d = GQ.interceptor.decideSync();
+    if (!d.block) return false;
+    const estimated = !d.resetAt || !!d.estimated;
+    const resetAt = d.resetAt || Date.now() + TIMING.FALLBACK_RESET_MS;
+    log.info('usage full while sending reply queue, waiting for reset', { id: c.item.id });
+    await release(c, 'waiting', { resetAt, resetEstimated: estimated, detach: true });
+    GQ.ui.toast(
+      t('toastReplyLimitHit', { time: GQ.i18n.formatClock(resetAt) }) + (estimated ? t('estimatedSuffix') : ''),
+      { kind: 'warn', duration: 10000 }
+    );
+    return true;
   }
 
   /** 新對話群組的第一則送出後，把其餘項目改指向剛建立的對話（依序送進同一個對話） */

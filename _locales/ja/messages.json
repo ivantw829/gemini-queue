@@ -721,5 +721,47 @@
   },
   "usageFetchingPage": {
     "message": "gemini.google.com/usage を読み込んでいます…"
+  },
+  "optReplyQueue": {
+    "message": "応答の生成中でも送信（応答が終わるまでキューで待機）"
+  },
+  "optReplyQueueDesc": {
+    "message": "Gemini が応答している間に送信すると、メッセージをキューに入れ、応答が終わったら 3 秒のカウントダウン後に順番に自動送信します。オフにすると Gemini 本来の動作（応答が終わるまで送信できない）に戻ります。"
+  },
+  "toastReplyQueued": {
+    "message": "Gemini が応答中のため、メッセージをキューに入れました。応答が終わったら自動送信します"
+  },
+  "toastReplyQueuedWithFiles": {
+    "message": "Gemini が応答中のため、メッセージと {count} 件の添付ファイルをキューに入れました。応答が終わったら自動送信します"
+  },
+  "toastReplyNewChatFailed": {
+    "message": "新しいチャットがまだ作成されていないため、キューに入れられません。テキストは入力欄に残っています。応答が終わってから送信してください"
+  },
+  "toastReplyLimitHit": {
+    "message": "利用上限に達したため、キューのメッセージはリセット待ちになりました。{time} にリセット予定です"
+  },
+  "toastReplyRemoved": {
+    "message": "キューから {count} 件のメッセージを削除しました"
+  },
+  "barReplyCountdown": {
+    "message": "応答が完了しました。{seconds} 秒後に次のメッセージを送信します"
+  },
+  "chipReplyPending": {
+    "message": "応答完了後に {count} 件を送信します"
+  },
+  "chipReplyEditorBusy": {
+    "message": "キューに {count} 件：入力欄に内容があります。送信するか空にすると再開します"
+  },
+  "btnSkipNext": {
+    "message": "次の 1 件を取り消す"
+  },
+  "btnClearReplyQueue": {
+    "message": "すべて削除"
+  },
+  "statusAfterReply": {
+    "message": "応答待ち"
+  },
+  "metaAfterReply": {
+    "message": "元のタブで応答が終わったら自動送信します"
   }
 }

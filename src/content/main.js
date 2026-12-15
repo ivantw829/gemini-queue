@@ -73,6 +73,7 @@
     chatInstalled = true;
     GQ.attachments.install();
     GQ.interceptor.install();
+    GQ.replyQueue.install();
     document.addEventListener(
       'focusin',
       (e) => {
@@ -97,6 +98,7 @@
         queue = changes[STORAGE_KEYS.QUEUE].newValue || [];
         const cur = GQ.restore.getCurrentId();
         if (cur && !queue.some((it) => it.id === cur)) GQ.ui.hideBar('gone');
+        GQ.replyQueue.refresh();
       }
     });
 
@@ -128,6 +130,7 @@
           GQ.interceptor.onNavigate();
           GQ.attachments.reset();
           GQ.restore.onNavigate();
+          GQ.replyQueue.onNavigate();
           GQ.restore.check();
         }
       }

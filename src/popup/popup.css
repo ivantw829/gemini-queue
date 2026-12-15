@@ -131,6 +131,7 @@ ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: col
 .badge.sending { background: var(--warn-soft); color: var(--warn); }
 .badge.draft { background: var(--bg-alt); color: var(--muted); }
 .badge.keepalive { background: var(--violet-soft); color: var(--violet); }
+.badge.reply { background: var(--accent-soft); color: var(--accent-strong); box-shadow: inset 0 0 0 1px currentColor; }
 
 .text {
   margin: 8px 0 4px; white-space: pre-wrap; word-break: break-word;

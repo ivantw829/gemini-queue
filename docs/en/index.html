@@ -115,6 +115,7 @@
         "description": "Free, open-source Chrome extension. When gemini.google.com reaches its 5-hour usage limit or weekly limit, it saves the message you were about to send, along with local attachments, into a queue. Once the quota resets, it sends a desktop notification and helps you fill everything back into the original conversation to send.",
         "featureList": [
           "Automatically intercepts and queues messages when you hit the Gemini usage limit",
+          "Press send while Gemini is replying: the message is queued and sent automatically, in order, once the reply ends",
           "5-hour and weekly usage bars",
           "Queues local image and PDF attachments",
           "Supports multiple Google accounts (/u/n) and Gems",
@@ -386,7 +387,7 @@
         <div class="section-head">
           <p class="eyebrow">How It Works</p>
           <h2>Copying text, noting the time, finding the chat: all automated</h2>
-          <p class="lead">While you're under the limit it stays completely out of the way, as if it weren't installed. When you hit the limit, it takes over in four seamless steps.</p>
+          <p class="lead">Day to day it stays out of your way, and if you press send while Gemini is still replying, the message is queued and sent once the reply ends. When you hit the limit, it takes over in four seamless steps.</p>
         </div>
 
         <ol class="flow">
@@ -476,9 +477,9 @@
             <p>Built-in multi-tab claim-token mutex, automatic exclusion of the stop button during generation, and detection of content you already sent manually. If the input box has a draft, auto mode backs it up before overwriting.</p>
           </article>
           <article class="feature-item">
-            <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2.5 4.5 13.5 11 13.5 10 21.5 19.5 10 13 10 13 2.5"></polygon></svg>
-            <h3>Zero interference, zero dependencies, no build</h3>
-            <p>Plain JavaScript + Manifest V3, installed in one click from the Chrome Web Store. When you're under the limit it intercepts nothing and doesn't affect your typing or keyboard shortcuts.</p>
+            <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12"></path><path d="M4 12h7"></path><path d="M4 18h5"></path><circle cx="17" cy="16" r="4.5"></circle><polyline points="17 13.6 17 16 18.6 17"></polyline></svg>
+            <h3>Send while Gemini is still replying</h3>
+            <p>Press Enter mid-reply as usual: the message is queued and sent automatically, in order, after a 3-second countdown once the reply ends. A small bar above the input box lets you cancel the next one or clear them all, and nothing is sent while you are typing.</p>
           </article>
           <article class="feature-item">
             <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"></path><path d="M13.5 6.5l4 4"></path></svg>
@@ -487,8 +488,8 @@
           </article>
           <article class="feature-item">
             <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5"></path><polyline points="4 4 4 8.5 8.5 8.5"></polyline><path d="M4 13a8 8 0 0 0 14.3 4.3L20 15.5"></path><polyline points="20 20 20 15.5 15.5 15.5"></polyline></svg>
-            <h3>Automatic updates</h3>
-            <p>Installed from the Chrome Web Store, so Chrome updates it automatically when a new version is out. Your queue and settings are kept.</p>
+            <h3>Zero dependencies, automatic updates</h3>
+            <p>Plain JavaScript + Manifest V3, installed in one click from the Chrome Web Store. Chrome updates it automatically when a new version is out, and your queue and settings are kept.</p>
           </article>
         </div>
       </div>
@@ -587,11 +588,19 @@
             <li><strong>Several messages queued in a new <code>/app</code> chat</strong>: after the first is sent and gets its <code>/app/&lt;id&gt;</code>, the rest of the group are automatically rebound and sent in order into that same conversation.</li>
             <li><strong>Browser restart</strong>: on <code>onStartup</code> and every Service Worker wake-up, the schedule is rebuilt from the queue and leftover temporary tabs are cleaned up.</li>
             <li><strong>Original conversation deleted or URL changed</strong>: manual mode asks whether to send in the current conversation instead; auto mode retries once, and if it still doesn't match, it stops safely and notifies you.</li>
+            <li><strong>Switching conversations or closing the tab after queueing mid-reply</strong>: switching to another conversation pauses the queue, and it only sends once you are back in the original one, so nothing goes to the wrong conversation. If you close the tab, the messages stay in the queue and can be sent from the toolbar icon.</li>
             <li><strong>Easy to maintain across redesigns</strong>: DOM selectors and <code>/usage</code> parsing are each kept in a single file, with clear messages when an element can't be found.</li>
           </ul>
         </div>
 
         <ul class="settings-panel" aria-label="Settings page options overview">
+            <li class="set-row">
+              <div class="set-text">
+                <strong>Send while Gemini is replying (queue until the reply ends)</strong>
+                <span class="set-desc">Pressing send while Gemini is replying queues the message; once the reply ends, queued messages are sent in order after a 3-second countdown. Turn it off to get Gemini's own behavior back.</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">Default</span><span class="mock-switch on" aria-hidden="true"></span><span class="set-value">On</span></div>
+            </li>
             <li class="set-row">
               <div class="set-text">
                 <strong>Auto-send after reset</strong>
