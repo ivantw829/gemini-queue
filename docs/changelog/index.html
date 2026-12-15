@@ -137,19 +137,42 @@
         </div>
 
         <div class="release-list">
-        <article class="release" id="v0.3.0">
+        <article class="release" id="v0.4.0">
           <div class="release-meta">
-            <a class="release-version" href="#v0.3.0">v0.3.0</a>
+            <a class="release-version" href="#v0.4.0">v0.4.0</a>
             <time datetime="2026-12-15">2026 年 12 月 15 日</time>
             <span class="release-latest">最新版本</span>
           </div>
           <div class="release-body">
+            <h3>定時送出、記住模型與用量提醒</h3>
+            <ul>
+            <li><span class="release-kind kind-new">新功能</span><p>定時送出：額度還有剩也能把打好的訊息排到指定時間送出。在 Gemini 分頁打好訊息後，點工具列圖示展開「定時送出」選時間即可，最遠 30 天內。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>記住模型：排隊時選的是 4 Neon，送出前就會切回 4 Neon。新對話頁不切換，避免改到你的預設模型。不需要的話，可以在設定頁「送出」區關閉「記住排隊時選的模型」。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>「通知」區新增兩個選項：「用量快滿時提醒我」會在工作階段或每週用量超過門檻（預設 80%、95%）時各通知一次；「自動送出成功後通知我」（預設關閉）會把十分鐘內的多則合併成一則通知。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>設定頁新增「顯示」區：佇列是空的時候，工具列圖示可以顯示用量或離重置的時間，也能在 Gemini 頁面右下角顯示一個用量小標，不會擋住任何按鈕。用量輪詢頻率也移到這裡。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>整理佇列：popup 可以用 ▲▼ 調整送出順序，佇列上方有「重試失敗的」「清除失敗的」「清空佇列」。可能已經送出的失敗訊息不會被一起重試。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>開著「重置後自動送出」時，可以把個別訊息設成「這則要我確認」；額度重置後放超過 3 天還沒送出的訊息（例如電腦關機好幾天）也不會突然自動送出。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>自動重設可以限定時段（例如只在晚上），每週用量達到設定的百分比也會暫停，避免吃掉每週額度。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>設定頁新增「用量統計」：最近每個工作階段與最近 12 週的最高用量、碰到上限的時間。只記數字，存在你的電腦裡。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>選用的「保留已送出的訊息」：最近 50 則送出的訊息會留在 popup，可以複製或重新排隊。預設關閉，關掉就刪除。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>備份：設定頁「資料」區可以把設定與佇列文字匯出成檔案，再匯入回來。匯入的訊息一律是草稿，不會自己送出。</p></li>
+            <li><span class="release-kind kind-improved">改善</span><p>香港中文的 Chrome 現在會顯示繁體中文介面，不再退回英文。</p></li>
+            <li><span class="release-kind kind-improved">改善</span><p>設定頁「關於」區塊新增「更新紀錄」連結。</p></li>
+            </ul>
+          </div>
+        </article>
+        <article class="release" id="v0.3.0">
+          <div class="release-meta">
+            <a class="release-version" href="#v0.3.0">v0.3.0</a>
+            <time datetime="2026-12-15">2026 年 12 月 15 日</time>
+          </div>
+          <div class="release-body">
             <h3>Gemini 還在回覆時也能先送出</h3>
             <ul>
-            <li>Gemini 回覆到一半時，原本要等它回完才能送出下一則。現在照常按 Enter 就好：訊息會先排隊，回完後倒數 3 秒自動送出；排了好幾則時，會一則一則等回完再送，順序不變。附件也會一起排隊。</li>
-            <li>輸入框上方會出現提示列，顯示還有幾則在排隊，可以按「取消下一則」或「全部清除」。倒數時也可以按「取消自動送出」，改成自己決定要不要送。</li>
-            <li>你正在輸入框打字時不會搶著送出；切到別的對話會暫停，回到原對話才繼續。回完時剛好用量滿了，排隊的訊息會自動改成等額度重置。</li>
-            <li>popup 佇列中，這類訊息會標成「等回應」。不需要這個功能的話，可以在設定頁「送出」區關閉「回應生成中也能送出（排隊等回完）」。</li>
+            <li><span class="release-kind kind-new">新功能</span><p>Gemini 回覆到一半時，原本要等它回完才能送出下一則。現在照常按 Enter 就好：訊息會先排隊，回完後倒數 3 秒自動送出；排了好幾則時，會一則一則等回完再送，順序不變。附件也會一起排隊。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>輸入框上方會出現提示列，顯示還有幾則在排隊，可以按「取消下一則」或「全部清除」。倒數時也可以按「取消自動送出」，改成自己決定要不要送。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>你正在輸入框打字時不會搶著送出；切到別的對話會暫停，回到原對話才繼續。回完時剛好用量滿了，排隊的訊息會自動改成等額度重置。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>popup 佇列中，這類訊息會標成「等回應」。不需要這個功能的話，可以在設定頁「送出」區關閉「回應生成中也能送出（排隊等回完）」。</p></li>
             </ul>
           </div>
         </article>
@@ -161,8 +184,8 @@
           <div class="release-body">
             <h3>更新前先看新版改了什麼</h3>
             <ul>
-            <li>popup 出現「有新版本」提示時，除了「如何更新」，也多了「看更新內容」連結，會直接開啟這一頁的新版那一段，更新前就能知道改了什麼。</li>
-            <li>提示文字比較長的語言（例如日文）會把連結排到第二行，不會擠在一起。</li>
+            <li><span class="release-kind kind-new">新功能</span><p>popup 出現「有新版本」提示時，除了「如何更新」，也多了「看更新內容」連結，會直接開啟這一頁的新版那一段，更新前就能知道改了什麼。</p></li>
+            <li><span class="release-kind kind-improved">改善</span><p>提示文字比較長的語言（例如日文）會把連結排到第二行，不會擠在一起。</p></li>
             </ul>
           </div>
         </article>
@@ -174,8 +197,8 @@
           <div class="release-body">
             <h3>更新紀錄頁</h3>
             <ul>
-            <li>官網新增這個更新紀錄頁，繁中、簡中、英文、日文都有。</li>
-            <li>更新後 popup 出現的「看更新內容」連結，現在會開啟這一頁，並直接跳到你剛更新的版本。擴充功能介面是哪個語言，就開哪個語言的頁面。原本這個連結開的是 GitHub 上的提交紀錄，一般使用者不容易看懂。</li>
+            <li><span class="release-kind kind-new">新功能</span><p>官網新增這個更新紀錄頁，繁中、簡中、英文、日文都有。</p></li>
+            <li><span class="release-kind kind-improved">改善</span><p>更新後 popup 出現的「看更新內容」連結，現在會開啟這一頁，並直接跳到你剛更新的版本。擴充功能介面是哪個語言，就開哪個語言的頁面。原本這個連結開的是 GitHub 上的提交紀錄，一般使用者不容易看懂。</p></li>
             </ul>
           </div>
         </article>
@@ -187,8 +210,8 @@
           <div class="release-body">
             <h3>用詞跟上新版 popup</h3>
             <ul>
-            <li>popup 的用量提示原本寫「點右上角 ⟳」，改成「點右上角的循環箭頭圖示」，跟新版 popup 的圖示對得上。</li>
-            <li>新手教學、README 與官網的說明，都改成描述新版的 popup 與設定頁。</li>
+            <li><span class="release-kind kind-improved">改善</span><p>popup 的用量提示原本寫「點右上角 ⟳」，改成「點右上角的循環箭頭圖示」，跟新版 popup 的圖示對得上。</p></li>
+            <li><span class="release-kind kind-improved">改善</span><p>新手教學、README 與官網的說明，都改成描述新版的 popup 與設定頁。</p></li>
             </ul>
           </div>
         </article>
@@ -200,11 +223,11 @@
           <div class="release-body">
             <h3>popup 改版</h3>
             <ul>
-            <li>popup 換成和設定頁一致的配色與版面，區塊之間用細線分隔。</li>
-            <li>右上角的重新整理、設定與移除按鈕，從 ⟳、⚙、× 符號改成線條圖示。</li>
-            <li>佇列標題加上圖示，訊息數量從「(n)」改成小標籤。</li>
-            <li>每則訊息的狀態改用柔和色塊的標籤，百分比等數字改用等寬字型，比較好對齊。</li>
-            <li>用量卡片的狀態說明移到卡片底部的狀態欄。</li>
+            <li><span class="release-kind kind-improved">改善</span><p>popup 換成和設定頁一致的配色與版面，區塊之間用細線分隔。</p></li>
+            <li><span class="release-kind kind-improved">改善</span><p>右上角的重新整理、設定與移除按鈕，從 ⟳、⚙、× 符號改成線條圖示。</p></li>
+            <li><span class="release-kind kind-improved">改善</span><p>佇列標題加上圖示，訊息數量從「(n)」改成小標籤。</p></li>
+            <li><span class="release-kind kind-improved">改善</span><p>每則訊息的狀態改用柔和色塊的標籤，百分比等數字改用等寬字型，比較好對齊。</p></li>
+            <li><span class="release-kind kind-improved">改善</span><p>用量卡片的狀態說明移到卡片底部的狀態欄。</p></li>
             </ul>
           </div>
         </article>
@@ -216,10 +239,10 @@
           <div class="release-body">
             <h3>設定頁改版</h3>
             <ul>
-            <li>設定頁左側新增區塊導覽，捲動時會標出目前所在的區塊。視窗寬度在 860px 以下時，導覽改成頁面上方的橫列。</li>
-            <li>設定分成六個區塊：送出、通知、自動重設、資料、除錯，以及含版本更新的「關於」。</li>
-            <li>勾選框改成切換開關，各項設定的控制項靠右對齊，提醒與狀態訊息的樣式也重新設計。</li>
-            <li>原本的設定值都會保留，更新後不必重新設定。</li>
+            <li><span class="release-kind kind-new">新功能</span><p>設定頁左側新增區塊導覽，捲動時會標出目前所在的區塊。視窗寬度在 860px 以下時，導覽改成頁面上方的橫列。</p></li>
+            <li><span class="release-kind kind-improved">改善</span><p>設定分成六個區塊：送出、通知、自動重設、資料、除錯，以及含版本更新的「關於」。</p></li>
+            <li><span class="release-kind kind-improved">改善</span><p>勾選框改成切換開關，各項設定的控制項靠右對齊，提醒與狀態訊息的樣式也重新設計。</p></li>
+            <li><span class="release-kind kind-improved">改善</span><p>原本的設定值都會保留，更新後不必重新設定。</p></li>
             </ul>
           </div>
         </article>
@@ -231,9 +254,8 @@
           <div class="release-body">
             <h3>上架 Chrome 線上應用程式商店</h3>
             <ul>
-            <li>Gemini Queue 開始在 Chrome 線上應用程式商店提供。從商店安裝後，新版本會自動更新。</li>
-            <li>官網與說明文件裡的安裝連結都改成商店頁面。</li>
-            <li>擴充功能本身的功能沒有變動。</li>
+            <li><span class="release-kind kind-new">新功能</span><p>Gemini Queue 開始在 Chrome 線上應用程式商店提供，擴充功能本身的功能沒有變動。從商店安裝後，新版本會自動更新。</p></li>
+            <li><span class="release-kind kind-improved">改善</span><p>官網與說明文件裡的安裝連結都改成商店頁面。</p></li>
             </ul>
           </div>
         </article>
@@ -245,8 +267,8 @@
           <div class="release-body">
             <h3>新圖示</h3>
             <ul>
-            <li>換上新圖示：藍色底上一個白色播放箭頭，旁邊三條漸淡的橫條代表排隊中的訊息。</li>
-            <li>16px 與 32px 的小尺寸圖示逐一對齊像素，放在工具列上比較清楚。</li>
+            <li><span class="release-kind kind-improved">改善</span><p>換上新圖示：藍色底上一個白色播放箭頭，旁邊三條漸淡的橫條代表排隊中的訊息。</p></li>
+            <li><span class="release-kind kind-improved">改善</span><p>16px 與 32px 的小尺寸圖示逐一對齊像素，放在工具列上比較清楚。</p></li>
             </ul>
           </div>
         </article>
@@ -258,9 +280,9 @@
           <div class="release-body">
             <h3>英文、日文、簡體中文介面</h3>
             <ul>
-            <li>介面新增 English、日本語、简体中文，依 Chrome 的介面語言自動切換。其他語言會顯示英文。</li>
-            <li>可以辨識以日文或簡體中文顯示的 Gemini 頁面，包括送出、停止與移除附件按鈕、用量上限提示、<code>/usage</code> 頁面的用量卡片，以及各種重置時間的寫法。</li>
-            <li>Gemini 的顯示語言跟著 Google 帳號設定走，跟 Chrome 的語言無關，所以就算擴充功能是中文介面，Gemini 是日文也一樣能用。</li>
+            <li><span class="release-kind kind-new">新功能</span><p>介面新增 English、日本語、简体中文，依 Chrome 的介面語言自動切換。其他語言會顯示英文。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>可以辨識以日文或簡體中文顯示的 Gemini 頁面，包括送出、停止與移除附件按鈕、用量上限提示、<code>/usage</code> 頁面的用量卡片，以及各種重置時間的寫法。</p></li>
+            <li><span class="release-kind kind-improved">改善</span><p>Gemini 的顯示語言跟著 Google 帳號設定走，跟 Chrome 的語言無關，所以就算擴充功能是中文介面，Gemini 是日文也一樣能用。</p></li>
             </ul>
           </div>
         </article>
@@ -272,7 +294,7 @@
           <div class="release-body">
             <h3>連到新官網</h3>
             <ul>
-            <li>設定頁的新手教學連結，以及新版本通知的「如何更新」，都改成開啟新的官網。</li>
+            <li><span class="release-kind kind-improved">改善</span><p>設定頁的新手教學連結，以及新版本通知的「如何更新」，都改成開啟新的官網。</p></li>
             </ul>
           </div>
         </article>
@@ -284,13 +306,13 @@
           <div class="release-body">
             <h3>首次發布</h3>
             <ul>
-            <li>從姊妹專案 Claude Queue 改編，支援 gemini.google.com。</li>
-            <li>5 小時或每週額度用完時照常按送出，訊息和本機附件（圖片、PDF）會存進本機佇列，確定存好才清空輸入框。</li>
-            <li>popup 顯示 5 小時與每週兩條用量進度，資料讀自 <code>gemini.google.com/usage</code>。</li>
-            <li>額度重置後發出桌面通知，點一下就開回原本的對話，填回文字和附件，由你按下送出；也可以在設定頁開啟倒數自動送出。</li>
-            <li>支援多個 Google 帳號（<code>/u/0</code>、<code>/u/1</code>…）與 Gems 的對話。</li>
-            <li>選用的自動重設：5 小時工作階段歸零後，自動在專用對話送一則短訊息，讓下一個 5 小時馬上開始計時。</li>
-            <li>有新版本時會通知你。介面目前只有繁體中文。</li>
+            <li><span class="release-kind kind-new">新功能</span><p>從姊妹專案 Claude Queue 改編，支援 gemini.google.com。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>5 小時或每週額度用完時照常按送出，訊息和本機附件（圖片、PDF）會存進本機佇列，確定存好才清空輸入框。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>popup 顯示 5 小時與每週兩條用量進度，資料讀自 <code>gemini.google.com/usage</code>。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>額度重置後發出桌面通知，點一下就開回原本的對話，填回文字和附件，由你按下送出；也可以在設定頁開啟倒數自動送出。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>支援多個 Google 帳號（<code>/u/0</code>、<code>/u/1</code>…）與 Gems 的對話。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>選用的自動重設：5 小時工作階段歸零後，自動在專用對話送一則短訊息，讓下一個 5 小時馬上開始計時。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>有新版本時會通知你。介面目前只有繁體中文。</p></li>
             </ul>
           </div>
         </article>

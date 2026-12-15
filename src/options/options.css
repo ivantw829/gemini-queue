@@ -64,6 +64,7 @@ label.row { cursor: pointer; }
 
 .block { padding: 14px 18px; }
 .block > p { margin: 0; }
+.block > p + table { margin-top: 12px; }
 
 /* ───────────── 控制項 ───────────── */
 /* 切換開關：仍是同一個 checkbox，鍵盤與 label 點擊行為不變 */
@@ -150,6 +151,25 @@ a { color: var(--link); text-underline-offset: 3px; }
 .saved.show { opacity: .94; }
 
 /* ───────────── 窄螢幕：導覽收成頂端橫列 ───────────── */
+/* ───────────── 用量統計 ───────────── */
+table.stats { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.stats[hidden] { display: none; }
+table.stats th, table.stats td { text-align: left; padding: 7px 18px 7px 0; font-variant-numeric: tabular-nums; }
+table.stats th:nth-child(1) { width: 36%; }
+table.stats th:nth-child(2) { width: 30%; }
+table.stats th { font-weight: 600; font-size: 12.5px; color: var(--muted); border-bottom: 1px solid var(--border); }
+table.stats td { font-family: var(--font-mono); font-size: 12.5px; }
+table.stats tr + tr td { border-top: 1px solid var(--border); }
+.peak { display: flex; align-items: center; gap: 10px; }
+.peak .num { min-width: 4ch; }
+.meter { flex: 0 1 120px; height: 6px; border-radius: 3px; background: var(--track); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--accent); }
+tr.hit .meter i { background: var(--err); }
+tr.hit .peak .num { color: var(--err); font-weight: 600; }
+.stats-title { font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 8px; }
+#weeklySummary[hidden] { display: none; }
+.stats-tag { font-family: var(--font-sans); font-size: 11px; color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 0 5px; margin-left: 4px; white-space: nowrap; }
+
 @media (max-width: 860px) {
   html { scroll-padding-top: 64px; }
   .wrap { padding: 24px 16px 64px; }

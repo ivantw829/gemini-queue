@@ -18,7 +18,9 @@
         <nav class="side" id="sideNav">
           <a href="#send"><i class="ico ico-send" aria-hidden="true"></i><span data-i18n="optSectionSend"></span></a>
           <a href="#notify"><i class="ico ico-bell" aria-hidden="true"></i><span data-i18n="optSectionNotify"></span></a>
+          <a href="#display"><i class="ico ico-eye" aria-hidden="true"></i><span data-i18n="optSectionDisplay"></span></a>
           <a href="#auto-reset"><i class="ico ico-alarm" aria-hidden="true"></i><span data-i18n="optSectionAutoReset"></span></a>
+          <a href="#stats"><i class="ico ico-chart" aria-hidden="true"></i><span data-i18n="optSectionStats"></span></a>
           <a href="#data"><i class="ico ico-database" aria-hidden="true"></i><span data-i18n="optSectionData"></span></a>
           <a href="#debug"><i class="ico ico-bug" aria-hidden="true"></i><span data-i18n="optSectionDebug"></span></a>
           <a href="#about"><i class="ico ico-info" aria-hidden="true"></i><span data-i18n="optSectionAbout"></span></a>
@@ -48,10 +50,29 @@
 
               <label class="row">
                 <span class="row-text">
-                  <strong data-i18n="optPollMinutes"></strong>
-                  <span class="desc" data-i18n="optPollMinutesDesc"></span>
+                  <strong data-i18n="optRestoreModel"></strong>
+                  <span class="desc" data-i18n="optRestoreModelDesc"></span>
                 </span>
-                <span class="row-ctl"><input type="number" id="pollMinutes" min="1" max="30" step="1" /></span>
+                <span class="row-ctl"><input type="checkbox" role="switch" id="restoreModel" /></span>
+              </label>
+
+              <label class="row">
+                <span class="row-text">
+                  <strong data-i18n="optStaleDays"></strong>
+                  <span class="desc" data-i18n="optStaleDaysDesc"></span>
+                </span>
+                <span class="row-ctl">
+                  <input type="number" id="staleDays" min="0" max="30" step="1" />
+                  <span class="unit" data-i18n="optDays"></span>
+                </span>
+              </label>
+
+              <label class="row">
+                <span class="row-text">
+                  <strong data-i18n="optSentHistory"></strong>
+                  <span class="desc" data-i18n="optSentHistoryDesc"></span>
+                </span>
+                <span class="row-ctl"><input type="checkbox" role="switch" id="sentHistory" /></span>
               </label>
             </div>
           </section>
@@ -66,6 +87,63 @@
                   <span class="desc" data-i18n="optNotificationsDesc"></span>
                 </span>
                 <span class="row-ctl"><input type="checkbox" role="switch" id="notifications" /></span>
+              </label>
+
+              <label class="row">
+                <span class="row-text">
+                  <strong data-i18n="optNotifySent"></strong>
+                  <span class="desc" data-i18n="optNotifySentDesc"></span>
+                </span>
+                <span class="row-ctl"><input type="checkbox" role="switch" id="notifySent" /></span>
+              </label>
+
+              <!-- 開關放在 DOM 最前面，點標題文字才會切換它；畫面上用 order 排到最右 -->
+              <label class="row">
+                <span class="row-text">
+                  <strong data-i18n="optUsageWarn"></strong>
+                  <span class="desc" data-i18n="optUsageWarnDesc"></span>
+                </span>
+                <span class="row-ctl">
+                  <input type="checkbox" role="switch" id="usageWarn" />
+                  <input type="text" id="usageWarnLevels" class="mono short" inputmode="numeric" maxlength="12" size="8" />
+                  <span class="unit">%</span>
+                </span>
+              </label>
+            </div>
+          </section>
+
+          <!-- 顯示 -->
+          <section id="display">
+            <h2 data-i18n="optSectionDisplay"></h2>
+            <div class="group">
+              <label class="row">
+                <span class="row-text">
+                  <strong data-i18n="optUsageTag"></strong>
+                  <span class="desc" data-i18n="optUsageTagDesc"></span>
+                </span>
+                <span class="row-ctl"><input type="checkbox" role="switch" id="usageTag" /></span>
+              </label>
+
+              <label class="row">
+                <span class="row-text">
+                  <strong data-i18n="optBadgeMode"></strong>
+                  <span class="desc" data-i18n="optBadgeModeDesc"></span>
+                </span>
+                <span class="row-ctl">
+                  <select id="badgeMode">
+                    <option value="off" data-i18n="optBadgeOff"></option>
+                    <option value="percent" data-i18n="optBadgePercent"></option>
+                    <option value="countdown" data-i18n="optBadgeCountdown"></option>
+                  </select>
+                </span>
+              </label>
+
+              <label class="row">
+                <span class="row-text">
+                  <strong data-i18n="optPollMinutes"></strong>
+                  <span class="desc" data-i18n="optPollMinutesDesc"></span>
+                </span>
+                <span class="row-ctl"><input type="number" id="pollMinutes" min="1" max="30" step="1" /></span>
               </label>
             </div>
           </section>
@@ -122,7 +200,66 @@
                 </span>
               </label>
 
+              <label class="row">
+                <span class="row-text">
+                  <strong data-i18n="optAutoResetWindow"></strong>
+                  <span class="desc" data-i18n="optAutoResetWindowDesc"></span>
+                </span>
+                <span class="row-ctl">
+                  <input type="checkbox" role="switch" id="autoResetWindow" />
+                  <input type="time" id="autoResetFrom" />
+                  <span class="unit">–</span>
+                  <input type="time" id="autoResetTo" />
+                </span>
+              </label>
+
+              <label class="row">
+                <span class="row-text">
+                  <strong data-i18n="optAutoResetWeeklyMax"></strong>
+                  <span class="desc" data-i18n="optAutoResetWeeklyMaxDesc"></span>
+                </span>
+                <span class="row-ctl">
+                  <input type="number" id="autoResetWeeklyMax" min="0" max="99" step="1" />
+                  <span class="unit">%</span>
+                </span>
+              </label>
+
               <p class="status" id="keepaliveLastCheck"></p>
+            </div>
+          </section>
+
+          <!-- 用量統計 -->
+          <section id="stats">
+            <h2 data-i18n="optSectionStats"></h2>
+            <p class="section-desc" data-i18n="optStatsDesc"></p>
+            <div class="group">
+              <div class="block">
+                <p id="statsSummary"></p>
+                <table id="statsTable" class="stats" hidden>
+                  <thead>
+                    <tr>
+                      <th data-i18n="optStatsColEnd"></th>
+                      <th data-i18n="optStatsColPeak"></th>
+                      <th data-i18n="optStatsColHit"></th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="block">
+                <p class="stats-title" data-i18n="optStatsWeeklyTitle"></p>
+                <p id="weeklySummary"></p>
+                <table id="weeklyTable" class="stats" hidden>
+                  <thead>
+                    <tr>
+                      <th data-i18n="optStatsWeeklyColEnd"></th>
+                      <th data-i18n="optStatsColPeak"></th>
+                      <th data-i18n="optStatsColHit"></th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
             </div>
           </section>
 
@@ -130,6 +267,14 @@
           <section id="data">
             <h2 data-i18n="optSectionData"></h2>
             <div class="group">
+              <div class="row">
+                <span class="row-text"><span class="desc" data-i18n="optBackupDesc"></span></span>
+                <span class="row-ctl">
+                  <button id="exportData" class="primary" data-i18n="btnExport"></button>
+                  <button id="importData" data-i18n="btnImport"></button>
+                  <input type="file" id="importFile" accept="application/json,.json" hidden />
+                </span>
+              </div>
               <div class="row">
                 <span class="row-text"><span class="desc" data-i18n="optClearAllDesc"></span></span>
                 <span class="row-ctl"><button id="clearAll" class="danger" data-i18n="btnClearAll"></button></span>
@@ -187,6 +332,8 @@
                 <dd id="version" class="mono"></dd>
                 <dt data-i18n="optGuide"></dt>
                 <dd><a id="guideLink" target="_blank" rel="noopener noreferrer"></a></dd>
+                <dt data-i18n="optChangelog"></dt>
+                <dd><a id="changelogLink" target="_blank" rel="noopener noreferrer"></a></dd>
                 <dt data-i18n="optGithub"></dt>
                 <dd><a href="https://github.com/ivantw829/gemini-queue" target="_blank" rel="noopener noreferrer">github.com/ivantw829/gemini-queue</a></dd>
                 <dt data-i18n="optDeveloper"></dt>
@@ -216,6 +363,7 @@
     <script src="../shared/i18n.js"></script>
     <script src="../shared/settings.js"></script>
     <script src="../shared/logger.js"></script>
+    <script src="../shared/session.js"></script>
     <script src="../shared/version.js"></script>
     <script src="options.js"></script>
   </body>

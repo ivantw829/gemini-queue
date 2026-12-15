@@ -56,27 +56,72 @@
     <section>
       <h2><i class="ico ico-queue" aria-hidden="true"></i><span data-i18n="queueTitle"></span> <span id="queueCount" class="count"></span></h2>
       <div id="autoSendWarning" class="warn-box small" hidden data-i18n="popupAutoSendOn"></div>
+      <details id="scheduleBox" class="schedule">
+        <summary><i class="ico ico-alarm" aria-hidden="true"></i><span data-i18n="scheduleTitle"></span><i class="ico ico-down chev" aria-hidden="true"></i></summary>
+        <p class="muted small" data-i18n="scheduleDesc"></p>
+        <div class="schedule-row">
+          <input type="datetime-local" id="scheduleAt" />
+          <button id="scheduleBtn" class="primary" data-i18n="btnSchedule"></button>
+        </div>
+        <div id="scheduleNote" class="small" hidden></div>
+      </details>
+      <div id="bulkBar" class="bulk-bar" hidden>
+        <button id="bulkRetry" data-bulk="retryFailed" hidden></button>
+        <button id="bulkDeleteFailed" class="danger" data-bulk="deleteFailed" hidden></button>
+        <button id="bulkClear" class="danger" data-bulk="clear" hidden></button>
+      </div>
+      <div id="bulkNote" class="muted small" hidden></div>
       <ul id="queueList"></ul>
       <p id="queueEmpty" class="muted empty" data-i18n="queueEmpty"></p>
     </section>
+
+    <section id="sentSection" hidden>
+      <details id="sentDetails">
+        <summary><i class="ico ico-send" aria-hidden="true"></i><span data-i18n="sentTitle"></span> <span id="sentCount" class="count"></span><i class="ico ico-down chev" aria-hidden="true"></i></summary>
+        <ul id="sentList"></ul>
+        <button id="sentClear" class="danger" data-i18n="btnSentClear"></button>
+      </details>
+    </section>
+
+    <template id="sentTpl">
+      <li class="item sent">
+        <div class="item-head">
+          <a class="conv" target="_blank" rel="noopener"></a>
+          <span class="time muted small"></span>
+        </div>
+        <div class="text"></div>
+        <div class="note small" hidden data-i18n="sentTruncated"></div>
+        <div class="actions">
+          <button class="btn-copy" data-i18n="btnCopyText"></button>
+          <button class="btn-requeue" data-i18n="btnRequeue"></button>
+        </div>
+      </li>
+    </template>
 
     <template id="itemTpl">
       <li class="item">
         <div class="item-head">
           <span class="badge"></span>
           <a class="conv" target="_blank" rel="noopener"></a>
+          <span class="model muted small" hidden></span>
           <span class="time muted small"></span>
+          <span class="move">
+            <button class="btn-up mini" data-i18n-title="btnMoveUp" aria-label="up"><i class="ico ico-up" aria-hidden="true"></i></button>
+            <button class="btn-down mini" data-i18n-title="btnMoveDown" aria-label="down"><i class="ico ico-down" aria-hidden="true"></i></button>
+          </span>
         </div>
         <div class="text"></div>
         <div class="files small" hidden></div>
         <textarea class="editor" rows="5" hidden></textarea>
         <div class="meta small"></div>
+        <div class="note small" hidden></div>
         <div class="error small" hidden></div>
         <div class="actions">
           <button class="btn-edit" data-i18n="btnEdit"></button>
           <button class="btn-save primary" data-i18n="btnSave" hidden></button>
           <button class="btn-cancel-edit" data-i18n="btnCancel" hidden></button>
           <button class="btn-try" data-i18n="btnTryNow"></button>
+          <button class="btn-manual" hidden></button>
           <button class="btn-delete danger" data-i18n="btnDelete"></button>
         </div>
       </li>

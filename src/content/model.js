@@ -298,5 +298,19 @@
     return { ok: true, changed };
   }
 
-  GQ.model = { ensure, label, MODELS, EFFORTS };
+  /**
+   * 目前選單按鈕顯示的模型：'auto' / 'hydrogen' / 'neon' / 'carbon'；讀不到或是其他模型時回傳 null。
+   * 只記模型，不記思考程度：按鈕上不一定顯示思考程度，而且它是翻譯過的文字，無法可靠地對應回等級。
+   * 先比對具名模型，最後才比對「自動」（避免 aria-label 裡的其他字被誤判）。
+   */
+  function current() {
+    const text = label();
+    if (!text) return null;
+    for (const key of ['hydrogen', 'neon', 'carbon', 'auto']) {
+      if (MODELS[key].labelRe.test(text)) return key;
+    }
+    return null;
+  }
+
+  GQ.model = { ensure, label, current, MODELS, EFFORTS };
 })(globalThis);

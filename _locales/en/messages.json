@@ -357,7 +357,7 @@
     "message": "Data"
   },
   "optClearAllDesc": {
-    "message": "Delete all queued messages, usage cache, logs, and settings, and cancel all scheduled tasks."
+    "message": "Delete all queued messages, usage cache and history, sent messages, logs, and settings, and cancel all scheduled tasks. Export a backup first if you need one."
   },
   "btnClearAll": {
     "message": "Clear all data"
@@ -444,7 +444,7 @@
     "message": "When Gemini's 5-hour compute cycle resets, this option confirms the reset via /usage and sends a short message in a dedicated conversation (default: 4 Hydrogen / Low), so the next session's countdown starts right away."
   },
   "optAutoResetWarning": {
-    "message": "⚠ Note: Chrome must stay open, the computer must not sleep (on macOS run caffeinate -i in Terminal, or prevent sleep in Battery / Energy settings), and you must stay signed in to gemini.google.com. When sending, it will open or switch to the dedicated conversation and bring the Chrome window to the front (even during the day). Each send uses a small amount of quota. Nothing is sent when the weekly limit is full. After 3 consecutive failures it pauses until you use Gemini again or turn this setting back on."
+    "message": "⚠ Note: Chrome must stay open, the computer must not sleep (on macOS run caffeinate -i in Terminal, or prevent sleep in Battery / Energy settings), and you must stay signed in to gemini.google.com. When sending, it will open or switch to the dedicated conversation and bring the Chrome window to the front (during the day too, unless you limit it to certain hours below). Each send uses a small amount of quota. Nothing is sent when the weekly limit is full. After 3 consecutive failures it pauses until you use Gemini again or turn this setting back on."
   },
   "optAutoResetConfirm": {
     "message": "Turn on \"Auto reset\"?\n\nEach time a 5-hour session ends, a message will be sent automatically in a dedicated conversation and the Chrome window will be brought to the front."
@@ -763,5 +763,251 @@
   },
   "metaAfterReply": {
     "message": "Sent automatically when the reply in its tab ends"
+  },
+  "optSectionDisplay": {
+    "message": "Display"
+  },
+  "optChangelog": {
+    "message": "Changelog"
+  },
+  "optChangelogLink": {
+    "message": "What changed in each version"
+  },
+  "optBadgeMode": {
+    "message": "Toolbar badge when the queue is empty"
+  },
+  "optBadgeModeDesc": {
+    "message": "While messages are queued, the badge always shows how many."
+  },
+  "optBadgeOff": {
+    "message": "Nothing"
+  },
+  "optBadgePercent": {
+    "message": "Session usage (%)"
+  },
+  "optBadgeCountdown": {
+    "message": "Time until the session resets"
+  },
+  "optUsageWarn": {
+    "message": "Warn me before usage runs out"
+  },
+  "optUsageWarnDesc": {
+    "message": "Sends one notification when session or weekly usage passes each threshold. Up to three thresholds, separated by commas. Needs desktop notifications to be on."
+  },
+  "notifyUsageWarnTitle": {
+    "message": "Gemini usage at {pct}%"
+  },
+  "notifyUsageWarnSession": {
+    "message": "The 5-hour session is {pct}% used. It resets at {time}."
+  },
+  "notifyUsageWarnWeekly": {
+    "message": "Weekly usage is {pct}% used. It resets at {time}."
+  },
+  "optNotifySent": {
+    "message": "Notify me after messages are sent automatically"
+  },
+  "optNotifySentDesc": {
+    "message": "Without this, you are only notified when an automatic send fails. Needs desktop notifications to be on."
+  },
+  "notifySentTitle": {
+    "message": "Queued messages sent"
+  },
+  "notifySentBody": {
+    "message": "{count} message(s) were sent automatically. Click to open the conversation."
+  },
+  "btnMoveUp": {
+    "message": "Move up (sent earlier)"
+  },
+  "btnMoveDown": {
+    "message": "Move down (sent later)"
+  },
+  "btnBulkRetry": {
+    "message": "Retry failed ({count})"
+  },
+  "btnBulkDeleteFailed": {
+    "message": "Remove failed ({count})"
+  },
+  "btnBulkClear": {
+    "message": "Clear queue ({count})"
+  },
+  "bulkRetrySkipped": {
+    "message": "{count} message(s) may already have been sent and were skipped. Check the conversation, then use Try now on each one."
+  },
+  "btnManualOn": {
+    "message": "Ask me first"
+  },
+  "btnManualOnTitle": {
+    "message": "Do not send this one automatically. It waits until you press Try now and confirm."
+  },
+  "btnManualOff": {
+    "message": "Send automatically"
+  },
+  "btnManualOffTitle": {
+    "message": "Send this one automatically after the reset, like the others."
+  },
+  "metaManualOnly": {
+    "message": "Will not be sent automatically. Press Try now when you want to send it."
+  },
+  "optStaleDays": {
+    "message": "Stop auto-sending messages left unsent for"
+  },
+  "optStaleDaysDesc": {
+    "message": "If a message is still unsent this many days after its limit reset (for example the computer was off), it is no longer sent automatically. You send it yourself with Try now. 0 turns this off. Only matters while auto-send is on."
+  },
+  "optDays": {
+    "message": "days"
+  },
+  "metaStale": {
+    "message": "Left unsent for more than {days} day(s), so it will not be sent automatically. Press Try now to send it."
+  },
+  "optAutoResetWindow": {
+    "message": "Only during these hours"
+  },
+  "optAutoResetWindowDesc": {
+    "message": "Outside these hours nothing is sent. If a session ends outside them, the message goes out when the hours begin, so your first session of the day starts then. Uses this computer's clock; the end may be earlier than the start to cross midnight."
+  },
+  "optAutoResetWeeklyMax": {
+    "message": "Pause when weekly usage reaches"
+  },
+  "optAutoResetWeeklyMaxDesc": {
+    "message": "Each auto-reset message uses a little of the weekly limit. Above this percentage nothing is sent until the weekly limit resets. 0 means no limit."
+  },
+  "popupKeepaliveWeeklyThreshold": {
+    "message": "Auto reset: paused, weekly usage is at {pct}% or more"
+  },
+  "popupKeepaliveOutsideWindow": {
+    "message": "Auto reset: on · outside the set hours, sends around {time}"
+  },
+  "kaResultWeeklyThreshold": {
+    "message": "Weekly usage above the set percentage; not sending"
+  },
+  "kaResultOutsideWindow": {
+    "message": "Outside the set hours; not sending"
+  },
+  "optRestoreModel": {
+    "message": "Remember the model of queued messages"
+  },
+  "optRestoreModelDesc": {
+    "message": "Before a queued message is sent, the conversation is switched back to the model (Auto, 4 Hydrogen, 4 Neon or 4 Carbon) that was selected when you queued it. Not done on the new-chat page, where switching would change your default model. If switching fails, the message is sent with the current model."
+  },
+  "toastModelNewChat": {
+    "message": "This message was queued with {model}. The model is not switched on a new chat; change it yourself before sending if you want."
+  },
+  "toastModelFailed": {
+    "message": "Could not switch back to {model}. Check the model before sending."
+  },
+  "popupModelTitle": {
+    "message": "Queued with {model}"
+  },
+  "optBackupDesc": {
+    "message": "Save your settings and the text of queued messages to a file on this computer, or load them back. Attachments are not included. Imported messages come in as drafts and are never sent automatically; auto-send and auto reset keep their current setting."
+  },
+  "btnExport": {
+    "message": "Export backup"
+  },
+  "btnImport": {
+    "message": "Import backup"
+  },
+  "optExported": {
+    "message": "Exported ({count} message(s))"
+  },
+  "optImported": {
+    "message": "Import finished. {items} message(s) were added to the queue as drafts."
+  },
+  "optImportFailed": {
+    "message": "This file is not a Gemini Queue backup."
+  },
+  "optSectionStats": {
+    "message": "Usage history"
+  },
+  "optStatsDesc": {
+    "message": "Highest usage seen in each 5-hour session and each week, and when the limit was reached. Recorded on this computer while a gemini.google.com tab is open, with one more check 10 minutes before the weekly reset; numbers only, about two weeks of sessions and 12 weeks of weekly usage are kept."
+  },
+  "optStatsSummary": {
+    "message": "Last 7 days: {sessions} session(s), limit reached {hits} time(s), average peak {avg}%."
+  },
+  "optStatsNone": {
+    "message": "Nothing recorded yet."
+  },
+  "optStatsColEnd": {
+    "message": "Session ended"
+  },
+  "optStatsColPeak": {
+    "message": "Peak usage"
+  },
+  "optStatsColHit": {
+    "message": "Limit reached at"
+  },
+  "optStatsWeeklyTitle": {
+    "message": "Weekly usage"
+  },
+  "optStatsWeeklyNone": {
+    "message": "No weekly records yet."
+  },
+  "optStatsWeeklyColEnd": {
+    "message": "Week resets"
+  },
+  "optStatsWeeklyCurrent": {
+    "message": "this week"
+  },
+  "optUsageTag": {
+    "message": "Show usage on the gemini.google.com page"
+  },
+  "optUsageTagDesc": {
+    "message": "A small label in the bottom-right corner with session usage, time until reset and the number of queued messages. It cannot be clicked and never covers a button."
+  },
+  "usageTagReset": {
+    "message": "resets in {time}"
+  },
+  "usageTagQueue": {
+    "message": "{count} queued"
+  },
+  "optSentHistory": {
+    "message": "Keep the text of sent messages"
+  },
+  "optSentHistoryDesc": {
+    "message": "Keeps the text of the last 50 queued messages that were sent, on this computer only, so you can copy them or queue them again from the popup. Off by default: sent messages are deleted. Turning it off deletes what was kept."
+  },
+  "sentTitle": {
+    "message": "Sent"
+  },
+  "btnSentClear": {
+    "message": "Clear sent history"
+  },
+  "btnRequeue": {
+    "message": "Queue again"
+  },
+  "sentTruncated": {
+    "message": "Only the first part of this long message was kept."
+  },
+  "scheduleTitle": {
+    "message": "Send at a set time"
+  },
+  "scheduleDesc": {
+    "message": "Type your message in the gemini.google.com tab you are looking at, then pick a time here. The message is moved into the queue. At that time usage is checked as usual: with auto-send on it is sent, otherwise you get a notification."
+  },
+  "btnSchedule": {
+    "message": "Schedule"
+  },
+  "scheduleBadTime": {
+    "message": "Pick a time in the future, within 30 days."
+  },
+  "scheduleNoTab": {
+    "message": "Switch to a gemini.google.com tab first, type the message there, then open this popup again."
+  },
+  "scheduleNotReady": {
+    "message": "The gemini.google.com tab is not ready. Reload it and try again."
+  },
+  "scheduleEmpty": {
+    "message": "The message box is empty. Type the message first."
+  },
+  "scheduleDone": {
+    "message": "Scheduled for {time}."
+  },
+  "toastScheduled": {
+    "message": "Message scheduled for {time} and moved to the queue"
+  },
+  "metaScheduledAt": {
+    "message": "Scheduled for {time} ({countdown} left)"
   }
 }

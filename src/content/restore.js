@@ -328,6 +328,7 @@
     }
 
     if (item.keepalive) await switchKeepaliveModel();
+    else await restoreItemModel(c);
 
     // 把附件加回去並等上傳完成（倒數要在這之後才開始）
     if ((item.attachments || []).length) {
@@ -508,7 +509,9 @@
         id: item.id,
         token: c.token,
         confidence: r.confidence,
-        edited: !GQ.text.sameText(textNow, item.text)
+        edited: !GQ.text.sameText(textNow, item.text),
+        // 自動送出成功的通知（選用）；生成中排隊是你看著送出的，不通知
+        auto: c.mode === 'auto' && !item.afterReply
       });
       c.token = null;
       log.info('queued message sent', { id: item.id, confidence: r.confidence });
@@ -723,6 +726,27 @@
     }
     log.info('keepalive model', { ok: res.ok, changed: res.changed, reason: res.reason || null });
     await bg(MSG.KEEPALIVE_MODEL_RESULT, { ok: res.ok, reason: res.reason || null, model: GQ.model.label() });
+  }
+
+  /**
+   * 一般項目：切回排隊當下選的模型（只記模型，不記思考程度）。
+   * 新對話頁不切換（在那裡切換會改到帳號的預設模型），只在模型不同時提醒。
+   * 切換失敗不中止：手動模式提醒使用者自己檢查，自動模式照樣用目前的模型送出（和自動重設一致）。
+   */
+  async function restoreItemModel(c) {
+    const { item } = c;
+    if (!item.model || !GQ.model.MODELS[item.model] || !GQ.settings.get().restoreModel) return;
+    const name = item.model === 'auto' ? t('optModelAuto') : GQ.model.MODELS[item.model].name;
+    const now = GQ.model.current();
+    if (now === item.model) return;
+    if (GQ.text.isNewChatUrl(location.href)) {
+      log.info('item model', { ok: false, reason: 'new-chat' });
+      if (now && c.mode !== 'auto') GQ.ui.toast(t('toastModelNewChat', { model: name }), { kind: 'warn', duration: 8000 });
+      return;
+    }
+    const res = await GQ.model.ensure({ model: item.model, effort: 'none' });
+    log.info('item model', { ok: res.ok, changed: res.changed, reason: res.reason || null });
+    if (!res.ok && c.mode !== 'auto') GQ.ui.toast(t('toastModelFailed', { model: name }), { kind: 'warn', duration: 8000 });
   }
 
   /** 自動重設第一次在新對話送出 → 回報建立的對話網址，之後都送進這個專用對話 */

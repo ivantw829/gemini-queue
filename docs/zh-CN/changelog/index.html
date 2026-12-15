@@ -137,19 +137,42 @@
         </div>
 
         <div class="release-list">
-        <article class="release" id="v0.3.0">
+        <article class="release" id="v0.4.0">
           <div class="release-meta">
-            <a class="release-version" href="#v0.3.0">v0.3.0</a>
+            <a class="release-version" href="#v0.4.0">v0.4.0</a>
             <time datetime="2026-12-15">2026 年 12 月 15 日</time>
             <span class="release-latest">最新版本</span>
           </div>
           <div class="release-body">
+            <h3>定时发送、记住模型与用量提醒</h3>
+            <ul>
+            <li><span class="release-kind kind-new">新功能</span><p>定时发送：额度还有剩也能把打好的消息排到指定时间发送。在 Gemini 标签页打好消息后，点击工具栏图标展开“定时发送”选时间即可，最远 30 天内。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>记住模型：排队时选的是 4 Neon，发送前就会切回 4 Neon。新对话页不切换，避免改到你的默认模型。不需要的话，可以在设置页“发送”区关闭“记住排队时选的模型”。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>“通知”区新增两个选项：“用量快满时提醒我”会在会话或每周用量超过阈值（默认 80%、95%）时各通知一次；“自动发送成功后通知我”（默认关闭）会把十分钟内的多条合并成一条通知。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>设置页新增“显示”区：队列为空时，工具栏图标可以显示用量或距离重置的时间，也能在 Gemini 页面右下角显示一个用量小标签，不会挡住任何按钮。用量轮询频率也移到这里。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>整理队列：popup 可以用 ▲▼ 调整发送顺序，队列上方有“重试失败的”“清除失败的”“清空队列”。可能已经发送的失败消息不会被一起重试。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>开着“重置后自动发送”时，可以把个别消息设成“这条要我确认”；额度重置后放超过 3 天还没发送的消息（例如电脑关机好几天）也不会突然自动发送。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>自动重置可以限定时段（例如只在晚上），每周用量达到设定的百分比也会暂停，避免吃掉每周额度。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>设置页新增“用量统计”：最近每个会话与最近 12 周的最高用量、碰到上限的时间。只记数字，存在你的电脑里。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>可选的“保留已发送的消息”：最近 50 条发送的消息会留在 popup，可以复制或重新排队。默认关闭，关掉就删除。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>备份：设置页“数据”区可以把设置与队列文字导出成文件，再导入回来。导入的消息一律是草稿，不会自己发送。</p></li>
+            <li><span class="release-kind kind-improved">改进</span><p>香港中文的 Chrome 现在会显示繁体中文界面，不再退回英文。</p></li>
+            <li><span class="release-kind kind-improved">改进</span><p>设置页“关于”区块新增“更新日志”链接。</p></li>
+            </ul>
+          </div>
+        </article>
+        <article class="release" id="v0.3.0">
+          <div class="release-meta">
+            <a class="release-version" href="#v0.3.0">v0.3.0</a>
+            <time datetime="2026-12-15">2026 年 12 月 15 日</time>
+          </div>
+          <div class="release-body">
             <h3>Gemini 还在回复时也能先发送</h3>
             <ul>
-            <li>Gemini 回复到一半时，原本要等它回复完才能发送下一条。现在照常按 Enter 就好：消息会先排队，回复完后倒计时 3 秒自动发送；排了好几条时，会一条一条等回复完再发送，顺序不变。附件也会一起排队。</li>
-            <li>输入框上方会出现提示栏，显示还有几条在排队，可以按“取消下一条”或“全部清除”。倒计时时也可以按“取消自动发送”，改成自己决定要不要发送。</li>
-            <li>你正在输入框输入时不会抢着发送；切到别的对话会暂停，回到原对话才继续。回复完时刚好用量满了，排队的消息会自动改成等待额度重置。</li>
-            <li>popup 队列中，这类消息会标成“等回复”。不需要这个功能的话，可以在设置页“发送”区关闭“回复生成中也能发送（排队等回复完）”。</li>
+            <li><span class="release-kind kind-new">新功能</span><p>Gemini 回复到一半时，原本要等它回复完才能发送下一条。现在照常按 Enter 就好：消息会先排队，回复完后倒计时 3 秒自动发送；排了好几条时，会一条一条等回复完再发送，顺序不变。附件也会一起排队。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>输入框上方会出现提示栏，显示还有几条在排队，可以按“取消下一条”或“全部清除”。倒计时时也可以按“取消自动发送”，改成自己决定要不要发送。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>你正在输入框输入时不会抢着发送；切到别的对话会暂停，回到原对话才继续。回复完时刚好用量满了，排队的消息会自动改成等待额度重置。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>popup 队列中，这类消息会标成“等回复”。不需要这个功能的话，可以在设置页“发送”区关闭“回复生成中也能发送（排队等回复完）”。</p></li>
             </ul>
           </div>
         </article>
@@ -161,8 +184,8 @@
           <div class="release-body">
             <h3>更新前先看新版改了什么</h3>
             <ul>
-            <li>popup 出现“有新版本”提示时，除了“如何更新”，也多了“查看更新内容”链接，会直接打开这一页的新版那一段，更新前就能知道改了什么。</li>
-            <li>提示文字较长的语言（例如日文）会把链接排到第二行，不会挤在一起。</li>
+            <li><span class="release-kind kind-new">新功能</span><p>popup 出现“有新版本”提示时，除了“如何更新”，也多了“查看更新内容”链接，会直接打开这一页的新版那一段，更新前就能知道改了什么。</p></li>
+            <li><span class="release-kind kind-improved">改进</span><p>提示文字较长的语言（例如日文）会把链接排到第二行，不会挤在一起。</p></li>
             </ul>
           </div>
         </article>
@@ -174,8 +197,8 @@
           <div class="release-body">
             <h3>更新日志页</h3>
             <ul>
-            <li>官网新增这个更新日志页，繁中、简中、英文、日文都有。</li>
-            <li>更新后 popup 出现的“查看更新内容”链接，现在会打开这一页，并直接跳到你刚更新的版本。扩展界面是哪个语言，就打开哪个语言的页面。原本这个链接打开的是 GitHub 上的提交记录，普通用户不容易看懂。</li>
+            <li><span class="release-kind kind-new">新功能</span><p>官网新增这个更新日志页，繁中、简中、英文、日文都有。</p></li>
+            <li><span class="release-kind kind-improved">改进</span><p>更新后 popup 出现的“查看更新内容”链接，现在会打开这一页，并直接跳到你刚更新的版本。扩展界面是哪个语言，就打开哪个语言的页面。原本这个链接打开的是 GitHub 上的提交记录，普通用户不容易看懂。</p></li>
             </ul>
           </div>
         </article>
@@ -187,8 +210,8 @@
           <div class="release-body">
             <h3>用词跟上新版 popup</h3>
             <ul>
-            <li>popup 的用量提示原本写“点右上角 ⟳”，改成“点右上角的循环箭头图标”，和新版 popup 的图标对得上。</li>
-            <li>新手教程、README 与官网的说明，都改为描述新版的 popup 与设置页。</li>
+            <li><span class="release-kind kind-improved">改进</span><p>popup 的用量提示原本写“点右上角 ⟳”，改成“点右上角的循环箭头图标”，和新版 popup 的图标对得上。</p></li>
+            <li><span class="release-kind kind-improved">改进</span><p>新手教程、README 与官网的说明，都改为描述新版的 popup 与设置页。</p></li>
             </ul>
           </div>
         </article>
@@ -200,11 +223,11 @@
           <div class="release-body">
             <h3>popup 改版</h3>
             <ul>
-            <li>popup 换成和设置页一致的配色与版面，区块之间用细线分隔。</li>
-            <li>右上角的刷新、设置与移除按钮，从 ⟳、⚙、× 符号改成线条图标。</li>
-            <li>队列标题加上图标，消息数量从“(n)”改成小标签。</li>
-            <li>每条消息的状态改用柔和色块的标签，百分比等数字改用等宽字体，更容易对齐。</li>
-            <li>用量卡片的状态说明移到卡片底部的状态栏。</li>
+            <li><span class="release-kind kind-improved">改进</span><p>popup 换成和设置页一致的配色与版面，区块之间用细线分隔。</p></li>
+            <li><span class="release-kind kind-improved">改进</span><p>右上角的刷新、设置与移除按钮，从 ⟳、⚙、× 符号改成线条图标。</p></li>
+            <li><span class="release-kind kind-improved">改进</span><p>队列标题加上图标，消息数量从“(n)”改成小标签。</p></li>
+            <li><span class="release-kind kind-improved">改进</span><p>每条消息的状态改用柔和色块的标签，百分比等数字改用等宽字体，更容易对齐。</p></li>
+            <li><span class="release-kind kind-improved">改进</span><p>用量卡片的状态说明移到卡片底部的状态栏。</p></li>
             </ul>
           </div>
         </article>
@@ -216,10 +239,10 @@
           <div class="release-body">
             <h3>设置页改版</h3>
             <ul>
-            <li>设置页左侧新增区块导航，滚动时会标出当前所在的区块。窗口宽度在 860px 以下时，导航改成页面上方的横条。</li>
-            <li>设置分成六个区块：发送、通知、自动重置、数据、调试，以及包含版本更新的“关于”。</li>
-            <li>复选框改成开关，各项设置的控件靠右对齐，提醒与状态消息的样式也重新设计。</li>
-            <li>原有的设置值都会保留，更新后不必重新设置。</li>
+            <li><span class="release-kind kind-new">新功能</span><p>设置页左侧新增区块导航，滚动时会标出当前所在的区块。窗口宽度在 860px 以下时，导航改成页面上方的横条。</p></li>
+            <li><span class="release-kind kind-improved">改进</span><p>设置分成六个区块：发送、通知、自动重置、数据、调试，以及包含版本更新的“关于”。</p></li>
+            <li><span class="release-kind kind-improved">改进</span><p>复选框改成开关，各项设置的控件靠右对齐，提醒与状态消息的样式也重新设计。</p></li>
+            <li><span class="release-kind kind-improved">改进</span><p>原有的设置值都会保留，更新后不必重新设置。</p></li>
             </ul>
           </div>
         </article>
@@ -231,9 +254,8 @@
           <div class="release-body">
             <h3>上架 Chrome 应用商店</h3>
             <ul>
-            <li>Gemini Queue 开始在 Chrome 应用商店提供。从商店安装后，新版本会自动更新。</li>
-            <li>官网与说明文档里的安装链接都改为商店页面。</li>
-            <li>扩展本身的功能没有变动。</li>
+            <li><span class="release-kind kind-new">新功能</span><p>Gemini Queue 开始在 Chrome 应用商店提供，扩展本身的功能没有变动。从商店安装后，新版本会自动更新。</p></li>
+            <li><span class="release-kind kind-improved">改进</span><p>官网与说明文档里的安装链接都改为商店页面。</p></li>
             </ul>
           </div>
         </article>
@@ -245,8 +267,8 @@
           <div class="release-body">
             <h3>新图标</h3>
             <ul>
-            <li>换上新图标：蓝色底上一个白色播放箭头，旁边三条渐淡的横条代表排队中的消息。</li>
-            <li>16px 与 32px 的小尺寸图标逐一对齐像素，放在工具栏上更清晰。</li>
+            <li><span class="release-kind kind-improved">改进</span><p>换上新图标：蓝色底上一个白色播放箭头，旁边三条渐淡的横条代表排队中的消息。</p></li>
+            <li><span class="release-kind kind-improved">改进</span><p>16px 与 32px 的小尺寸图标逐一对齐像素，放在工具栏上更清晰。</p></li>
             </ul>
           </div>
         </article>
@@ -258,9 +280,9 @@
           <div class="release-body">
             <h3>英文、日文、简体中文界面</h3>
             <ul>
-            <li>界面新增 English、日本語、简体中文，根据 Chrome 的界面语言自动切换。其他语言会显示英文。</li>
-            <li>可以识别以日文或简体中文显示的 Gemini 页面，包括发送、停止与移除附件按钮、用量上限提示、<code>/usage</code> 页面的用量卡片，以及各种重置时间的写法。</li>
-            <li>Gemini 的显示语言跟随 Google 账号设置，与 Chrome 的语言无关，所以即使扩展是中文界面，Gemini 是日文也一样能用。</li>
+            <li><span class="release-kind kind-new">新功能</span><p>界面新增 English、日本語、简体中文，根据 Chrome 的界面语言自动切换。其他语言会显示英文。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>可以识别以日文或简体中文显示的 Gemini 页面，包括发送、停止与移除附件按钮、用量上限提示、<code>/usage</code> 页面的用量卡片，以及各种重置时间的写法。</p></li>
+            <li><span class="release-kind kind-improved">改进</span><p>Gemini 的显示语言跟随 Google 账号设置，与 Chrome 的语言无关，所以即使扩展是中文界面，Gemini 是日文也一样能用。</p></li>
             </ul>
           </div>
         </article>
@@ -272,7 +294,7 @@
           <div class="release-body">
             <h3>链接到新官网</h3>
             <ul>
-            <li>设置页的新手教程链接，以及新版本通知的“如何更新”，都改为打开新的官网。</li>
+            <li><span class="release-kind kind-improved">改进</span><p>设置页的新手教程链接，以及新版本通知的“如何更新”，都改为打开新的官网。</p></li>
             </ul>
           </div>
         </article>
@@ -284,13 +306,13 @@
           <div class="release-body">
             <h3>首次发布</h3>
             <ul>
-            <li>从姊妹项目 Claude Queue 改编，支持 gemini.google.com。</li>
-            <li>5 小时或每周额度用完时照常点发送，消息和本地附件（图片、PDF）会存进本地队列，确认存好才清空输入框。</li>
-            <li>popup 显示 5 小时与每周两条用量进度，数据读取自 <code>gemini.google.com/usage</code>。</li>
-            <li>额度重置后发出桌面通知，点一下就打开原来的对话，填回文字和附件，由你点击发送；也可以在设置页开启倒计时自动发送。</li>
-            <li>支持多个 Google 账号（<code>/u/0</code>、<code>/u/1</code>…）与 Gems 的对话。</li>
-            <li>可选的自动重置：5 小时工作时段归零后，自动在专用对话发一条短消息，让下一个 5 小时马上开始计时。</li>
-            <li>有新版本时会通知你。界面当时只有繁体中文。</li>
+            <li><span class="release-kind kind-new">新功能</span><p>从姊妹项目 Claude Queue 改编，支持 gemini.google.com。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>5 小时或每周额度用完时照常点发送，消息和本地附件（图片、PDF）会存进本地队列，确认存好才清空输入框。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>popup 显示 5 小时与每周两条用量进度，数据读取自 <code>gemini.google.com/usage</code>。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>额度重置后发出桌面通知，点一下就打开原来的对话，填回文字和附件，由你点击发送；也可以在设置页开启倒计时自动发送。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>支持多个 Google 账号（<code>/u/0</code>、<code>/u/1</code>…）与 Gems 的对话。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>可选的自动重置：5 小时工作时段归零后，自动在专用对话发一条短消息，让下一个 5 小时马上开始计时。</p></li>
+            <li><span class="release-kind kind-new">新功能</span><p>有新版本时会通知你。界面当时只有繁体中文。</p></li>
             </ul>
           </div>
         </article>

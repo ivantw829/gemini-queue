@@ -25,7 +25,7 @@
 ## Contents
 
 - **Using it:** [What is it?](#what-is-it) ・ [Features](#features) ・ [Install](#install) ・ [How to use it](#how-to-use-it) ・ [Privacy and security](#privacy-and-security) ・ [FAQ](#faq) ・ [Getting help](#getting-help)
-- **Technical docs:** [Design principles](#design-principles) ・ [Overall flow](#overall-flow) ・ [Usage detection](#usage-detection) ・ [Interception and attachments](#interception-and-attachments) ・ [Queueing while Gemini replies](#queueing-while-gemini-replies) ・ [Filling the input box](#filling-the-input-box) ・ [Auto reset](#auto-reset) ・ [Other options](#other-options) ・ [Edge cases](#edge-cases) ・ [What usually breaks when gemini.google.com changes](#what-usually-breaks-when-geminigooglecom-changes) ・ [Project structure](#project-structure) ・ [Development and testing](#development-and-testing) ・ [Releasing](#releasing) ・ [Contributing](#contributing) ・ [Working with AI assistants](#working-with-ai-assistants) ・ [License](#license)
+- **Technical docs:** [Design principles](#design-principles) ・ [Overall flow](#overall-flow) ・ [Usage detection](#usage-detection) ・ [Interception and attachments](#interception-and-attachments) ・ [Queueing while Gemini replies](#queueing-while-gemini-replies) ・ [Filling the input box](#filling-the-input-box) ・ [Auto reset](#auto-reset) ・ [Queue management](#queue-management) ・ [Options page and popup](#options-page-and-popup) ・ [Edge cases](#edge-cases) ・ [What usually breaks when gemini.google.com changes](#what-usually-breaks-when-geminigooglecom-changes) ・ [Project structure](#project-structure) ・ [Development and testing](#development-and-testing) ・ [Releasing](#releasing) ・ [Contributing](#contributing) ・ [Working with AI assistants](#working-with-ai-assistants) ・ [License](#license)
 
 ## What is it?
 
@@ -37,19 +37,32 @@ Gemini Queue is a Chrome extension that takes care of all that:
 2. **You get notified when your quota is back.** The extension confirms the quota has really reset before it sends a desktop notification.
 3. **One click takes you back to the conversation.** The text and attachments are filled back into the input box, and you press send.
 
-Gemini also normally won't let you send the next message while it is still replying. With the extension, you can press send anyway: the message is queued and sent automatically once the reply ends. Apart from these two cases, it intercepts nothing.
+Gemini also normally won't let you send the next message while it is still replying. With the extension, you can press send anyway: the message is queued and sent automatically once the reply ends. Apart from these two cases, it intercepts nothing. You can also schedule a message to go out at a time you pick.
 
 ## Features
+
+### Queueing and sending
 
 - **Messages are never lost.** The input box is cleared only after the message has been saved. If any step fails, the message stays in the queue, and you can copy its text directly.
 - **Send while Gemini is still replying.** Press send mid-reply and the message is queued, then sent automatically after a 3-second countdown once the reply ends, one after another. If you don't want this, turn off "Send while Gemini is replying (queue until the reply ends)" on the options page.
 - **Attachments queue too.** Images, PDFs and other files you pick, drag in or paste from your computer are saved with the text, added back after the reset, and sent only once they have finished uploading.
-- **Usage at a glance.** Click the toolbar icon to see the percentage and reset time for "Current usage (5 hours)" and "Weekly limit".
-- **You decide when to send.** By default you get a notification and a confirmation; nothing is sent on its own. If you want it fully automatic, turn on "Auto-send after reset" in the options page.
-- **Auto reset (optional).** When the 5-hour session resets to zero, the extension sends a short message so the next session starts counting down right away. You can wake up and use two sessions back to back.
-- **Multiple accounts and Gems.** Conversations and usage for different Google accounts are handled separately, so nothing is sent from the wrong account.
+- **Remembers the model.** If you queued a message with 4 Neon, the conversation is switched back to 4 Neon before it is sent. Not on the new-chat page, so your default model is left alone.
+- **You decide when to send.** By default you get a notification and a confirmation; nothing is sent on its own. If you want it fully automatic, turn on "Auto-send after reset" in the options page; single messages can still be set to "Ask me first".
 - **No duplicate sends.** Multiple tabs, sending the message yourself first, closing the tab mid-send: all of these cases are guarded.
-- **Four interface languages.** Traditional Chinese, Simplified Chinese, English and Japanese, following Chrome's interface language.
+
+### Automation (optional)
+
+- **Send at a set time.** Works even when you have quota left. Type the message in Gemini, then pick a time from the toolbar icon, up to 30 days ahead.
+- **Auto reset.** When the 5-hour session resets to zero, the extension sends a short message so the next session starts counting down right away. You can wake up and use two sessions back to back. You can limit it to certain hours, and it pauses when weekly usage gets high.
+
+### Usage and management
+
+- **Usage at a glance.** Click the toolbar icon to see the percentage and reset time for "Current usage (5 hours)" and "Weekly limit". The toolbar badge can also show usage or a countdown, and a small label can sit in the bottom-right corner of the Gemini page.
+- **A warning before you run out.** You get one notification each time session or weekly usage passes a threshold (80% and 95% by default).
+- **Tidy queue.** Change the sending order, retry or clear failed messages in one go, and messages left unsent long after a reset are not sent automatically.
+- **Usage history and backups.** The options page lists the peak usage of recent sessions and weeks; your settings and queued text can be exported to a file and imported again.
+- **Multiple accounts and Gems.** Conversations and usage for different Google accounts are handled separately, so nothing is sent from the wrong account.
+- **Four interface languages.** Traditional Chinese, Simplified Chinese, English and Japanese, following Chrome's interface language (Hong Kong Chinese shows Traditional Chinese).
 
 ## Install
 
@@ -104,7 +117,20 @@ If several messages are queued for the same conversation, the next one is handle
 
 ### Managing the queue
 
-Click the toolbar icon to see the queue. Each message can be **edited**, **tried now** (opens the original conversation and restores it) or **deleted**. Messages queued while Gemini was replying are labeled "After reply". Their own tab sends them when the reply ends, so they have no "Try now" button. There are two icons in the top right: the circular arrow is "Refresh usage", and the sliders icon opens the options page, where you can adjust queueing while Gemini replies, notifications, how often usage is refreshed, auto-send and auto reset.
+Click the toolbar icon to see the queue. Each message can be **edited**, **tried now** (opens the original conversation and restores it) or **deleted**, and moved with ▲▼ to change the sending order (messages queued together on the new-chat page move as a group). The model recorded when you queued a message is shown next to the conversation name.
+
+- Messages queued while Gemini was replying are labeled "After reply". Their own tab sends them when the reply ends, so they have no "Try now" button.
+- Above the queue are bulk buttons: "Retry failed", "Remove failed" and "Clear queue". Failed messages that may already have been sent are not retried with the rest; check the conversation first, then use "Try now" on each one.
+- With "Auto-send after reset" on, each message also gets "Ask me first": that one is not sent automatically after the reset and waits for you to press "Try now". The same applies to messages still unsent more than 3 days after a reset (adjustable in the options page).
+- After you turn on "Keep the text of sent messages" in the options page, a "Sent" list appears below the queue with the last 50 sent messages, which you can copy or queue again.
+
+There are two icons in the top right: the circular arrow is "Refresh usage", and the sliders icon opens the options page.
+
+### Send at a set time
+
+To send a message later, say at 8 a.m.: type the message (and attachments) in a Gemini tab, click the toolbar icon, open "Send at a set time", pick the time and press "Schedule". The message moves into the queue and shows "Scheduled for HH:MM".
+
+When the time comes, it goes through the same steps as after a reset: usage is checked first, then it is sent right away if "Auto-send after reset" is on, or you get a notification to confirm. If you happen to be at the limit, it waits for the reset.
 
 ### Auto reset (optional, off by default)
 
@@ -115,12 +141,14 @@ With "Auto reset" on, the extension sends a short message in a dedicated convers
 Before you turn it on:
 
 - Chrome must be open, the computer must not go to sleep, and you must stay signed in to Gemini.
-- The Chrome window is brought to the front when the message is sent, during the day too.
+- The Chrome window is brought to the front when the message is sent. If you don't want that during the day, set "Only during these hours" in the options page, for example 23:00 to 07:00.
+- Each auto-reset message uses a little of the weekly limit. You can set "Pause when weekly usage reaches".
 - After 3 failures in a row it pauses itself and notifies you.
 
 ## Privacy and security
 
 - **Your data stays on your computer.** Queued text and attachments are stored in your own Chrome and removed when the message is sent or deleted. This project has no server and uploads nothing.
+- **Optional records stay local too.** Usage history is numbers only; "Keep the text of sent messages" is off by default and deletes what it kept when you turn it off; exported backups are saved where you choose and are yours to look after.
 - **Very few permissions.** It runs only on `gemini.google.com` and asks for three permissions: storage, alarms and notifications.
 - **It does not get around usage limits.** It only **delays** sending. Messages are sent through the input box and send button on the page, exactly as if you came back later and did it yourself.
 - **The code is fully open.** It is released under the MIT license, so anyone can check what it does.
@@ -264,14 +292,34 @@ Other behavior:
 - The computer must not sleep (on macOS, run `caffeinate -i` in Terminal or adjust the Battery / Energy settings)
 - If a queued message is currently being auto-sent, no separate message is sent. After 3 failures in a row it pauses itself and sends a notification
 - Options: message text, model (`4 Hydrogen` / `Auto` / `4 Neon` / `4 Carbon` / `Don't switch`) and thinking level (`Low` / `Medium` / `High` / `Don't change`)
+- It can be limited to certain hours (this computer's local time; the range may cross midnight): if a session ends outside them, the alarm is set for when the hours begin. It also pauses once weekly usage reaches a set percentage, until the weekly limit resets. Both checks live in `keepaliveCheck()` in `session.js`, and the status shown in the popup and options page uses the same logic
 
-## Other options
+## Queue management
 
-The options page has a section nav on the left (a strip across the top in narrow windows) with six sections: Sending, Notifications, Auto reset, Data, Debugging and About, with Updates under About. Checkboxes are shown as switches, and dark mode follows your system appearance.
+Files: `src/background/service-worker.js`, `src/shared/text.js`, `src/content/model.js`
 
-- Desktop notifications on/off, usage polling interval, automatic new-version check on/off
-- Debug log on/off with view / copy / clear, simulate "limit reached" (for testing, see [TESTING.md](TESTING.md)), clear all data
-- The popup also shows the countdown to reset, and the strip at the bottom of the usage card shows whether you are at the limit and where the data came from; deleting a queue item takes a two-step confirmation
+- **Sending order**: the queue is sorted by `order` (items you reordered in the popup) or by when they were queued, and auto-send, queueing while Gemini replies and the popup all follow it. Moving works on "blocks" (`queueBlocks()` in `text.js`): messages queued together on the new-chat page have to go into the same conversation in order, so they move as a group. Items being sent or restored cannot be moved
+- **Send at a set time**: the popup sends `SCHEDULE_FROM_EDITOR` to the current Gemini tab, and `interceptor.js` saves the input box text and attachments as a `scheduledAt` item (status `waiting`, with `resetAt` set to the chosen time). When the time comes, usage is checked just as after a reset; polling that finds quota left does not mark it ready early
+- **Remembering the model**: when queueing, the name on the model menu button is read (`current()` in `model.js`) and stored as `auto` / `hydrogen` / `neon` / `carbon`. On restore the original conversation is switched back to it, model only, thinking level untouched; not on the new-chat page (that would change the account's default model), and if switching fails the message is sent anyway
+- **Items that are not auto-sent**: `isAutoEligible()` leaves out items marked "Ask me first" (`manualOnly`, applied to the whole new-chat group) and items still unsent more than the set number of days after their reset (`isStale()` in `session.js`, counted from the reset time, not the queue time). You send these with "Try now"
+- **Bulk actions**: the retry in `QUEUE_BULK` skips failed items that may already have been sent (`uncertain`, tab closed mid-send and so on), so several messages are never re-sent at once
+- **Sent history** (optional): on `QUEUE_MARK_SENT` a copy of the text is kept (last 50, up to 20,000 characters each); turning the setting off deletes all of it. Messages queued again from it are always drafts
+- **Backup**: exports settings and queued text (no attachments). On import every message gets a new id and becomes a draft; "Auto-send", "Auto reset" and the simulated limit keep their current values, so importing never starts sending messages on its own
+
+## Options page and popup
+
+The options page has a section nav on the left (a strip across the top in narrow windows) and eight sections on the right; changes are saved as you make them. Checkboxes are shown as switches, and dark mode follows your system appearance.
+
+- **Sending**: send while Gemini is replying (on by default); auto-send after reset (off by default); remember the model of queued messages (on by default); stop auto-sending messages left unsent (3 days by default); keep the text of sent messages (off by default)
+- **Notifications**: desktop notifications on/off; notify me after messages are sent automatically (off by default; several within ten minutes are merged into one notification); warn me before usage runs out (80% and 95% by default, up to three thresholds, each notified once per reset cycle)
+- **Display**: show usage on the gemini.google.com page (off by default; a small label in the Shadow DOM that ignores mouse events); what the toolbar badge shows when the queue is empty (nothing by default; only the countdown mode wakes the SW once a minute); usage polling interval
+- **Auto reset**: on/off, message, model and thinking level, hours, weekly usage limit, with the result of the last check at the bottom
+- **Usage history**: sessions in the last 7 days, how often the limit was reached and the average peak, plus the peak of the last 10 sessions and the last 12 weeks. Only numbers read from `/usage` are recorded; 10 minutes before the weekly reset an open Gemini tab is asked for usage once more
+- **Data**: export / import backup, clear all data
+- **Debugging**: debug log on/off with view / copy / clear, simulate "limit reached" (for testing, see [TESTING.md](TESTING.md))
+- **About**: version, getting-started guide, changelog and project links; automatic new-version check on/off
+
+The popup shows the countdown to reset, and the strip at the bottom of the usage card shows whether you are at the limit and where the data came from; deleting a queue item and the bulk clear buttons take a two-step confirmation.
 
 ## Edge cases
 
@@ -287,6 +335,9 @@ The options page has a section nav on the left (a strip across the top in narrow
 | The input box already holds a draft | Manual mode asks whether to overwrite it; auto mode first saves the draft to the queue (marked "Draft", never auto-sent), then overwrites |
 | Switching to another conversation after queueing mid-reply | Paused; nothing is sent into the current conversation. It continues when you switch back |
 | Closing the tab, or restarting the browser, after queueing mid-reply | Kept as a regular "Ready" item that you can send from the toolbar icon |
+| A scheduled time arrives while you are at the limit | Waits for the reset, as usual |
+| The computer was off for days and the message has long been ready | Past the "Stop auto-sending messages left unsent for" setting it is not sent automatically and waits for you |
+| The model a message was queued with can no longer be selected (for example after a plan change) | Sent with the current model anyway; in manual mode you are reminded to check the model |
 
 Supported URL forms: `/app/<id>`, Google multi-account paths `/u/0/app/...` and `/u/1/app/...` (matched to the same account's `/u/<n>/usage`), and `/gem/<id>`.
 
@@ -301,7 +352,7 @@ Supported URL forms: `/app/<id>`, Google multi-account paths `/u/0/app/...` and 
 | A message is marked "Failed" after sending, although it was sent | The user message bubble selector changed (no longer `user-query`) | `userMessage` in `src/content/selectors.js` |
 | With attachments, a notice about attachments that can't be saved appears, or attachments are not removed after queuing | The attachment preview card or remove button selector changed | `attachmentItem`, `attachmentRemove` in `src/content/selectors.js` |
 | On restore, attachments cannot be added back or the upload times out | The `<input type="file">` or uploading-indicator selector changed | `fileInput`, `attachmentUploading` in `src/content/selectors.js` |
-| "Last check" in the options page shows "Model switch failed" | The model menu button or option names (such as `4 Hydrogen` / thinking level) changed | `modelSelector` in `src/content/selectors.js`; `src/content/model.js` |
+| "Last check" in the options page shows "Model switch failed", or queue items in the popup show no model | The model menu button or option names (such as `4 Hydrogen` / thinking level) changed | `modelSelector` in `src/content/selectors.js`; `src/content/model.js` |
 
 ## Project structure
 
@@ -309,6 +360,7 @@ Supported URL forms: `/app/<id>`, Google multi-account paths `/u/0/app/...` and 
 manifest.json
 _locales/
   zh_TW/messages.json        Traditional Chinese (the baseline for all interface text)
+  zh_HK/messages.json        Hong Kong Chinese (a copy of zh_TW; a test keeps the two identical)
   zh_CN/messages.json        Simplified Chinese
   ja/messages.json           Japanese
   en/messages.json           English (default_locale; unsupported languages fall back to English)
@@ -319,8 +371,8 @@ src/
     i18n.js                  t(), applyI18n(), time formatting
     settings.js              Setting defaults (including Gemini 4 model options), read/write, sync
     logger.js                Debug log (ring buffer of 500 entries, prefix [GeminiQueue:*])
-    text.js                  Text matching; URL helpers for multi-account /u/<n>, /app, /gem and /usage
-    session.js               Session and auto reset state logic
+    text.js                  Text matching; URL helpers for multi-account /u/<n>, /app, /gem and /usage; queue blocks
+    session.js               Session, auto reset, badge, usage warning and history logic
     version.js               Version comparison and the GitHub update-check URL
   background/
     service-worker.js        Queue (sole writer), alarms, notifications, background /usage reads, tab coordination
@@ -329,11 +381,11 @@ src/
     selectors.js             ⚠ All Gemini DOM selectors and the stop-button exclusion logic
     usage.js                 ⚠ /usage page parsing, DOM banner fallback, reset time parsing, simulation
     editor.js                ⚠ Quill (.ql-editor) read / clear / fill
-    model.js                 ⚠ Model switching for auto reset (Auto / 4 Hydrogen / 4 Neon / 4 Carbon, plus thinking level)
+    model.js                 ⚠ Reading and switching the model (Auto / 4 Hydrogen / 4 Neon / 4 Carbon, plus thinking level)
     attachments.js           ⚠ Capturing local files, matching on queue, adding back on restore
-    ui.js                    In-page notices and confirmation bar (Shadow DOM: <gemini-queue-ui>)
+    ui.js                    In-page notices, confirmation bar and the bottom-right usage label (Shadow DOM: <gemini-queue-ui>)
     sender.js                Talks to the service worker, presses send, confirms the send succeeded
-    interceptor.js           Intercepts Enter and the send button (limit reached, or a reply in progress)
+    interceptor.js           Intercepts Enter and the send button (limit reached, or a reply in progress); send at a set time
     restore.js               Restore flow after reset (also sends messages queued mid-reply)
     reply-queue.js           Queueing while Gemini replies: sends in order after each reply, plus the bar above the input box
     main.js                  Entry point: usage polling, automatic /usage reporting, SPA navigation detection

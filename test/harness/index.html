@@ -597,6 +597,98 @@
       const label = pickerBtn.getAttribute('aria-label');
       return { pass: lastMsg() === 'hello world' && !call('keepalive:model') && label === 'Neon · 高', label, types: types() };
     },
+    // ── 記住排隊時選的模型 ──
+    async itemModelSwitchedBack() {
+      await reset('/app/aaa');
+      fake.picker = defaultPicker();
+      syncPicker();
+      GQ.restore.start(item({ model: 'hydrogen' }), 'auto');
+      await waitIdle();
+      const label = pickerBtn.getAttribute('aria-label');
+      return {
+        pass: lastMsg() === 'hello world' && !!call('queue:markSent') && /^Hydrogen/.test(label) && !document.querySelector('[role=menu]'),
+        label, types: types()
+      };
+    },
+    async itemModelSameDoesNothing() {
+      await reset('/app/aaa');
+      fake.picker = defaultPicker();
+      syncPicker();
+      GQ.restore.start(item({ model: 'neon' }), 'auto');
+      await waitIdle();
+      const label = pickerBtn.getAttribute('aria-label');
+      return { pass: lastMsg() === 'hello world' && label === 'Neon · 高', label, types: types() };
+    },
+    async itemModelNewChatDoesNotSwitch() {
+      await reset('/app');
+      fake.picker = defaultPicker();
+      syncPicker();
+      GQ.restore.start(item({ url: location.origin + '/app', model: 'hydrogen' }), 'auto');
+      await waitIdle();
+      const label = pickerBtn.getAttribute('aria-label');
+      return { pass: lastMsg() === 'hello world' && label === 'Neon · 高', label, types: types() };
+    },
+    async itemModelLockedStillSends() {
+      await reset('/app/aaa');
+      fake.picker = defaultPicker();
+      syncPicker();
+      GQ.restore.start(item({ model: 'carbon' }), 'auto');
+      await waitIdle();
+      return { pass: lastMsg() === 'hello world' && !!call('queue:markSent') && !document.querySelector('[role=menu]'), types: types() };
+    },
+    async queueRecordsCurrentModel() {
+      await reset('/app/aaa', { banner: true });
+      window.__api = { session: { pct: 100, resetsAt: Date.now() + 3600e3 }, weekly: { pct: 10 }, extras: [] };
+      fake.picker = { ...defaultPicker(), model: 'Hydrogen' };
+      syncPicker();
+      typeAndEnter('remember my model');
+      await waitFor(() => !!call('queue:add'), 5000);
+      const add = call('queue:add');
+      return { pass: !!add && add.item.model === 'hydrogen', item: add && add.item };
+    },
+    // ── 定時送出 ──
+    async scheduleFromEditorQueuesAndClears() {
+      await reset('/app/aaa', { draft: 'send this at eight' });
+      const at = Date.now() + 3 * 3600e3;
+      const r = await GQ.interceptor.scheduleFromEditor(at);
+      await sleep(300);
+      const add = call('queue:add');
+      return {
+        pass: r.ok && !!add && add.item.scheduledAt === at && add.item.resetAt === at && add.item.text === 'send this at eight' &&
+          add.item.reasons.join() === 'scheduled' && editorText() === '' && lastMsg() === null,
+        r, item: add && add.item, editor: editorText()
+      };
+    },
+    async scheduleEmptyEditorRefused() {
+      await reset('/app/aaa');
+      const r = await GQ.interceptor.scheduleFromEditor(Date.now() + 3600e3);
+      return { pass: r.ok === false && r.error === 'empty' && !call('queue:add'), r };
+    },
+    async scheduleUntrackedAttachmentRefused() {
+      await reset('/app/aaa', { draft: 'with a drive file' });
+      addCards([{ name: 'from-drive.pdf' }]);
+      const r = await GQ.interceptor.scheduleFromEditor(Date.now() + 3600e3);
+      return { pass: r.ok === false && r.error === 'attachments' && !call('queue:add') && editorText() === 'with a drive file', r };
+    },
+    // ── 頁面右下角的用量小標 ──
+    async usageTagShowsUsageAndHides() {
+      await reset('/app/aaa');
+      const tag = () => document.querySelector('gemini-queue-ui').shadowRoot.querySelector('.usage-tag');
+      const before = tag().hidden;
+      window.__api = { session: { pct: 82, resetsAt: Date.now() + 125 * 60000 }, weekly: { pct: 10 }, extras: [] };
+      await GQ.settings.update({ usageTag: true });
+      await GQ.usageState.refresh();
+      await sleep(300);
+      const text = tag().textContent;
+      const shown = !tag().hidden;
+      const noPointer = getComputedStyle(tag()).pointerEvents === 'none';
+      await GQ.settings.update({ usageTag: false });
+      await GQ.usageState.refresh();
+      await sleep(300);
+      const after = tag().hidden;
+      window.__api = { session: { pct: 10 }, weekly: { pct: 10 }, extras: [] };
+      return { pass: before && shown && /82%/.test(text) && /2:0[45]/.test(text) && noPointer && after, text, before, shown, noPointer, after };
+    },
     // ── 附件 ──
     async collectMatchesTracked() {
       await reset('/app/aaa');

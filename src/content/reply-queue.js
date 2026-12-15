@@ -36,9 +36,9 @@
           it.afterReply.tabId === myTabId &&
           it.status === STATUS.READY &&
           !it.draft &&
+          !it.manualOnly &&
           keyOf(it.url) === key
-      )
-      .sort((a, b) => a.createdAt - b.createdAt);
+      ); // 佇列已依送出順序排好（含你在工具列小視窗調整過的順序），和 REPLY_NEXT 一致
   }
 
   function hasPending() {

@@ -137,19 +137,42 @@
         </div>
 
         <div class="release-list">
-        <article class="release" id="v0.3.0">
+        <article class="release" id="v0.4.0">
           <div class="release-meta">
-            <a class="release-version" href="#v0.3.0">v0.3.0</a>
+            <a class="release-version" href="#v0.4.0">v0.4.0</a>
             <time datetime="2026-12-15">December 15, 2026</time>
             <span class="release-latest">Latest</span>
           </div>
           <div class="release-body">
+            <h3>Scheduled sends, remembered models and usage warnings</h3>
+            <ul>
+            <li><span class="release-kind kind-new">New</span><p>Send at a set time: schedule a message even when you have quota left. Type it in a Gemini tab, then click the toolbar icon, open “Send at a set time” and pick a time, up to 30 days ahead.</p></li>
+            <li><span class="release-kind kind-new">New</span><p>Remembers the model: if you queued a message with 4 Neon, the conversation is switched back to 4 Neon before it is sent. The new-chat page is left alone so your default model doesn't change. If you don't want this, turn off “Remember the model of queued messages” in the Sending section of the options page.</p></li>
+            <li><span class="release-kind kind-new">New</span><p>Two new notification options: “Warn me before usage runs out” notifies you once each time session or weekly usage passes a threshold (80% and 95% by default), and “Notify me after messages are sent automatically” (off by default) groups sends within ten minutes into one notification.</p></li>
+            <li><span class="release-kind kind-new">New</span><p>A new Display section in the options page: while the queue is empty, the toolbar badge can show usage or the time until reset, and a small usage label can sit in the bottom-right corner of the Gemini page without covering any button. The usage polling interval moved here too.</p></li>
+            <li><span class="release-kind kind-new">New</span><p>A tidier queue: reorder messages in the popup with ▲▼, and use “Retry failed”, “Remove failed” and “Clear queue” above the list. Failed messages that may already have been sent are not retried with the rest.</p></li>
+            <li><span class="release-kind kind-new">New</span><p>With “Auto-send after reset” on, you can mark single messages “Ask me first”. Messages still unsent more than 3 days after a reset (for example because the computer was off) are no longer sent automatically either.</p></li>
+            <li><span class="release-kind kind-new">New</span><p>Auto reset can be limited to certain hours, for example only at night, and pauses once weekly usage reaches a percentage you set, so it doesn't eat into your weekly limit.</p></li>
+            <li><span class="release-kind kind-new">New</span><p>A new Usage history section in the options page shows the peak usage of recent sessions and the last 12 weeks, and when you hit the limit. Numbers only, kept on your computer.</p></li>
+            <li><span class="release-kind kind-new">New</span><p>Optional “Keep the text of sent messages”: the last 50 sent messages stay in the popup so you can copy them or queue them again. Off by default; turning it off deletes them.</p></li>
+            <li><span class="release-kind kind-new">New</span><p>Backups: the Data section of the options page can export your settings and queued text to a file and import them again. Imported messages always come in as drafts and are never sent on their own.</p></li>
+            <li><span class="release-kind kind-improved">Improved</span><p>Chrome set to Hong Kong Chinese now shows the Traditional Chinese interface instead of falling back to English.</p></li>
+            <li><span class="release-kind kind-improved">Improved</span><p>The About section of the options page now links to this changelog.</p></li>
+            </ul>
+          </div>
+        </article>
+        <article class="release" id="v0.3.0">
+          <div class="release-meta">
+            <a class="release-version" href="#v0.3.0">v0.3.0</a>
+            <time datetime="2026-12-15">December 15, 2026</time>
+          </div>
+          <div class="release-body">
             <h3>Send while Gemini is still replying</h3>
             <ul>
-            <li>Until now you had to wait for Gemini to finish replying before sending your next message. Now just press Enter as usual: the message is queued and sent automatically after a 3-second countdown once the reply ends. If you queue several, they go out one at a time, each after the previous reply ends, in the order you wrote them. Attachments are queued too.</li>
-            <li>A small bar above the input box shows how many messages are waiting, with “Cancel next” and “Clear all” buttons. During the countdown you can also press “Cancel auto-send” to decide for yourself.</li>
-            <li>Nothing is sent while you are typing in the input box, and switching to another conversation pauses the queue until you come back. If your usage limit is reached when the reply ends, the queued messages switch to waiting for the reset.</li>
-            <li>In the popup queue these messages are labeled “After reply”. If you don't want this, turn off “Send while Gemini is replying (queue until the reply ends)” in the Sending section of the options page.</li>
+            <li><span class="release-kind kind-new">New</span><p>Until now you had to wait for Gemini to finish replying before sending your next message. Now just press Enter as usual: the message is queued and sent automatically after a 3-second countdown once the reply ends. If you queue several, they go out one at a time, each after the previous reply ends, in the order you wrote them. Attachments are queued too.</p></li>
+            <li><span class="release-kind kind-new">New</span><p>A small bar above the input box shows how many messages are waiting, with “Cancel next” and “Clear all” buttons. During the countdown you can also press “Cancel auto-send” to decide for yourself.</p></li>
+            <li><span class="release-kind kind-new">New</span><p>Nothing is sent while you are typing in the input box, and switching to another conversation pauses the queue until you come back. If your usage limit is reached when the reply ends, the queued messages switch to waiting for the reset.</p></li>
+            <li><span class="release-kind kind-new">New</span><p>In the popup queue these messages are labeled “After reply”. If you don't want this, turn off “Send while Gemini is replying (queue until the reply ends)” in the Sending section of the options page.</p></li>
             </ul>
           </div>
         </article>
@@ -161,8 +184,8 @@
           <div class="release-body">
             <h3>See what is new before you update</h3>
             <ul>
-            <li>When the popup says a new version is available, it now shows a “What's new” link next to “How to update”. It opens this page at the new version, so you can see what changed before updating.</li>
-            <li>In languages with longer text, such as Japanese, the links move to a second line instead of getting squeezed.</li>
+            <li><span class="release-kind kind-new">New</span><p>When the popup says a new version is available, it now shows a “What's new” link next to “How to update”. It opens this page at the new version, so you can see what changed before updating.</p></li>
+            <li><span class="release-kind kind-improved">Improved</span><p>In languages with longer text, such as Japanese, the links move to a second line instead of getting squeezed.</p></li>
             </ul>
           </div>
         </article>
@@ -174,8 +197,8 @@
           <div class="release-body">
             <h3>Changelog page</h3>
             <ul>
-            <li>The website now has this changelog page, in Traditional Chinese, Simplified Chinese, English and Japanese.</li>
-            <li>The “What's new” link that the popup shows after an update now opens this page and jumps straight to the version you just got, in the same language as the extension. It used to open the commit history on GitHub, which is hard to read if you are not a developer.</li>
+            <li><span class="release-kind kind-new">New</span><p>The website now has this changelog page, in Traditional Chinese, Simplified Chinese, English and Japanese.</p></li>
+            <li><span class="release-kind kind-improved">Improved</span><p>The “What's new” link that the popup shows after an update now opens this page and jumps straight to the version you just got, in the same language as the extension. It used to open the commit history on GitHub, which is hard to read if you are not a developer.</p></li>
             </ul>
           </div>
         </article>
@@ -187,8 +210,8 @@
           <div class="release-body">
             <h3>Wording that matches the new popup</h3>
             <ul>
-            <li>The usage hints in the popup used to say “click ⟳ at the top right”. They now point to the circular arrow icon, which is what the new popup shows.</li>
-            <li>The beginner's guide, the READMEs and the website now describe the redesigned popup and settings page.</li>
+            <li><span class="release-kind kind-improved">Improved</span><p>The usage hints in the popup used to say “click ⟳ at the top right”. They now point to the circular arrow icon, which is what the new popup shows.</p></li>
+            <li><span class="release-kind kind-improved">Improved</span><p>The beginner's guide, the READMEs and the website now describe the redesigned popup and settings page.</p></li>
             </ul>
           </div>
         </article>
@@ -200,11 +223,11 @@
           <div class="release-body">
             <h3>Popup redesign</h3>
             <ul>
-            <li>The popup now uses the same colors and layout as the settings page, with thin lines between sections.</li>
-            <li>The refresh, settings and remove buttons use line icons instead of the ⟳, ⚙ and × characters.</li>
-            <li>The queue heading has an icon, and the message count is a small pill instead of “(n)”.</li>
-            <li>Each message's status is a soft-tinted label, and percentages and other numbers use a monospaced font so they line up.</li>
-            <li>The usage status text now sits in a strip at the bottom of the usage card.</li>
+            <li><span class="release-kind kind-improved">Improved</span><p>The popup now uses the same colors and layout as the settings page, with thin lines between sections.</p></li>
+            <li><span class="release-kind kind-improved">Improved</span><p>The refresh, settings and remove buttons use line icons instead of the ⟳, ⚙ and × characters.</p></li>
+            <li><span class="release-kind kind-improved">Improved</span><p>The queue heading has an icon, and the message count is a small pill instead of “(n)”.</p></li>
+            <li><span class="release-kind kind-improved">Improved</span><p>Each message's status is a soft-tinted label, and percentages and other numbers use a monospaced font so they line up.</p></li>
+            <li><span class="release-kind kind-improved">Improved</span><p>The usage status text now sits in a strip at the bottom of the usage card.</p></li>
             </ul>
           </div>
         </article>
@@ -216,10 +239,10 @@
           <div class="release-body">
             <h3>Settings page redesign</h3>
             <ul>
-            <li>The settings page has a section menu on the left that highlights where you are as you scroll. Below 860px wide, the menu becomes a strip across the top.</li>
-            <li>Settings are grouped into six sections: Sending, Notifications, Auto reset, Data, Debugging, and About (with updates).</li>
-            <li>Checkboxes are now switches, controls are right-aligned, and warnings and status lines have a new look.</li>
-            <li>Your existing settings are kept, so there is nothing to set up again after updating.</li>
+            <li><span class="release-kind kind-new">New</span><p>The settings page has a section menu on the left that highlights where you are as you scroll. Below 860px wide, the menu becomes a strip across the top.</p></li>
+            <li><span class="release-kind kind-improved">Improved</span><p>Settings are grouped into six sections: Sending, Notifications, Auto reset, Data, Debugging, and About (with updates).</p></li>
+            <li><span class="release-kind kind-improved">Improved</span><p>Checkboxes are now switches, controls are right-aligned, and warnings and status lines have a new look.</p></li>
+            <li><span class="release-kind kind-improved">Improved</span><p>Your existing settings are kept, so there is nothing to set up again after updating.</p></li>
             </ul>
           </div>
         </article>
@@ -231,9 +254,8 @@
           <div class="release-body">
             <h3>Now on the Chrome Web Store</h3>
             <ul>
-            <li>Gemini Queue is now available on the Chrome Web Store. If you install it from there, new versions arrive automatically.</li>
-            <li>Install links on the website and in the docs now point to the store page.</li>
-            <li>No changes to how the extension works.</li>
+            <li><span class="release-kind kind-new">New</span><p>Gemini Queue is now available on the Chrome Web Store, with no changes to how the extension works. If you install it from there, new versions arrive automatically.</p></li>
+            <li><span class="release-kind kind-improved">Improved</span><p>Install links on the website and in the docs now point to the store page.</p></li>
             </ul>
           </div>
         </article>
@@ -245,8 +267,8 @@
           <div class="release-body">
             <h3>New icon</h3>
             <ul>
-            <li>A new icon: a white play arrow on a blue tile, next to three fading bars that stand for queued messages.</li>
-            <li>The 16px and 32px sizes are hand-aligned to the pixel grid, so the icon stays sharp in the toolbar.</li>
+            <li><span class="release-kind kind-improved">Improved</span><p>A new icon: a white play arrow on a blue tile, next to three fading bars that stand for queued messages.</p></li>
+            <li><span class="release-kind kind-improved">Improved</span><p>The 16px and 32px sizes are hand-aligned to the pixel grid, so the icon stays sharp in the toolbar.</p></li>
             </ul>
           </div>
         </article>
@@ -258,9 +280,9 @@
           <div class="release-body">
             <h3>English, Japanese and Simplified Chinese</h3>
             <ul>
-            <li>The extension is now available in English, Japanese and Simplified Chinese as well as Traditional Chinese, following Chrome's language. Other languages fall back to English.</li>
-            <li>Gemini pages shown in Japanese or Simplified Chinese are now recognized: the send, stop and remove-attachment buttons, usage limit notices, the usage cards on <code>/usage</code>, and the different ways reset times are written.</li>
-            <li>Gemini's language follows your Google account, not Chrome, so the two can differ and the extension still works.</li>
+            <li><span class="release-kind kind-new">New</span><p>The extension is now available in English, Japanese and Simplified Chinese as well as Traditional Chinese, following Chrome's language. Other languages fall back to English.</p></li>
+            <li><span class="release-kind kind-new">New</span><p>Gemini pages shown in Japanese or Simplified Chinese are now recognized: the send, stop and remove-attachment buttons, usage limit notices, the usage cards on <code>/usage</code>, and the different ways reset times are written.</p></li>
+            <li><span class="release-kind kind-improved">Improved</span><p>Gemini's language follows your Google account, not Chrome, so the two can differ and the extension still works.</p></li>
             </ul>
           </div>
         </article>
@@ -272,7 +294,7 @@
           <div class="release-body">
             <h3>Links to the new website</h3>
             <ul>
-            <li>The beginner's guide link on the settings page and the “how to update” link in new-version notices now open the new website.</li>
+            <li><span class="release-kind kind-improved">Improved</span><p>The beginner's guide link on the settings page and the “how to update” link in new-version notices now open the new website.</p></li>
             </ul>
           </div>
         </article>
@@ -284,13 +306,13 @@
           <div class="release-body">
             <h3>First release</h3>
             <ul>
-            <li>Adapted from the sister project Claude Queue to work on gemini.google.com.</li>
-            <li>When the 5-hour or weekly limit is reached, press send as usual: the message and its local attachments (images, PDFs) go into a local queue, and the input box is cleared only after they are saved.</li>
-            <li>The popup shows two usage bars, 5-hour and weekly, read from <code>gemini.google.com/usage</code>.</li>
-            <li>Once the limit resets you get a desktop notification. One click reopens the original conversation and fills the text and attachments back in for you to send, or you can turn on a countdown auto-send in settings.</li>
-            <li>Works with multiple Google accounts (<code>/u/0</code>, <code>/u/1</code>, …) and with Gems conversations.</li>
-            <li>Optional auto reset: when the 5-hour session runs out, it sends a short message in a dedicated conversation so the next 5-hour window starts right away.</li>
-            <li>Notifies you when a new version is out. The interface was Traditional Chinese only.</li>
+            <li><span class="release-kind kind-new">New</span><p>Adapted from the sister project Claude Queue to work on gemini.google.com.</p></li>
+            <li><span class="release-kind kind-new">New</span><p>When the 5-hour or weekly limit is reached, press send as usual: the message and its local attachments (images, PDFs) go into a local queue, and the input box is cleared only after they are saved.</p></li>
+            <li><span class="release-kind kind-new">New</span><p>The popup shows two usage bars, 5-hour and weekly, read from <code>gemini.google.com/usage</code>.</p></li>
+            <li><span class="release-kind kind-new">New</span><p>Once the limit resets you get a desktop notification. One click reopens the original conversation and fills the text and attachments back in for you to send, or you can turn on a countdown auto-send in settings.</p></li>
+            <li><span class="release-kind kind-new">New</span><p>Works with multiple Google accounts (<code>/u/0</code>, <code>/u/1</code>, …) and with Gems conversations.</p></li>
+            <li><span class="release-kind kind-new">New</span><p>Optional auto reset: when the 5-hour session runs out, it sends a short message in a dedicated conversation so the next 5-hour window starts right away.</p></li>
+            <li><span class="release-kind kind-new">New</span><p>Notifies you when a new version is out. The interface was Traditional Chinese only.</p></li>
             </ul>
           </div>
         </article>

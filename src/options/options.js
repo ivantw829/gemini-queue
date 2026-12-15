@@ -1,5 +1,5 @@
 /*
- * Options：自動送出、通知、輪詢頻率、自動重設、debug log、模擬用量已滿、清除所有資料。
+ * Options：送出、通知、顯示、自動重設、用量統計、備份與清除資料、debug log、模擬用量已滿。
  * 版面是左側區塊導覽加右側內容（見 options.css），控制項 id 與儲存邏輯跟舊版相同。
  */
 (function () {
@@ -12,6 +12,8 @@
   $('version').textContent = 'v' + chrome.runtime.getManifest().version;
   $('guideLink').href = GQ.version.GUIDE_URL;
   $('guideLink').textContent = t('optGuideLink');
+  $('changelogLink').href = GQ.version.changesUrl(t('htmlLang'));
+  $('changelogLink').textContent = t('optChangelogLink');
 
   // ───────────── 區塊導覽：標示目前捲到哪一區 ─────────────
 
@@ -92,7 +94,19 @@
     if (document.activeElement !== $('autoResetText')) $('autoResetText').value = s.autoResetText;
     $('autoResetModel').value = s.autoResetModel;
     $('autoResetEffort').value = s.autoResetEffort;
+    $('autoResetWindow').checked = s.autoResetWindow;
+    $('autoResetFrom').value = s.autoResetFrom;
+    $('autoResetTo').value = s.autoResetTo;
+    $('autoResetWeeklyMax').value = s.autoResetWeeklyMax;
     $('pollMinutes').value = s.pollMinutes;
+    $('badgeMode').value = s.badgeMode;
+    $('usageTag').checked = s.usageTag;
+    $('sentHistory').checked = s.sentHistory;
+    $('restoreModel').checked = s.restoreModel;
+    $('staleDays').value = s.staleDays;
+    $('notifySent').checked = s.notifySent;
+    $('usageWarn').checked = s.usageWarn;
+    if (document.activeElement !== $('usageWarnLevels')) $('usageWarnLevels').value = s.usageWarnLevels.join(', ');
     $('debugLog').checked = s.debugLog;
     $('debugSimulate').checked = s.debugSimulate;
     $('debugSimulateMinutes').value = s.debugSimulateMinutes;
@@ -136,9 +150,21 @@
   $('autoResetText').addEventListener('change', (e) => save({ autoResetText: e.target.value }));
   $('autoResetModel').addEventListener('change', (e) => save({ autoResetModel: e.target.value }));
   $('autoResetEffort').addEventListener('change', (e) => save({ autoResetEffort: e.target.value }));
+  $('autoResetWindow').addEventListener('change', (e) => save({ autoResetWindow: e.target.checked }));
+  $('autoResetFrom').addEventListener('change', (e) => save({ autoResetFrom: e.target.value }));
+  $('autoResetTo').addEventListener('change', (e) => save({ autoResetTo: e.target.value }));
+  $('autoResetWeeklyMax').addEventListener('change', (e) => save({ autoResetWeeklyMax: Number(e.target.value) || 0 }));
   $('notifications').addEventListener('change', (e) => save({ notifications: e.target.checked }));
   $('updateCheck').addEventListener('change', (e) => save({ updateCheck: e.target.checked }));
   $('pollMinutes').addEventListener('change', (e) => save({ pollMinutes: Number(e.target.value) }));
+  $('sentHistory').addEventListener('change', (e) => save({ sentHistory: e.target.checked }));
+  $('restoreModel').addEventListener('change', (e) => save({ restoreModel: e.target.checked }));
+  $('staleDays').addEventListener('change', (e) => save({ staleDays: e.target.value === '' ? 0 : Number(e.target.value) }));
+  $('notifySent').addEventListener('change', (e) => save({ notifySent: e.target.checked }));
+  $('usageWarn').addEventListener('change', (e) => save({ usageWarn: e.target.checked }));
+  $('usageWarnLevels').addEventListener('change', (e) => save({ usageWarnLevels: e.target.value }));
+  $('usageTag').addEventListener('change', (e) => save({ usageTag: e.target.checked }));
+  $('badgeMode').addEventListener('change', (e) => save({ badgeMode: e.target.value }));
   $('debugLog').addEventListener('change', (e) => save({ debugLog: e.target.checked }));
   $('debugSimulate').addEventListener('change', (e) => {
     const minutes = Number($('debugSimulateMinutes').value) || 2;
@@ -164,6 +190,8 @@
     'session-active': 'kaResultSessionActive',
     'recently-sent': 'kaResultRecentlySent',
     'weekly-full': 'kaResultWeeklyFull',
+    'weekly-threshold': 'kaResultWeeklyThreshold',
+    'outside-window': 'kaResultOutsideWindow',
     'no-usage-data': 'kaResultNoUsageData',
     cooldown: 'kaResultCooldown',
     paused: 'kaResultPaused',
@@ -201,6 +229,82 @@
   chrome.storage.local.get(K.KEEPALIVE).then((d) => renderKeepaliveCheck(d[K.KEEPALIVE]));
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area === 'local' && changes[K.KEEPALIVE]) renderKeepaliveCheck(changes[K.KEEPALIVE].newValue);
+  });
+
+  // ───────────── 用量統計 ─────────────
+
+  function statStamp(ts) {
+    const d = new Date(ts);
+    const two = (n) => String(n).padStart(2, '0');
+    return `${d.getMonth() + 1}/${d.getDate()} ${two(d.getHours())}:${two(d.getMinutes())}`;
+  }
+
+  /** 統計表格：每筆一列（時間、最高用量加量條、碰到上限的時間）。label 可在時間後面加註 */
+  function renderStatRows(table, rows, label) {
+    const body = table.querySelector('tbody');
+    body.textContent = '';
+    table.hidden = !rows.length;
+    for (const r of rows) {
+      const tr = document.createElement('tr');
+      const cell = (text) => {
+        const td = document.createElement('td');
+        if (text != null) td.textContent = text;
+        tr.appendChild(td);
+        return td;
+      };
+      const when = cell(statStamp(r.end));
+      const note = label && label(r);
+      if (note) {
+        const tag = document.createElement('span');
+        tag.className = 'stats-tag';
+        tag.textContent = note;
+        when.append(' ', tag);
+      }
+      // 最高用量：數字加一條量條
+      const peak = document.createElement('span');
+      peak.className = 'peak';
+      const num = document.createElement('span');
+      num.className = 'num';
+      num.textContent = `${r.peak}%`;
+      const meter = document.createElement('span');
+      meter.className = 'meter';
+      const fill = document.createElement('i');
+      fill.style.width = Math.max(0, Math.min(100, Number(r.peak) || 0)) + '%';
+      meter.appendChild(fill);
+      peak.append(num, meter);
+      cell(null).appendChild(peak);
+      cell(r.hitAt ? statStamp(r.hitAt) : '–');
+      if (r.hitAt) tr.classList.add('hit');
+      body.appendChild(tr);
+    }
+  }
+
+  function renderStats(stats) {
+    const list = Array.isArray(stats) ? stats : [];
+    const s = GQ.session.summarizeUsage(list, 7);
+    $('statsSummary').textContent = s.sessions
+      ? t('optStatsSummary', { sessions: s.sessions, hits: s.hits, avg: s.avgPeak })
+      : t('optStatsNone');
+    renderStatRows($('statsTable'), list.slice(-10).reverse());
+  }
+
+  function renderWeekly(stats) {
+    const list = (Array.isArray(stats) ? stats : []).slice().reverse();
+    const summary = $('weeklySummary');
+    summary.textContent = list.length ? '' : t('optStatsWeeklyNone');
+    summary.hidden = !!list.length;
+    const now = Date.now();
+    renderStatRows($('weeklyTable'), list, (r) => (r.end > now ? t('optStatsWeeklyCurrent') : null));
+  }
+
+  chrome.storage.local.get([K.USAGE_STATS, K.USAGE_WEEKLY]).then((d) => {
+    renderStats(d[K.USAGE_STATS]);
+    renderWeekly(d[K.USAGE_WEEKLY]);
+  });
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'local') return;
+    if (changes[K.USAGE_STATS]) renderStats(changes[K.USAGE_STATS].newValue);
+    if (changes[K.USAGE_WEEKLY]) renderWeekly(changes[K.USAGE_WEEKLY].newValue);
   });
 
   // ───────────── 新版本檢查狀態 ─────────────
@@ -274,6 +378,48 @@
     render(await GQ.settings.load());
     loadLogs();
     flashSaved(t('optCleared'));
+  });
+
+  // ───────────── 備份與還原 ─────────────
+
+  $('exportData').addEventListener('click', async () => {
+    const data = await chrome.storage.local.get([K.QUEUE, K.SETTINGS]);
+    const backup = {
+      app: 'gemini-queue',
+      version: chrome.runtime.getManifest().version,
+      exportedAt: new Date().toISOString(),
+      settings: GQ.settings.normalize(data[K.SETTINGS]),
+      // 只匯出文字、對話網址與模型；附件不含在內
+      queue: (data[K.QUEUE] || [])
+        .filter((i) => !i.keepalive && i.status !== 'sent')
+        .map((i) => ({ text: i.text, url: i.url, createdAt: i.createdAt, model: i.model || null }))
+    };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `gemini-queue-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    flashSaved(t('optExported', { count: backup.queue.length }));
+  });
+  $('importData').addEventListener('click', () => $('importFile').click());
+  $('importFile').addEventListener('change', async (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    let data = null;
+    try {
+      data = JSON.parse(await file.text());
+    } catch (_) {}
+    const res = data ? await chrome.runtime.sendMessage({ type: MSG.DATA_IMPORT, data }) : null;
+    if (!res || !res.ok) {
+      alert(t('optImportFailed'));
+      return;
+    }
+    render(await GQ.settings.load());
+    alert(t('optImported', { items: res.items }));
   });
 
   chrome.storage.onChanged.addListener((changes, area) => {

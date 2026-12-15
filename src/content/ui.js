@@ -1,5 +1,6 @@
 /*
- * 頁面內 UI：提示（toast）與浮動確認列（bar）。
+ * 頁面內 UI：提示（toast）、浮動確認列（bar）、生成中排隊的提示列（chip），
+ * 以及右下角的用量小標（usage tag，選用）。
  * 放在 Shadow DOM 裡，樣式不會與 gemini.google.com 互相影響。
  */
 (function (root) {
@@ -36,6 +37,12 @@
     .chip .btns { display: flex; gap: 4px; }
     .chip button { font-size: 12px; padding: 2px 10px; border-radius: 999px; }
     button:disabled { opacity: .5; cursor: default; filter: none; }
+    .usage-tag { position: fixed; z-index: 2147483645; right: 12px; bottom: 10px; pointer-events: none;
+      font: 11px/1.3 system-ui, -apple-system, "PingFang TC", "Noto Sans TC", sans-serif;
+      font-variant-numeric: tabular-nums; padding: 3px 9px; border-radius: 999px; opacity: .88;
+      color: #5f6368; background: #f8f9fc; border: 1px solid #d3dbe8; white-space: nowrap; }
+    .usage-tag.full { color: #b3261e; border-color: #e3a19c; }
+    .usage-tag[hidden] { display: none; }
     @media (prefers-color-scheme: dark) {
       .toast, .bar { background: #1e1f20; color: #e3e3e3; border-color: #444746; }
       .toast.warn { background: #3a3020; } .toast.error { background: #3d2322; }
@@ -45,6 +52,8 @@
       .tag { color: #8ab4f8; }
       .chip { background: #1e2a3d; color: #e3e3e3; border-color: #3c4a63; }
       .chip .sub { color: #9aa0a6; }
+      .usage-tag { background: #1e1f20; color: #9aa0a6; border-color: #444746; }
+      .usage-tag.full { color: #f28b82; border-color: #7a3b37; }
       button { background: #2d2e30; color: #e3e3e3; border-color: #5f6368; }
       button.primary { background: #8ab4f8; border-color: #8ab4f8; color: #062e6f; font-weight: 600; }
       button.danger { color: #f28b82; }
@@ -57,6 +66,7 @@
   let barEl = null;
   let barResolve = null;
   let chipEl = null;
+  let tagEl = null;
 
   function ensureHost() {
     if (host && host.isConnected) return;
@@ -68,7 +78,11 @@
     wrap.className = 'wrap';
     wrap.setAttribute('role', 'status');
     wrap.setAttribute('aria-live', 'polite');
-    shadow.append(style, wrap);
+    tagEl = document.createElement('div');
+    tagEl.className = 'usage-tag';
+    tagEl.hidden = true;
+    tagEl.setAttribute('aria-hidden', 'true'); // 純顯示用，資訊在 popup 裡都有，不打擾螢幕閱讀器
+    shadow.append(style, wrap, tagEl);
     document.documentElement.appendChild(host);
   }
 
@@ -209,5 +223,17 @@
     chipEl = null;
   }
 
-  GQ.ui = { toast, showBar, updateBar, hideBar, isBarOpen, setChip, hideChip };
+  /**
+   * 右下角的用量小標。text 為空字串或 null 就隱藏。
+   * 固定位置、不接收滑鼠事件，不會擋到 gemini.google.com 的任何按鈕，也不依賴它的 DOM 結構。
+   */
+  function setUsageTag(text, { full = false } = {}) {
+    if (!text && !host) return; // 沒開過就不為了隱藏而建立
+    ensureHost();
+    tagEl.hidden = !text;
+    tagEl.textContent = text || '';
+    tagEl.classList.toggle('full', !!full);
+  }
+
+  GQ.ui = { toast, showBar, updateBar, hideBar, isBarOpen, setChip, hideChip, setUsageTag };
 })(globalThis);

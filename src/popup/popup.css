@@ -49,6 +49,14 @@ button.icon {
 }
 button.icon .ico { width: 18px; height: 18px; }
 button.icon:hover { background: var(--bg-alt); color: var(--text); }
+/* 小的圖示按鈕（佇列項目的上移／下移） */
+button.mini {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; padding: 0; border-radius: 5px;
+  border-color: transparent; background: transparent; color: var(--muted);
+}
+button.mini .ico { width: 13px; height: 13px; }
+button.mini:hover:not(:disabled) { background: var(--bg-alt); color: var(--text); }
 button.primary { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--on-accent); font-weight: 600; }
 button.primary:hover { background: var(--accent); border-color: var(--accent); }
 button.danger { color: var(--err); border-color: var(--err); }
@@ -108,11 +116,46 @@ button.confirming, button.confirming:hover { background: var(--err); border-colo
 .update-notice .close .ico { width: 14px; height: 14px; }
 .update-notice .close:hover { color: var(--text); background: none; }
 
+/* ───────────── 定時送出、批次操作、已送出 ───────────── */
+.schedule {
+  margin-bottom: 8px; padding: 7px 12px;
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md);
+}
+/* 可收合的區塊：和 h2 一樣用線條圖示，右邊的箭頭取代原生的三角形 */
+summary {
+  display: flex; align-items: center; gap: 6px; list-style: none;
+  cursor: pointer; font-weight: 600; border-radius: 4px;
+}
+summary::-webkit-details-marker { display: none; }
+summary .ico { width: 16px; height: 16px; color: var(--muted); }
+summary .chev { margin-left: auto; transition: transform .15s; }
+details[open] > summary .chev { transform: rotate(180deg); }
+.schedule p { margin: 6px 0; }
+.schedule-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 4px; }
+.schedule-row input {
+  height: 28px; padding: 0 7px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong); background: var(--bg); color: var(--text);
+  font: 12px var(--font-mono);
+}
+#scheduleNote { margin: 4px 0; }
+#scheduleNote.err { color: var(--err); }
+#scheduleNote.ok { color: var(--ok); }
+.bulk-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.bulk-bar[hidden], .bulk-bar button[hidden] { display: none; }
+#bulkNote { margin-bottom: 8px; }
+#sentSection { margin-top: 18px; }
+#sentSection summary { margin: 0 0 8px; font-size: 13.5px; line-height: 1.3; }
+#sentSection #sentClear { margin-top: 8px; }
+.item.sent { opacity: .92; }
+
 /* ───────────── 佇列 ───────────── */
 ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .item { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 12px; }
 .item-head { display: flex; align-items: center; gap: 6px; }
 .item-head .time { margin-left: auto; white-space: nowrap; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.item-head .move { display: flex; gap: 1px; margin-right: -4px; }
+.item-head .move[hidden] { display: none; }
+.item-head .model { white-space: nowrap; }
 .conv {
   max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   color: var(--link); text-decoration: none; font: 11.5px var(--font-mono);
@@ -144,6 +187,7 @@ ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: col
 }
 .files { color: var(--muted); margin: 0 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .meta { color: var(--muted); font-variant-numeric: tabular-nums; }
+.note { color: var(--warn); margin-top: 2px; }
 .error { color: var(--err); margin-top: 2px; }
 .actions {
   display: flex; gap: 6px; flex-wrap: wrap;

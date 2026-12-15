@@ -11,6 +11,8 @@
   let keepalive = null; // 自動重設狀態
   let update = null; // 新版本檢查狀態
   let autoReset = false;
+  let autoSend = false;
+  let staleDays = 0;
   let pollMs = 2 * 60 * 1000; // 用量輪詢間隔（估計下次檢查時間用）
   let alarmAt = null; // 自動重設 alarm 的排程時間
   let staleRequestedAt = 0; // 上次因為快照過時而要求重抓的時間
@@ -104,6 +106,14 @@
     );
   }
 
+  // 排隊時記下的模型（顯示用）；「自動」取設定頁選項文字括號前的部分
+  const MODEL_NAMES = {
+    auto: () => t('optModelAuto').replace(/\s*[（(].*$/, ''),
+    hydrogen: () => '4 Hydrogen',
+    neon: () => '4 Neon',
+    carbon: () => '4 Carbon'
+  };
+
   function convLabel(url) {
     try {
       const u = new URL(url);
@@ -148,6 +158,8 @@
     document.getElementById('queueCount').textContent = countable.length ? String(countable.length) : '';
     document.getElementById('queueEmpty').hidden = active.length > 0;
 
+    renderBulk(countable);
+
     // 保留正在編輯的 textarea 內容
     const drafts = {};
     list.querySelectorAll('.item').forEach((li) => {
@@ -155,6 +167,11 @@
       if (!ta.hidden) drafts[li.dataset.id] = ta.value;
     });
     list.textContent = '';
+
+    // 上移／下移：新對話群組整組一起動，所以用區塊的位置決定能不能再移
+    const blocks = GQ.text.queueBlocks(active);
+    const blockIndex = new Map();
+    blocks.forEach((b, idx) => b.forEach((i) => blockIndex.set(i.id, idx)));
 
     for (const item of active) {
       const li = tpl.content.firstElementChild.cloneNode(true);
@@ -168,6 +185,13 @@
       conv.textContent = convLabel(item.url);
       conv.href = item.url;
       conv.title = item.url;
+      const modelName = MODEL_NAMES[item.model] ? MODEL_NAMES[item.model]() : '';
+      if (modelName) {
+        const modelEl = li.querySelector('.model');
+        modelEl.hidden = false;
+        modelEl.textContent = modelName;
+        modelEl.title = t('popupModelTitle', { model: modelName });
+      }
       li.querySelector('.time').textContent = formatClock(item.createdAt);
       li.querySelector('.text').textContent = item.text;
 
@@ -184,8 +208,10 @@
       }
 
       const meta = li.querySelector('.meta');
+      const scheduled = !!item.scheduledAt && item.resetAt === item.scheduledAt;
+      meta.dataset.scheduled = scheduled ? '1' : '';
       if (item.status === STATUS.WAITING) {
-        meta.textContent = t('metaResetAt', {
+        meta.textContent = t(scheduled ? 'metaScheduledAt' : 'metaResetAt', {
           time: formatClock(item.resetAt),
           countdown: formatCountdown(item.resetAt - Date.now())
         });
@@ -201,6 +227,26 @@
       } else if (item.status === STATUS.READY) {
         meta.textContent = item.unverified ? t('metaReadyUnverified') : t('metaReady');
       }
+      // 只有開著「重置後自動送出」時，這個開關才有意義（生成中排隊的項目由原分頁送出，不適用）
+      const manualBtn = li.querySelector('.btn-manual');
+      manualBtn.hidden =
+        !autoSend || !!item.keepalive || !!item.draft || !!item.afterReply || item.status === STATUS.FAILED;
+      manualBtn.textContent = t(item.manualOnly ? 'btnManualOff' : 'btnManualOn');
+      manualBtn.title = t(item.manualOnly ? 'btnManualOffTitle' : 'btnManualOnTitle');
+      const note = li.querySelector('.note');
+      if (autoSend && item.manualOnly && !item.keepalive && !item.afterReply) {
+        note.hidden = false;
+        note.textContent = t('metaManualOnly');
+      } else if (
+        autoSend &&
+        item.status === STATUS.READY &&
+        !item.draft &&
+        !item.afterReply &&
+        GQ.session.isStale(item, staleDays)
+      ) {
+        note.hidden = false;
+        note.textContent = t('metaStale', { days: staleDays });
+      }
       meta.dataset.resetAt = item.status === STATUS.WAITING ? item.resetAt : '';
       meta.dataset.estimated = item.resetEstimated ? '1' : '';
 
@@ -212,6 +258,10 @@
 
       const sending = !!item.claim;
       li.querySelectorAll('button').forEach((btn) => (btn.disabled = sending));
+      const pos = blockIndex.get(item.id);
+      li.querySelector('.move').hidden = pos === undefined || blocks.length < 2;
+      if (pos === 0) li.querySelector('.btn-up').disabled = true;
+      if (pos === blocks.length - 1) li.querySelector('.btn-down').disabled = true;
       // 生成中排隊的項目由原分頁在回應完成後送出，不提供「立即嘗試」
       if (item.afterReply && item.status === STATUS.READY) li.querySelector('.btn-try').hidden = true;
       wireItem(li, item);
@@ -219,6 +269,55 @@
       list.appendChild(li);
     }
   }
+
+  // ───────────── 批次操作 ─────────────
+
+  const BULK_LABELS = { retryFailed: 'btnBulkRetry', deleteFailed: 'btnBulkDeleteFailed', clear: 'btnBulkClear' };
+  const bulkConfirming = new Map(); // action → 還原按鈕文字的計時器（兩段式確認）
+
+  function renderBulk(items) {
+    const idle = items.filter((i) => !i.claim);
+    const failed = idle.filter((i) => i.status === STATUS.FAILED).length;
+    const counts = { retryFailed: failed, deleteFailed: failed, clear: idle.length >= 2 ? idle.length : 0 };
+    let any = false;
+    document.querySelectorAll('#bulkBar button').forEach((btn) => {
+      const action = btn.dataset.bulk;
+      const n = counts[action];
+      btn.hidden = !n;
+      any = any || !!n;
+      if (!bulkConfirming.has(action)) btn.textContent = t(BULK_LABELS[action], { count: n });
+    });
+    document.getElementById('bulkBar').hidden = !any;
+  }
+
+  document.querySelectorAll('#bulkBar button').forEach((btn) => {
+    const action = btn.dataset.bulk;
+    btn.addEventListener('click', async () => {
+      // 刪除類的要按兩次，避免誤刪
+      if (action !== 'retryFailed' && !bulkConfirming.has(action)) {
+        btn.classList.add('confirming');
+        btn.textContent = t('btnDeleteConfirm');
+        bulkConfirming.set(
+          action,
+          setTimeout(() => {
+            bulkConfirming.delete(action);
+            btn.classList.remove('confirming');
+            renderQueue();
+          }, 3000)
+        );
+        return;
+      }
+      clearTimeout(bulkConfirming.get(action));
+      bulkConfirming.delete(action);
+      btn.classList.remove('confirming');
+      const res = await send(MSG.QUEUE_BULK, { action });
+      const note = document.getElementById('bulkNote');
+      note.hidden = !(res && res.skipped);
+      if (res && res.skipped) note.textContent = t('bulkRetrySkipped', { count: res.skipped });
+      if (action === 'retryFailed' && res && res.count) window.close();
+      else renderQueue();
+    });
+  });
 
   function enterEdit(li, item, draft) {
     editing.add(item.id);
@@ -228,6 +327,7 @@
     li.querySelector('.text').hidden = true;
     li.querySelector('.btn-edit').hidden = true;
     li.querySelector('.btn-try').hidden = true;
+    li.querySelector('.btn-manual').hidden = true;
     li.querySelector('.btn-save').hidden = false;
     li.querySelector('.btn-cancel-edit').hidden = false;
   }
@@ -249,6 +349,12 @@
       else alert(t('popupSaveFailed'));
       renderQueue();
     });
+    for (const [sel, dir] of [['.btn-up', 'up'], ['.btn-down', 'down']]) {
+      li.querySelector(sel).addEventListener('click', () => send(MSG.QUEUE_MOVE, { id: item.id, dir }));
+    }
+    li.querySelector('.btn-manual').addEventListener('click', () =>
+      send(MSG.QUEUE_UPDATE, { id: item.id, manualOnly: !item.manualOnly })
+    );
     li.querySelector('.btn-try').addEventListener('click', async () => {
       await send(MSG.QUEUE_TRY_NOW, { id: item.id });
       window.close();
@@ -271,6 +377,118 @@
     });
   }
 
+  // ───────────── 定時送出 ─────────────
+
+  /** datetime-local 要的格式（本地時間，到分鐘） */
+  function localInputValue(ts) {
+    const d = new Date(ts);
+    const two = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}T${two(d.getHours())}:${two(d.getMinutes())}`;
+  }
+
+  function initSchedule() {
+    const input = document.getElementById('scheduleAt');
+    const btn = document.getElementById('scheduleBtn');
+    const note = document.getElementById('scheduleNote');
+    const say = (key, kind, subs) => {
+      note.hidden = false;
+      note.className = 'small ' + kind;
+      note.textContent = t(key, subs);
+    };
+    // 預設：下一個整點
+    const next = new Date(Date.now() + 60 * 60 * 1000);
+    next.setMinutes(0, 0, 0);
+    input.value = localInputValue(next.getTime());
+    input.min = localInputValue(Date.now());
+    input.max = localInputValue(Date.now() + GQ.LIMITS.MAX_SCHEDULE_AHEAD_MS);
+
+    btn.addEventListener('click', async () => {
+      const at = new Date(input.value).getTime();
+      if (!at || at <= Date.now() + 30 * 1000 || at > Date.now() + GQ.LIMITS.MAX_SCHEDULE_AHEAD_MS) {
+        say('scheduleBadTime', 'err');
+        return;
+      }
+      btn.disabled = true;
+      try {
+        // 有 gemini.google.com 的 host 權限，所以查得到目前視窗裡正在看的 Gemini 分頁
+        const tabs = await chrome.tabs.query({ active: true, currentWindow: true, url: 'https://gemini.google.com/*' });
+        if (!tabs.length) {
+          say('scheduleNoTab', 'err');
+          return;
+        }
+        let res = null;
+        try {
+          res = await chrome.tabs.sendMessage(tabs[0].id, { type: MSG.SCHEDULE_FROM_EDITOR, at });
+        } catch (_) {
+          say('scheduleNotReady', 'err');
+          return;
+        }
+        if (res && res.ok) {
+          say('scheduleDone', 'ok', { time: formatClock(res.resetAt) });
+          return;
+        }
+        const key = { empty: 'scheduleEmpty', attachments: 'toastHasAttachment', busy: 'scheduleNotReady' }[res && res.error];
+        say(key || 'toastSaveFailed', 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+  initSchedule();
+
+  // ───────────── 已送出紀錄（選用） ─────────────
+
+  let sentLog = [];
+  let sentHistory = false;
+
+  function renderSent() {
+    const list = document.getElementById('sentList');
+    const tpl = document.getElementById('sentTpl');
+    document.getElementById('sentSection').hidden = !sentHistory || !sentLog.length;
+    document.getElementById('sentCount').textContent = sentLog.length ? String(sentLog.length) : '';
+    list.textContent = '';
+    for (const entry of sentLog.slice().reverse()) {
+      const li = tpl.content.firstElementChild.cloneNode(true);
+      GQ.i18n.applyI18n(li);
+      const conv = li.querySelector('.conv');
+      conv.textContent = convLabel(entry.url);
+      conv.href = entry.url;
+      li.querySelector('.time').textContent = formatClock(entry.sentAt);
+      li.querySelector('.text').textContent = entry.text;
+      li.querySelector('.note').hidden = !entry.truncated;
+      li.querySelector('.btn-copy').addEventListener('click', async (e) => {
+        try {
+          await navigator.clipboard.writeText(entry.text);
+          e.target.textContent = t('toastCopied');
+        } catch (_) {
+          e.target.textContent = t('toastCopyFailed');
+        }
+      });
+      li.querySelector('.btn-requeue').addEventListener('click', () => send(MSG.SENT_LOG_REQUEUE, { id: entry.id }));
+      list.appendChild(li);
+    }
+  }
+
+  {
+    const btn = document.getElementById('sentClear');
+    let timer = null;
+    btn.addEventListener('click', async () => {
+      if (!btn.classList.contains('confirming')) {
+        btn.classList.add('confirming');
+        btn.textContent = t('btnDeleteConfirm');
+        timer = setTimeout(() => {
+          btn.classList.remove('confirming');
+          btn.textContent = t('btnSentClear');
+        }, 3000);
+        return;
+      }
+      clearTimeout(timer);
+      btn.classList.remove('confirming');
+      btn.textContent = t('btnSentClear');
+      await send(MSG.SENT_LOG_CLEAR);
+    });
+  }
+
   // ───────────── 自動重設 ─────────────
 
   function renderKeepalive() {
@@ -281,13 +499,20 @@
     }
     el.hidden = false;
     const st = keepalive || {};
-    const s = GQ.session.keepaliveStatus(usage, st, { queue, alarmAt, pollMs });
+    const s = GQ.session.keepaliveStatus(usage, st, {
+      queue,
+      alarmAt,
+      pollMs,
+      check: GQ.session.keepaliveOptions(GQ.settings.get())
+    });
     const time = s.time ? formatClock(s.time) : '?';
     let text = {
       paused: () => t('popupKeepalivePaused'),
       sending: () => t('popupKeepaliveSending'),
       next: () => t('popupKeepaliveNext', { time }),
       'weekly-full': () => t('popupKeepaliveWeeklyFull', { time }),
+      'weekly-threshold': () => t('popupKeepaliveWeeklyThreshold', { pct: GQ.settings.get().autoResetWeeklyMax }),
+      'outside-window': () => t('popupKeepaliveOutsideWindow', { time }),
       'no-data': () => t('popupKeepaliveNoData'),
       'queue-busy': () => t('popupKeepaliveQueueBusy'),
       cooldown: () => t('popupKeepaliveCooldown', { time }),
@@ -325,7 +550,7 @@
       const li = meta.closest('.item');
       const item = queue.find((i) => i.id === li.dataset.id);
       if (!item) return;
-      meta.textContent = t('metaResetAt', {
+      meta.textContent = t(meta.dataset.scheduled ? 'metaScheduledAt' : 'metaResetAt', {
         time: formatClock(resetAt),
         countdown: formatCountdown(resetAt - Date.now())
       });
@@ -375,7 +600,8 @@
 
   async function init() {
     document.getElementById('version').textContent = 'v' + chrome.runtime.getManifest().version;
-    const data = await chrome.storage.local.get([K.QUEUE, K.USAGE, K.KEEPALIVE, K.UPDATE]);
+    const data = await chrome.storage.local.get([K.QUEUE, K.USAGE, K.KEEPALIVE, K.UPDATE, K.SENT_LOG]);
+    sentLog = data[K.SENT_LOG] || [];
     update = data[K.UPDATE] || null;
     renderUpdate();
     queue = data[K.QUEUE] || [];
@@ -383,6 +609,10 @@
     keepalive = data[K.KEEPALIVE] || null;
     const settings = await GQ.settings.load();
     autoReset = settings.autoReset;
+    autoSend = settings.autoSend;
+    staleDays = settings.staleDays;
+    sentHistory = settings.sentHistory;
+    renderSent();
     pollMs = settings.pollMinutes * 60 * 1000;
     await loadAlarm();
     refreshIfStale();
@@ -398,6 +628,10 @@
         queue = changes[K.QUEUE].newValue || [];
         renderQueue();
       }
+      if (changes[K.SENT_LOG]) {
+        sentLog = changes[K.SENT_LOG].newValue || [];
+        renderSent();
+      }
       if (changes[K.USAGE]) {
         usage = changes[K.USAGE].newValue || null;
         renderUsage();
@@ -406,6 +640,16 @@
         const ns = changes[K.SETTINGS].newValue || {};
         document.getElementById('autoSendWarning').hidden = !ns.autoSend;
         autoReset = !!ns.autoReset;
+        if (sentHistory !== !!ns.sentHistory) {
+          sentHistory = !!ns.sentHistory;
+          renderSent();
+        }
+        const nextStale = GQ.settings.normalize(ns).staleDays;
+        if (autoSend !== !!ns.autoSend || staleDays !== nextStale) {
+          autoSend = !!ns.autoSend;
+          staleDays = nextStale;
+          renderQueue();
+        }
         if (ns.pollMinutes) pollMs = ns.pollMinutes * 60 * 1000;
         renderKeepalive();
       }

@@ -162,3 +162,8 @@ test('所有語系的 messages.json 鍵值與具名佔位符一致', () => {
     }
   }
 });
+
+test('zh_HK 是 zh_TW 的複本（沒有它的話，香港中文介面的 Chrome 會顯示英文）', () => {
+  const load = (loc) => JSON.parse(fs.readFileSync(path.join(ROOT, `_locales/${loc}/messages.json`), 'utf8'));
+  assert.deepEqual(load('zh_HK'), load('zh_TW'));
+});

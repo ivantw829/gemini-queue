@@ -1,0 +1,1013 @@
+{
+  "extName": {
+    "message": "Gemini Queue"
+  },
+  "extDescription": {
+    "message": "gemini.google.com 用量達上限時保存你要送出的訊息，額度重置後協助你送出。"
+  },
+  "htmlLang": {
+    "message": "zh-Hant"
+  },
+  "estimatedSuffix": {
+    "message": "（時間為估計）"
+  },
+  "countdownDone": {
+    "message": "已到時間"
+  },
+  "countdownDays": {
+    "message": "{days} 天 {rest}"
+  },
+  "toastQueued": {
+    "message": "用量已滿，訊息已排入佇列，預計 {time} 重置"
+  },
+  "toastHasAttachment": {
+    "message": "這則訊息有無法保存的附件（例如 Google 雲端硬碟檔案、擴充功能載入前已加入的檔案），無法排隊，已照原本方式處理"
+  },
+  "toastSaveFailed": {
+    "message": "訊息保存失敗，文字仍保留在輸入框，請勿關閉分頁"
+  },
+  "toastClearFailed": {
+    "message": "訊息已存入佇列，但無法清空輸入框，請手動清除"
+  },
+  "toastEditorChangedNotCleared": {
+    "message": "訊息已存入佇列；等待期間輸入框內容有變更，因此沒有清空"
+  },
+  "toastUsageRecovered": {
+    "message": "重新檢查後額度似乎已恢復，請再按一次送出"
+  },
+  "toastManualSendDetected": {
+    "message": "偵測到你已手動送出佇列中的相同內容，已從佇列移除"
+  },
+  "toastSelectorMissing": {
+    "message": "Gemini Queue 找不到頁面元素「{name}」，gemini.google.com 介面可能已改版。請到設定頁開啟 debug log 並回報。"
+  },
+  "toastExtensionReloaded": {
+    "message": "Gemini Queue 已更新或重新載入，請重新整理此頁面"
+  },
+  "toastRestoreError": {
+    "message": "還原訊息時發生錯誤，訊息仍保留在佇列"
+  },
+  "toastStillFull": {
+    "message": "用量仍未重置，預計 {time} 重置，訊息繼續保留在佇列"
+  },
+  "toastMarkedSent": {
+    "message": "已標記為已送出並從佇列移除"
+  },
+  "toastCopied": {
+    "message": "已複製"
+  },
+  "toastCopyFailed": {
+    "message": "複製失敗，請從 popup 開啟編輯手動複製"
+  },
+  "toastCancelled": {
+    "message": "已從佇列移除，文字保留在輸入框"
+  },
+  "toastKeptInQueue": {
+    "message": "訊息保留在佇列，可稍後從工具列圖示再試"
+  },
+  "toastAlreadyHandled": {
+    "message": "這則訊息已經被處理（送出或刪除）"
+  },
+  "toastClaimRejected": {
+    "message": "這則訊息正在其他分頁送出，或已送出，為避免重複已略過"
+  },
+  "toastEditorEmpty": {
+    "message": "輸入框是空的，未送出；訊息仍保留在佇列"
+  },
+  "toastSent": {
+    "message": "佇列訊息已送出"
+  },
+  "toastSentWeak": {
+    "message": "佇列訊息應已送出（無法確認訊息氣泡，介面可能已改版）"
+  },
+  "toastSendFailed": {
+    "message": "無法確認訊息已送出，已保留在佇列並標記為失敗，請檢查對話"
+  },
+  "toastWaitingForResponse": {
+    "message": "同一對話還有排隊的訊息，等目前回應完成後繼續"
+  },
+  "barRestored": {
+    "message": "已還原訊息，要送出嗎？"
+  },
+  "barAutoSendCountdown": {
+    "message": "已還原訊息，將於 {seconds} 秒後自動送出"
+  },
+  "barConversationMissing": {
+    "message": "原對話可能已不存在或網址已變更，要在目前這個對話送出嗎？"
+  },
+  "barDuplicate": {
+    "message": "對話中已有相同內容，可能已經送出過。"
+  },
+  "barEditorNotEmpty": {
+    "message": "輸入框已有其他內容，還原會覆蓋它。"
+  },
+  "barFillFailed": {
+    "message": "無法自動填入輸入框（介面可能已改版）。可複製文字後手動貼上，訊息仍保留在佇列。"
+  },
+  "btnSend": {
+    "message": "送出"
+  },
+  "btnSendNow": {
+    "message": "立即送出"
+  },
+  "btnCancel": {
+    "message": "取消"
+  },
+  "btnCancelAutoSend": {
+    "message": "取消自動送出"
+  },
+  "btnKeepInQueue": {
+    "message": "保留在佇列"
+  },
+  "btnSendHere": {
+    "message": "在此對話送出"
+  },
+  "btnMarkSent": {
+    "message": "標記為已送出"
+  },
+  "btnRestoreAnyway": {
+    "message": "仍要還原"
+  },
+  "btnOverwrite": {
+    "message": "覆蓋"
+  },
+  "btnCopyText": {
+    "message": "複製文字"
+  },
+  "btnClose": {
+    "message": "關閉"
+  },
+  "notifyReadyTitle": {
+    "message": "Gemini 額度已重置"
+  },
+  "notifyReadyBody": {
+    "message": "佇列中有 {count} 則訊息可以送出，點此開啟原對話。"
+  },
+  "notifyReadyBodyUnverified": {
+    "message": "預計已重置（尚未確認），佇列中有 {count} 則訊息，點此開啟原對話。"
+  },
+  "notifyAutoSendBody": {
+    "message": "正在自動送出佇列中的 {count} 則訊息。"
+  },
+  "notifyCheckFailedTitle": {
+    "message": "Gemini Queue：無法確認額度已重置"
+  },
+  "notifyCheckFailedBody": {
+    "message": "已重試 10 次仍顯示用量已滿。訊息仍保留在佇列，開啟 gemini.google.com 時會再自動檢查。"
+  },
+  "popupRefresh": {
+    "message": "重新查詢用量"
+  },
+  "popupOptions": {
+    "message": "設定"
+  },
+  "popupAutoSendOn": {
+    "message": "⚠ 已開啟「重置後自動送出」"
+  },
+  "popupSaveFailed": {
+    "message": "儲存失敗（訊息可能正在送出）"
+  },
+  "usageSession": {
+    "message": "目前用量（5 小時）"
+  },
+  "usageWeekly": {
+    "message": "每週上限"
+  },
+  "usageResetAt": {
+    "message": "{time} 重置 · 剩 {countdown}"
+  },
+  "usageFullUntil": {
+    "message": "用量已滿 · {time} 重置（剩 {countdown}）"
+  },
+  "usageAvailable": {
+    "message": "額度可用"
+  },
+  "usageUnknown": {
+    "message": "無法判斷用量狀態"
+  },
+  "usageSourceLine": {
+    "message": "來源：{source} · {ago} 分鐘前更新"
+  },
+  "usageEndpointError": {
+    "message": "讀取 /usage 失敗"
+  },
+  "usageNeedTab": {
+    "message": "無法讀取 gemini.google.com/usage（請確認已在 Chrome 登入 Gemini）"
+  },
+  "sourceApi": {
+    "message": "gemini.google.com/usage"
+  },
+  "sourceApiDom": {
+    "message": "gemini.google.com/usage＋頁面提示"
+  },
+  "sourceDom": {
+    "message": "頁面提示偵測"
+  },
+  "sourceSimulated": {
+    "message": "模擬（debug）"
+  },
+  "sourceNone": {
+    "message": "無"
+  },
+  "queueTitle": {
+    "message": "佇列"
+  },
+  "queueEmpty": {
+    "message": "目前沒有排隊的訊息"
+  },
+  "statusWaiting": {
+    "message": "等待重置"
+  },
+  "statusReady": {
+    "message": "可送出"
+  },
+  "statusFailed": {
+    "message": "失敗"
+  },
+  "statusSending": {
+    "message": "送出中"
+  },
+  "convNew": {
+    "message": "新對話"
+  },
+  "metaResetAt": {
+    "message": "預計 {time} 重置（剩 {countdown}）"
+  },
+  "metaReady": {
+    "message": "額度已重置，點「立即嘗試」或通知送出"
+  },
+  "metaReadyUnverified": {
+    "message": "預計已重置（尚未確認）"
+  },
+  "metaGaveUp": {
+    "message": "多次確認仍未重置"
+  },
+  "errTabClosed": {
+    "message": "送出過程中分頁被關閉，請確認對話中是否已送出"
+  },
+  "errInterrupted": {
+    "message": "送出過程中斷，請確認對話中是否已送出"
+  },
+  "errNotDetected": {
+    "message": "按下送出後沒有在對話中看到訊息"
+  },
+  "errSendButton": {
+    "message": "找不到可用的送出按鈕"
+  },
+  "errGeneric": {
+    "message": "錯誤：{code}"
+  },
+  "btnEdit": {
+    "message": "編輯"
+  },
+  "btnSave": {
+    "message": "儲存"
+  },
+  "btnTryNow": {
+    "message": "立即嘗試"
+  },
+  "btnDelete": {
+    "message": "刪除"
+  },
+  "btnDeleteConfirm": {
+    "message": "確定刪除？"
+  },
+  "btnRefresh": {
+    "message": "重新整理"
+  },
+  "optionsTitle": {
+    "message": "Gemini Queue 設定"
+  },
+  "optionsIntro": {
+    "message": "所有資料只存在本機（chrome.storage.local），不會上傳到任何伺服器。"
+  },
+  "optSectionSend": {
+    "message": "送出"
+  },
+  "optSectionNotify": {
+    "message": "通知"
+  },
+  "optNavLabel": {
+    "message": "設定區塊"
+  },
+  "optAutoSend": {
+    "message": "重置後自動送出（不需確認）"
+  },
+  "optAutoSendDesc": {
+    "message": "額度重置後自動開啟原對話、填入文字並在 3 秒倒數後送出。"
+  },
+  "optAutoSendWarning": {
+    "message": "⚠ 警告：開啟後，排隊的訊息會在你不在電腦前時自動送出到 gemini.google.com，並可能自動開啟或切換分頁。若對話情境已改變，送出的內容可能不再合適。送出後無法撤回。預設關閉，建議只在你確定需要時開啟。"
+  },
+  "optAutoSendConfirm": {
+    "message": "確定要開啟「重置後自動送出」嗎？\n\n排隊的訊息會在額度重置後自動送出，不再詢問你。"
+  },
+  "optNotifications": {
+    "message": "桌面通知"
+  },
+  "optNotificationsDesc": {
+    "message": "額度重置時發出通知，點擊通知開啟原對話。關閉後只會在工具列圖示顯示數量。"
+  },
+  "optPollMinutes": {
+    "message": "用量輪詢頻率（分鐘）"
+  },
+  "optPollMinutesDesc": {
+    "message": "開著 gemini.google.com 分頁時多久檢查一次狀態（1–30，預設 2）。多個分頁會共用結果。"
+  },
+  "optSectionDebug": {
+    "message": "除錯"
+  },
+  "optDebugLog": {
+    "message": "記錄 debug log"
+  },
+  "optDebugLogDesc": {
+    "message": "記錄偵測、排隊、送出等事件，方便回報問題。"
+  },
+  "optSimulate": {
+    "message": "模擬「用量已滿」"
+  },
+  "optSimulateDesc": {
+    "message": "不必真的用完額度即可測試：開啟後送出會被排隊，並在指定分鐘數後視為已重置。"
+  },
+  "optSimulateActive": {
+    "message": "模擬中：{time} 重置（剩 {countdown}）"
+  },
+  "optSimulateEnded": {
+    "message": "模擬的重置時間已到，目前視為額度可用；關閉再開啟可重新開始。"
+  },
+  "optMinutes": {
+    "message": "分鐘後重置"
+  },
+  "optLogs": {
+    "message": "Debug log"
+  },
+  "optLogCount": {
+    "message": "{count} 筆"
+  },
+  "optLogsPrivacy": {
+    "message": "log 只記錄事件、id、文字長度與狀態，不記錄訊息內容。"
+  },
+  "btnCopyLogs": {
+    "message": "複製 log"
+  },
+  "btnClearLogs": {
+    "message": "清除 log"
+  },
+  "optSectionData": {
+    "message": "資料"
+  },
+  "optClearAllDesc": {
+    "message": "刪除佇列中的所有訊息、用量快取與統計、已送出紀錄、log 與設定，並取消所有排程。需要的話，先匯出備份。"
+  },
+  "btnClearAll": {
+    "message": "清除所有資料"
+  },
+  "optClearAllConfirm": {
+    "message": "確定要清除所有資料嗎？佇列中尚未送出的訊息會被永久刪除。"
+  },
+  "optCleared": {
+    "message": "已清除所有資料"
+  },
+  "optSaved": {
+    "message": "已儲存"
+  },
+  "toastDraftSaved": {
+    "message": "輸入框原有的草稿已存入佇列（標記為草稿，不會自動送出）"
+  },
+  "toastRetryReload": {
+    "message": "頁面狀態尚未更新，重新整理後再試一次"
+  },
+  "toastWrongConversation": {
+    "message": "目前不是原本的對話，改為開啟原對話再送出"
+  },
+  "toastAutoSendGaveUp": {
+    "message": "無法自動送出，訊息已保留在佇列並標記為失敗"
+  },
+  "notifyAutoFailedTitle": {
+    "message": "Gemini Queue：自動送出未完成"
+  },
+  "notifyAutoFailedBody": {
+    "message": "有 1 則訊息無法自動送出（{reason}），仍保留在佇列。點此開啟原對話。"
+  },
+  "reasonConversationMissing": {
+    "message": "原對話已不存在"
+  },
+  "reasonSendButton": {
+    "message": "找不到可用的送出按鈕"
+  },
+  "reasonNotSent": {
+    "message": "按下送出後沒有反應"
+  },
+  "reasonUncertain": {
+    "message": "無法確認是否已送出，為避免重複不再自動重試"
+  },
+  "reasonFillFailed": {
+    "message": "無法填入輸入框"
+  },
+  "reasonEditor": {
+    "message": "找不到輸入框"
+  },
+  "reasonStaleLimit": {
+    "message": "頁面持續顯示用量上限"
+  },
+  "reasonGeneric": {
+    "message": "發生未預期的錯誤"
+  },
+  "popupDraftTag": {
+    "message": "草稿"
+  },
+  "reasonDuplicate": {
+    "message": "對話中已有相同內容，可能已經送出過"
+  },
+  "reasonNewChatUrl": {
+    "message": "無法取得新對話的網址，為避免送到別的對話已停止"
+  },
+  "optSectionAbout": {
+    "message": "關於"
+  },
+  "optVersion": {
+    "message": "版本"
+  },
+  "optGithub": {
+    "message": "GitHub 專案"
+  },
+  "optDeveloper": {
+    "message": "開發者"
+  },
+  "optSectionAutoReset": {
+    "message": "自動重設"
+  },
+  "optAutoReset": {
+    "message": "工作階段歸零時自動送出一則訊息"
+  },
+  "optAutoResetDesc": {
+    "message": "Gemini 的 5 小時算力循環歸零後，開啟此選項會自動透過 /usage 確認歸零，並在專用對話送出一則短訊息（預設 4 Hydrogen／低），讓下一個工作階段馬上開始倒數。"
+  },
+  "optAutoResetWarning": {
+    "message": "⚠ 注意：需要 Chrome 保持開啟、電腦不能睡眠（macOS 可在終端機執行 caffeinate -i，或在「電池／能源」設定中避免睡眠）、gemini.google.com 保持登入。送出時會自動開啟或切換到專用對話，並把 Chrome 視窗帶到最前面（沒有限定時段的話，白天也會）。每次送出會用掉少量額度。每週上限已滿時不會送出。連續失敗 3 次會暫停，直到你再次使用 Gemini 或重新開啟此設定。"
+  },
+  "optAutoResetConfirm": {
+    "message": "確定要開啟「自動重設」嗎？\n\n每次 5 小時工作階段結束時，會自動在專用對話送出一則訊息，並把 Chrome 視窗帶到最前面。"
+  },
+  "optAutoResetText": {
+    "message": "要送出的訊息"
+  },
+  "optAutoResetTextDesc": {
+    "message": "越短越省額度（最多 200 字）"
+  },
+  "optAutoResetModel": {
+    "message": "使用的模型"
+  },
+  "optAutoResetModelDesc": {
+    "message": "送出前嘗試在專用對話的模型選單切換。專用對話剛建立的那一則會用目前的模型送出，之後才會切換。切換失敗或介面無此選項時，會照樣用目前的模型送出。"
+  },
+  "optModelNone": {
+    "message": "不切換"
+  },
+  "optAutoResetEffort": {
+    "message": "思考程度"
+  },
+  "optAutoResetEffortDesc": {
+    "message": "對應 Gemini 模型選單底部的「思考程度」（預設「低」最快速省額度）"
+  },
+  "optEffortLow": {
+    "message": "低（快速高效）"
+  },
+  "optEffortMedium": {
+    "message": "中等（適中）"
+  },
+  "optEffortHigh": {
+    "message": "高（詳盡）"
+  },
+  "optEffortNone": {
+    "message": "不調整"
+  },
+  "kaModelOk": {
+    "message": "模型：{model}"
+  },
+  "kaModelNewChat": {
+    "message": "模型：新的專用對話先用目前模型送出，下次切換"
+  },
+  "kaModelFailed": {
+    "message": "模型切換失敗（{reason}），已用目前模型送出"
+  },
+  "popupKeepaliveTag": {
+    "message": "自動重設"
+  },
+  "popupKeepaliveNext": {
+    "message": "自動重設：開啟 · 約 {time} 送出"
+  },
+  "popupKeepalivePaused": {
+    "message": "自動重設：連續失敗，已暫停（再次使用 Gemini 或重新開啟設定後恢復）"
+  },
+  "popupKeepaliveLastError": {
+    "message": "上次失敗：{reason}"
+  },
+  "toastKeepalive": {
+    "message": "自動重設：送出訊息讓下一個工作階段開始倒數"
+  },
+  "notifyKeepaliveFailedTitle": {
+    "message": "Gemini Queue：自動重設未完成"
+  },
+  "notifyKeepaliveFailedBody": {
+    "message": "無法送出自動重設訊息（{reason}），稍後會再試一次。"
+  },
+  "notifyKeepalivePausedBody": {
+    "message": "自動重設連續失敗（{reason}），已暫停。再次使用 Gemini 或重新開啟設定後會恢復。"
+  },
+  "popupKeepaliveWeeklyFull": {
+    "message": "自動重設：每週上限已滿，{time} 重置後再送"
+  },
+  "popupKeepaliveNoData": {
+    "message": "自動重設：尚未讀到 /usage 用量資料，點右上角的循環箭頭圖示更新"
+  },
+  "popupKeepaliveSoon": {
+    "message": "自動重設：開啟 · 工作階段已歸零，約 {time} 送出"
+  },
+  "popupKeepaliveSoonNoTime": {
+    "message": "自動重設：開啟 · 工作階段已歸零，即將送出"
+  },
+  "popupKeepaliveCooldown": {
+    "message": "自動重設：10 分鐘內剛嘗試過，約 {time} 再送"
+  },
+  "popupKeepaliveSending": {
+    "message": "自動重設：正在送出"
+  },
+  "popupKeepaliveQueueBusy": {
+    "message": "自動重設：佇列的訊息正在送出，由它開始新的工作階段"
+  },
+  "usageResetPassed": {
+    "message": "已到重置時間，正在更新用量…"
+  },
+  "kaLastCheckNone": {
+    "message": "最後一次檢查：尚無紀錄（開著 gemini.google.com 分頁幾分鐘後就會有）"
+  },
+  "kaLastCheck": {
+    "message": "最後一次檢查：{time} · {result}"
+  },
+  "kaSessionEnd": {
+    "message": "工作階段 {time} 結束"
+  },
+  "kaLastSent": {
+    "message": "上次送出：{time}"
+  },
+  "kaResultTriggered": {
+    "message": "已送出自動重設訊息"
+  },
+  "kaResultSessionActive": {
+    "message": "工作階段進行中，結束後送出"
+  },
+  "kaResultRecentlySent": {
+    "message": "剛送過，等這個工作階段結束"
+  },
+  "kaResultWeeklyFull": {
+    "message": "每週上限已滿，不送"
+  },
+  "kaResultNoUsageData": {
+    "message": "尚未讀到 /usage 用量資料，暫時無法判斷"
+  },
+  "kaResultCooldown": {
+    "message": "10 分鐘內剛嘗試過，稍後再試"
+  },
+  "kaResultPaused": {
+    "message": "連續失敗 3 次，已暫停"
+  },
+  "kaResultQueueBusy": {
+    "message": "佇列的訊息正在送出，由它開始新的工作階段"
+  },
+  "kaResultAlreadyQueued": {
+    "message": "自動重設訊息已在處理中"
+  },
+  "kaResultDisabled": {
+    "message": "自動重設已關閉"
+  },
+  "kaResultUnknown": {
+    "message": "{result}"
+  },
+  "toastQueuedWithFiles": {
+    "message": "用量已滿，訊息與 {count} 個附件已排入佇列，預計 {time} 重置"
+  },
+  "toastAttachmentTooLarge": {
+    "message": "有附件超過 30MB，無法排隊（已照原本方式處理）"
+  },
+  "toastAttachmentTooMany": {
+    "message": "附件超過 20 個，無法排隊（已照原本方式處理）"
+  },
+  "toastAttachmentStorageFull": {
+    "message": "佇列中的附件已達 300MB 上限，這則訊息沒有排隊（內容仍在輸入框）"
+  },
+  "toastAttachmentSaveFailed": {
+    "message": "附件無法存入佇列，這則訊息沒有排隊（內容仍在輸入框）"
+  },
+  "toastAttachmentsNotRemoved": {
+    "message": "訊息已排隊，但輸入區的附件沒辦法自動移除，請手動移除"
+  },
+  "toastAttaching": {
+    "message": "正在把 {count} 個附件加回輸入區…"
+  },
+  "toastAttachmentsNotReady": {
+    "message": "附件還在上傳或數量不符，已保留在佇列"
+  },
+  "barFilesSuffix": {
+    "message": "　＋{count} 個附件"
+  },
+  "barComposerHasAttachments": {
+    "message": "輸入區已經有附件。要先移除，還是和佇列中的訊息一起送出？"
+  },
+  "btnRecheckAttachments": {
+    "message": "我已移除，重新檢查"
+  },
+  "btnSendTogether": {
+    "message": "一起送出"
+  },
+  "barAttachmentsMissing": {
+    "message": "找不到這則訊息的附件（可能已被清除）。"
+  },
+  "btnSendTextOnly": {
+    "message": "只送文字"
+  },
+  "barAttachFailed": {
+    "message": "附件沒辦法自動加回輸入區。可以先下載附件、自己加入後再按「我已加好，繼續」。"
+  },
+  "btnDownloadAttachments": {
+    "message": "下載附件"
+  },
+  "btnAttachedManually": {
+    "message": "我已加好，繼續"
+  },
+  "reasonAttachFailed": {
+    "message": "附件無法加回輸入區或上傳逾時"
+  },
+  "reasonAttachmentsMissing": {
+    "message": "找不到這則訊息的附件"
+  },
+  "reasonComposerHasAttachments": {
+    "message": "輸入區已有其他附件，為避免一起送出已停止"
+  },
+  "popupFiles": {
+    "message": "📎 {count} 個附件（{size}）：{names}"
+  },
+  "notifyUpdateTitle": {
+    "message": "Gemini Queue 有新版本"
+  },
+  "notifyUpdateBody": {
+    "message": "新版本 v{version} 已推出（目前 v{current}）。點這裡看更新步驟。"
+  },
+  "updateAvailable": {
+    "message": "有新版本 v{version}"
+  },
+  "updateHowTo": {
+    "message": "如何更新"
+  },
+  "updateDone": {
+    "message": "已更新到 v{version}"
+  },
+  "updateChanges": {
+    "message": "看更新內容"
+  },
+  "btnDismiss": {
+    "message": "不再提示"
+  },
+  "optSectionUpdate": {
+    "message": "更新"
+  },
+  "optUpdateCheck": {
+    "message": "自動檢查新版本"
+  },
+  "optUpdateCheckDesc": {
+    "message": "每天一次，只讀取 GitHub 上的版本號，不會送出任何資料。有新版本時發一次通知，工具列小視窗也會顯示提示。從 Chrome 線上應用程式商店安裝時不會檢查（商店會自動更新）。"
+  },
+  "optUpdateNever": {
+    "message": "還沒檢查過"
+  },
+  "optUpdateLatest": {
+    "message": "最後檢查：{time}，已是最新版本（v{version}）"
+  },
+  "optUpdateNewer": {
+    "message": "最後檢查：{time}，有新版本 v{version}"
+  },
+  "optUpdateError": {
+    "message": "最後檢查：{time}，檢查失敗（{error}），明天會再試"
+  },
+  "optUpdateStore": {
+    "message": "從商店安裝，Chrome 會自動更新，不需要檢查"
+  },
+  "optGuide": {
+    "message": "使用教學"
+  },
+  "optGuideLink": {
+    "message": "新手教學：從安裝到使用"
+  },
+  "usageUnknownOpenGemini": {
+    "message": "尚無用量資料，點右上角的循環箭頭圖示讀取 gemini.google.com/usage"
+  },
+  "usageDomStandby": {
+    "message": "頁面偵測模式 · 目前未見上限提示"
+  },
+  "convGem": {
+    "message": "Gem 新對話"
+  },
+  "optModelHydrogen": {
+    "message": "4 Hydrogen（最省額度）"
+  },
+  "optModelAuto": {
+    "message": "自動（依需求調整）"
+  },
+  "optModelNeon": {
+    "message": "4 Neon（深入分析）"
+  },
+  "optModelCarbon": {
+    "message": "4 Carbon（程式與複雜任務）"
+  },
+  "usageFetchingPage": {
+    "message": "正在讀取 gemini.google.com/usage…"
+  },
+  "optReplyQueue": {
+    "message": "回應生成中也能送出（排隊等回完）"
+  },
+  "optReplyQueueDesc": {
+    "message": "Gemini 還在回覆時按送出，訊息會先排隊，回完後在 3 秒倒數後依序自動送出。關閉後恢復 Gemini 原本的行為（要等回完才能送）。"
+  },
+  "toastReplyQueued": {
+    "message": "Gemini 還在回覆，訊息已排隊，回完後會自動送出"
+  },
+  "toastReplyQueuedWithFiles": {
+    "message": "Gemini 還在回覆，訊息與 {count} 個附件已排隊，回完後會自動送出"
+  },
+  "toastReplyNewChatFailed": {
+    "message": "新對話還沒建立完成，無法排隊。文字仍保留在輸入框，等回完再送出"
+  },
+  "toastReplyLimitHit": {
+    "message": "用量已滿，排隊的訊息改為等額度重置，預計 {time} 重置"
+  },
+  "toastReplyRemoved": {
+    "message": "已從排隊移除 {count} 則訊息"
+  },
+  "barReplyCountdown": {
+    "message": "回應已完成，{seconds} 秒後送出下一則"
+  },
+  "chipReplyPending": {
+    "message": "回應完成後將送出 {count} 則"
+  },
+  "chipReplyEditorBusy": {
+    "message": "排隊中 {count} 則：輸入框有內容，送出或清空後繼續"
+  },
+  "btnSkipNext": {
+    "message": "取消下一則"
+  },
+  "btnClearReplyQueue": {
+    "message": "全部清除"
+  },
+  "statusAfterReply": {
+    "message": "等回應"
+  },
+  "metaAfterReply": {
+    "message": "原分頁中的回應完成後自動送出"
+  },
+  "optSectionDisplay": {
+    "message": "顯示"
+  },
+  "optChangelog": {
+    "message": "更新紀錄"
+  },
+  "optChangelogLink": {
+    "message": "每個版本新增和修正的內容"
+  },
+  "optBadgeMode": {
+    "message": "佇列是空的時候，工具列圖示顯示"
+  },
+  "optBadgeModeDesc": {
+    "message": "佇列有訊息時，一律顯示則數。"
+  },
+  "optBadgeOff": {
+    "message": "不顯示"
+  },
+  "optBadgePercent": {
+    "message": "工作階段用量（%）"
+  },
+  "optBadgeCountdown": {
+    "message": "離工作階段重置的時間"
+  },
+  "optUsageWarn": {
+    "message": "用量快滿時提醒我"
+  },
+  "optUsageWarnDesc": {
+    "message": "工作階段或每週用量超過每個門檻時，各通知一次。最多三個門檻，用逗號分隔。需要開啟桌面通知。"
+  },
+  "notifyUsageWarnTitle": {
+    "message": "Gemini 用量已達 {pct}%"
+  },
+  "notifyUsageWarnSession": {
+    "message": "5 小時工作階段已用 {pct}%，{time} 重置。"
+  },
+  "notifyUsageWarnWeekly": {
+    "message": "每週用量已用 {pct}%，{time} 重置。"
+  },
+  "optNotifySent": {
+    "message": "自動送出成功後通知我"
+  },
+  "optNotifySentDesc": {
+    "message": "沒開的話，只有自動送出失敗時才會通知。需要開啟桌面通知。"
+  },
+  "notifySentTitle": {
+    "message": "排隊的訊息已送出"
+  },
+  "notifySentBody": {
+    "message": "已自動送出 {count} 則訊息，點此開啟對話。"
+  },
+  "btnMoveUp": {
+    "message": "上移（較早送出）"
+  },
+  "btnMoveDown": {
+    "message": "下移（較晚送出）"
+  },
+  "btnBulkRetry": {
+    "message": "重試失敗的（{count}）"
+  },
+  "btnBulkDeleteFailed": {
+    "message": "清除失敗的（{count}）"
+  },
+  "btnBulkClear": {
+    "message": "清空佇列（{count}）"
+  },
+  "bulkRetrySkipped": {
+    "message": "有 {count} 則可能已經送出，沒有一起重試。請先到對話確認，再逐則按「立即嘗試」。"
+  },
+  "btnManualOn": {
+    "message": "這則要我確認"
+  },
+  "btnManualOnTitle": {
+    "message": "這則不要自動送出，等你按「立即嘗試」並確認後才送。"
+  },
+  "btnManualOff": {
+    "message": "改回自動送出"
+  },
+  "btnManualOffTitle": {
+    "message": "和其他訊息一樣，重置後自動送出。"
+  },
+  "metaManualOnly": {
+    "message": "這則不會自動送出，要送的時候請按「立即嘗試」。"
+  },
+  "optStaleDays": {
+    "message": "放太久的訊息不自動送出"
+  },
+  "optStaleDaysDesc": {
+    "message": "額度重置後超過這個天數還沒送出的訊息（例如電腦關機好幾天），不再自動送出，要你自己按「立即嘗試」。填 0 表示不限制。只在開啟自動送出時有作用。"
+  },
+  "optDays": {
+    "message": "天"
+  },
+  "metaStale": {
+    "message": "已經放超過 {days} 天，不會自動送出。要送請按「立即嘗試」。"
+  },
+  "optAutoResetWindow": {
+    "message": "只在這個時段自動重設"
+  },
+  "optAutoResetWindowDesc": {
+    "message": "時段外不會送出。工作階段在時段外結束的話，等時段開始才送，所以每天的第一個工作階段會從這個時間開始。使用這台電腦的時間；結束時間可以早於開始時間，表示跨過午夜。"
+  },
+  "optAutoResetWeeklyMax": {
+    "message": "每週用量達到多少就暫停"
+  },
+  "optAutoResetWeeklyMaxDesc": {
+    "message": "每則自動重設訊息都會用掉一點每週額度。超過這個百分比就不再送，等每週額度重置。填 0 表示不限制。"
+  },
+  "popupKeepaliveWeeklyThreshold": {
+    "message": "自動重設：每週用量已達 {pct}% 以上，暫停中"
+  },
+  "popupKeepaliveOutsideWindow": {
+    "message": "自動重設：開啟 · 現在不在設定的時段，約 {time} 送出"
+  },
+  "kaResultWeeklyThreshold": {
+    "message": "每週用量超過設定的百分比，不送"
+  },
+  "kaResultOutsideWindow": {
+    "message": "不在設定的時段，不送"
+  },
+  "optRestoreModel": {
+    "message": "記住排隊時選的模型"
+  },
+  "optRestoreModelDesc": {
+    "message": "排隊的訊息送出前，會把對話切回你排隊當下選的模型（自動、4 Hydrogen、4 Neon 或 4 Carbon）。新對話頁不切換，因為在那裡切換會改到你的預設模型。切換失敗時照樣用目前的模型送出。"
+  },
+  "toastModelNewChat": {
+    "message": "這則訊息排隊時用的是 {model}。新對話不會自動切換模型，需要的話請在送出前自己切換。"
+  },
+  "toastModelFailed": {
+    "message": "無法切回 {model}，送出前請確認模型。"
+  },
+  "popupModelTitle": {
+    "message": "排隊時用的模型：{model}"
+  },
+  "optBackupDesc": {
+    "message": "把設定與佇列裡的訊息文字存成這台電腦上的檔案，或從檔案載回來。附件不含在內。匯入的訊息一律是草稿，不會自動送出；「自動送出」與「自動重設」維持目前的設定。"
+  },
+  "btnExport": {
+    "message": "匯出備份"
+  },
+  "btnImport": {
+    "message": "匯入備份"
+  },
+  "optExported": {
+    "message": "已匯出（{count} 則訊息）"
+  },
+  "optImported": {
+    "message": "匯入完成，{items} 則訊息已加進佇列（草稿）。"
+  },
+  "optImportFailed": {
+    "message": "這個檔案不是 Gemini Queue 的備份檔。"
+  },
+  "optSectionStats": {
+    "message": "用量統計"
+  },
+  "optStatsDesc": {
+    "message": "每個 5 小時工作階段與每一週看到的最高用量，以及碰到上限的時間。開著 gemini.google.com 分頁時記在這台電腦上，每週重置前 10 分鐘會再抓一次用量；只有數字，工作階段保留約兩週，每週用量保留 12 週。"
+  },
+  "optStatsSummary": {
+    "message": "最近 7 天：{sessions} 個工作階段，碰到上限 {hits} 次，平均最高用量 {avg}%。"
+  },
+  "optStatsNone": {
+    "message": "還沒有紀錄。"
+  },
+  "optStatsColEnd": {
+    "message": "工作階段結束"
+  },
+  "optStatsColPeak": {
+    "message": "最高用量"
+  },
+  "optStatsColHit": {
+    "message": "碰到上限的時間"
+  },
+  "optStatsWeeklyTitle": {
+    "message": "每週用量"
+  },
+  "optStatsWeeklyNone": {
+    "message": "還沒有每週紀錄。"
+  },
+  "optStatsWeeklyColEnd": {
+    "message": "每週重置"
+  },
+  "optStatsWeeklyCurrent": {
+    "message": "本週"
+  },
+  "optUsageTag": {
+    "message": "在 gemini.google.com 頁面上顯示用量"
+  },
+  "optUsageTagDesc": {
+    "message": "右下角的小標籤，顯示工作階段用量、離重置的時間與佇列則數。它不能點，也不會擋住任何按鈕。"
+  },
+  "usageTagReset": {
+    "message": "{time} 後重置"
+  },
+  "usageTagQueue": {
+    "message": "佇列 {count} 則"
+  },
+  "optSentHistory": {
+    "message": "保留已送出的訊息"
+  },
+  "optSentHistoryDesc": {
+    "message": "把最近 50 則送出的排隊訊息文字留在這台電腦上，點工具列圖示就能複製或重新排隊。預設關閉：訊息送出後就刪除。關掉這個設定會刪除已保留的內容。"
+  },
+  "sentTitle": {
+    "message": "已送出"
+  },
+  "btnSentClear": {
+    "message": "清除已送出紀錄"
+  },
+  "btnRequeue": {
+    "message": "重新排隊"
+  },
+  "sentTruncated": {
+    "message": "這則訊息太長，只保留了前面的部分。"
+  },
+  "scheduleTitle": {
+    "message": "定時送出"
+  },
+  "scheduleDesc": {
+    "message": "先在你正在看的 gemini.google.com 分頁把訊息打好，再在這裡選時間。訊息會移進佇列；到時間後照常先確認用量：開著自動送出就直接送，否則發通知給你。"
+  },
+  "btnSchedule": {
+    "message": "排到這個時間"
+  },
+  "scheduleBadTime": {
+    "message": "請選一個未來的時間，最遠 30 天內。"
+  },
+  "scheduleNoTab": {
+    "message": "請先切到 gemini.google.com 分頁，在輸入框打好訊息，再點一次工具列圖示。"
+  },
+  "scheduleNotReady": {
+    "message": "gemini.google.com 分頁還沒準備好，請重新整理後再試。"
+  },
+  "scheduleEmpty": {
+    "message": "輸入框是空的，請先打好訊息。"
+  },
+  "scheduleDone": {
+    "message": "已排到 {time} 送出。"
+  },
+  "toastScheduled": {
+    "message": "訊息已排到 {time} 送出，並移進佇列"
+  },
+  "metaScheduledAt": {
+    "message": "排定 {time} 送出（剩 {countdown}）"
+  }
+}

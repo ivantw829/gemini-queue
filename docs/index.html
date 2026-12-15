@@ -121,6 +121,10 @@
           "多 Google 帳號（/u/n）與 Gems 支援",
           "額度重置後桌面通知與一鍵還原送出",
           "選用的自動重設工作階段",
+          "定時送出與記住排隊時的模型",
+          "用量快滿提醒、工具列徽章與頁面用量小標",
+          "調整佇列順序、批次重試與備份匯出入",
+          "工作階段與每週用量統計",
           "100% 本機儲存、無伺服器"
         ],
         "offers": {
@@ -357,6 +361,7 @@
                   <div class="demo-item-top">
                     <span class="badge badge-waiting" id="demoBadge">等待重置</span>
                     <span class="demo-conv">a8f2…</span>
+                    <span class="demo-item-model">4 Neon</span>
                     <span class="demo-item-clock">14:18</span>
                   </div>
                   <p class="demo-item-text">請幫我整理這份規格書的 API 變更重點，並列出潛在的相容性風險...</p>
@@ -467,9 +472,29 @@
             <p>確認存檔成功才清空輸入框；還原時若 Gemini 編輯器改版導致填入失敗，訊息保留在佇列並提供一鍵「複製文字」保底。</p>
           </article>
           <article class="feature-item">
+            <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12"></path><path d="M4 12h7"></path><path d="M4 18h5"></path><circle cx="17" cy="16" r="4.5"></circle><polyline points="17 13.6 17 16 18.6 17"></polyline></svg>
+            <h3>回覆中也能先送</h3>
+            <p>Gemini 還在回覆時照常按 Enter，訊息先排隊，回完後倒數 3 秒依序自動送出；輸入框上方的提示列可以取消下一則或全部清除，你正在打字時不會搶著送。</p>
+          </article>
+          <article class="feature-item">
+            <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><polyline points="12 7.5 12 12 15 14"></polyline></svg>
+            <h3>定時送出與記住模型</h3>
+            <p>額度還有剩也能把打好的訊息排到指定時間送出。排隊時選的模型（4 Hydrogen、4 Neon、4 Carbon）會記下來，送出前切回去；新對話頁不切換，不會改到你的預設模型。</p>
+          </article>
+          <article class="feature-item">
+            <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10"></path><path d="M10 12h10"></path><path d="M10 18h10"></path><polyline points="3.5 8 5.5 5.5 7.5 8"></polyline><polyline points="3.5 16 5.5 18.5 7.5 16"></polyline></svg>
+            <h3>佇列整理與備份</h3>
+            <p>在工具列小視窗編輯、立即嘗試或兩段式確認刪除，用 ▲▼ 調整送出順序，一次重試或清除失敗的訊息；個別訊息可以設成「這則要我確認」。設定與佇列文字可以匯出成檔案再匯入。</p>
+          </article>
+          <article class="feature-item">
+            <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"></path><path d="M10 21a2.2 2.2 0 0 0 4 0"></path></svg>
+            <h3>用量快滿先提醒</h3>
+            <p>工作階段或每週用量超過門檻（預設 80%、95%）時各通知一次。工具列圖示可以顯示用量或倒數，也能在 Gemini 頁面右下角放一個不擋按鈕的用量小標。</p>
+          </article>
+          <article class="feature-item">
             <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"></path></svg>
             <h3>睡前「自動重設」工作階段</h3>
-            <p>選用功能：5 小時工作階段歸零時自動在專用對話送出短訊息（預設切至最省額度的 <strong>4 Hydrogen／低</strong>），起床即可無縫接力兩個工作階段。</p>
+            <p>選用功能：5 小時工作階段歸零時自動在專用對話送出短訊息（預設切至最省額度的 <strong>4 Hydrogen／低</strong>），起床即可無縫接力兩個工作階段。可以限定時段，每週用量太高時自動暫停。</p>
           </article>
           <article class="feature-item">
             <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path></svg>
@@ -477,14 +502,9 @@
             <p>內建多分頁 claim token 互斥鎖、自動排除生成中的停止鈕、偵測手動已送出內容；若輸入框已有草稿，自動模式會先備份草稿再覆蓋。</p>
           </article>
           <article class="feature-item">
-            <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12"></path><path d="M4 12h7"></path><path d="M4 18h5"></path><circle cx="17" cy="16" r="4.5"></circle><polyline points="17 13.6 17 16 18.6 17"></polyline></svg>
-            <h3>回覆中也能先送</h3>
-            <p>Gemini 還在回覆時照常按 Enter，訊息先排隊，回完後倒數 3 秒依序自動送出；輸入框上方的提示列可以取消下一則或全部清除，你正在打字時不會搶著送。</p>
-          </article>
-          <article class="feature-item">
-            <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"></path><path d="M13.5 6.5l4 4"></path></svg>
-            <h3>可隨時編輯與立即重試</h3>
-            <p>在工具列小視窗中可隨時編輯排隊中的提示詞、按「立即嘗試」手動還原，或透過兩段式確認安全刪除，並支援同一對話多則依序送出。</p>
+            <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"></path><rect x="5.5" y="12" width="3" height="6"></rect><rect x="10.5" y="7" width="3" height="11"></rect><rect x="15.5" y="10" width="3" height="8"></rect></svg>
+            <h3>看得見的用量紀錄</h3>
+            <p>設定頁列出最近每個工作階段與最近 12 週的最高用量、碰到上限的時間。只記數字，存在你的電腦裡。</p>
           </article>
           <article class="feature-item">
             <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5"></path><polyline points="4 4 4 8.5 8.5 8.5"></polyline><path d="M4 13a8 8 0 0 0 14.3 4.3L20 15.5"></path><polyline points="20 20 20 15.5 15.5 15.5"></polyline></svg>
@@ -547,6 +567,7 @@
             <ul class="bullet-list">
               <li>需保持 Chrome 開啟、<strong>電腦不睡眠</strong>（macOS 可在終端機執行 <code>caffeinate -i</code>）且維持登入。</li>
               <li>若佇列已有排隊訊息正在自動送出，不會額外重複送出；連續失敗 3 次自動暫停並通知。</li>
+              <li>可以設定只在某個時段送出（例如 23:00–07:00），每週用量達到設定的百分比也會暫停，避免吃掉每週額度。</li>
             </ul>
           </article>
 
@@ -589,6 +610,7 @@
             <li><strong>瀏覽器重啟</strong>：<code>onStartup</code> 與每次 Service Worker 喚醒都會依佇列自動重建排程並清理殘留暫時分頁。</li>
             <li><strong>原對話已刪除或網址變更</strong>：手動模式詢問是否改於目前對話送出；自動模式重試一次仍不符則安全停止並通知。</li>
             <li><strong>回覆中排隊後切換對話或關掉分頁</strong>：切到別的對話會暫停、切回原對話才送出，不會送錯對話；關掉分頁則留在佇列，可從工具列圖示送出。</li>
+            <li><strong>電腦關機好幾天</strong>：額度重置後放超過 3 天（可調整）的訊息不會突然自動送出，改成等你確認。</li>
             <li><strong>改版易於維護</strong>：DOM 選擇器與 <code>/usage</code> 解析皆獨立集中於單一檔案，找不到元素時會清楚提示。</li>
           </ul>
         </div>
@@ -610,6 +632,13 @@
             </li>
             <li class="set-row">
               <div class="set-text">
+                <strong>記住排隊時選的模型</strong>
+                <span class="set-desc">送出前把對話切回排隊當下選的模型；新對話頁不切換，切換失敗照樣送出。</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">預設值</span><span class="mock-switch on" aria-hidden="true"></span><span class="set-value">開啟</span></div>
+            </li>
+            <li class="set-row">
+              <div class="set-text">
                 <strong>自動重設（專用對話）</strong>
                 <span class="set-desc">5 小時工作階段歸零時自動送出短訊息（預設 <code>Hello World!</code>，可自訂）以提早啟動下一輪倒數。</span>
               </div>
@@ -624,10 +653,31 @@
             </li>
             <li class="set-row">
               <div class="set-text">
+                <strong>只在這個時段自動重設</strong>
+                <span class="set-desc">時段外不送，等時段開始才送；每週用量達到設定的百分比也會暫停。</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">預設值</span><span class="mock-switch" aria-hidden="true"></span><span class="set-value">關閉</span></div>
+            </li>
+            <li class="set-row">
+              <div class="set-text">
                 <strong>桌面通知</strong>
                 <span class="set-desc">額度重置、自動送出狀態或需要手動確認時發送系統桌面通知。</span>
               </div>
               <div class="set-default"><span class="set-default-label">預設值</span><span class="mock-switch on" aria-hidden="true"></span><span class="set-value">開啟</span></div>
+            </li>
+            <li class="set-row">
+              <div class="set-text">
+                <strong>用量快滿時提醒我</strong>
+                <span class="set-desc">工作階段或每週用量超過每個門檻時各通知一次，最多三個門檻。</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">預設值</span><span class="mock-switch on" aria-hidden="true"></span><span class="set-value">80%、95%</span></div>
+            </li>
+            <li class="set-row">
+              <div class="set-text">
+                <strong>在 gemini.google.com 頁面上顯示用量</strong>
+                <span class="set-desc">右下角的小標籤，顯示用量、離重置的時間與佇列則數，不會擋住任何按鈕。</span>
+              </div>
+              <div class="set-default"><span class="set-default-label">預設值</span><span class="mock-switch" aria-hidden="true"></span><span class="set-value">關閉</span></div>
             </li>
             <li class="set-row">
               <div class="set-text">

@@ -15,7 +15,12 @@
     LOGS: 'logs', // LogEntry[]
     KEEPALIVE: 'keepalive', // 自動重設狀態 { conversationUrl, lastAttemptAt, lastSentAt, lastError }
     UPDATE: 'update', // 新版本檢查 { latest, checkedAt, error, notifiedVersion, dismissedVersion, updatedFrom }
-    PROBE_TAB: 'probeTab' // 背景讀取 /usage 的暫時分頁 { tabId, at }，供 SW 重啟時清理
+    PROBE_TAB: 'probeTab', // 背景讀取 /usage 的暫時分頁 { tabId, at }，供 SW 重啟時清理
+    USAGE_WARN: 'usageWarn', // 用量預警：每個上限已經通知過的門檻 { session: { resetsAt, notified: [80] }, weekly: {...} }
+    USAGE_STATS: 'usageStats', // 用量統計：每個工作階段一筆 { end, peak, hitAt }，只有數字
+    USAGE_WEEKLY: 'usageWeekly', // 每週用量：每週一筆 { end, peak, hitAt, lastPct, lastAt }，只有數字
+    SENT_LOG: 'sentLog', // 已送出紀錄（選用）：[{ id, text, url, sentAt, model, truncated }]
+    SENT_NOTICE: 'sentNotice' // 送出結果通知：最近一輪自動送出的則數 { count, at, url }
   });
 
   // 佇列項目狀態
@@ -29,7 +34,9 @@
   GQ.ALARMS = Object.freeze({
     RESET_CHECK: 'gq-reset-check',
     KEEPALIVE: 'gq-keepalive', // 自動重設：工作階段結束後檢查並送出訊息
-    UPDATE_CHECK: 'gq-update-check' // 每天檢查一次 GitHub 上有沒有新版本
+    UPDATE_CHECK: 'gq-update-check', // 每天檢查一次 GitHub 上有沒有新版本
+    BADGE: 'gq-badge', // 徽章顯示倒數時，每分鐘更新一次
+    WEEKLY_SNAPSHOT: 'gq-weekly-snapshot' // 每週重置前補抓一次用量，記下當週最後的數字
   });
 
   GQ.TIMING = Object.freeze({
@@ -55,13 +62,20 @@
     SESSION_LENGTH_MS: 5 * 60 * 60 * 1000, // 工作階段長度（API 沒給結束時間時用來估計）
     REPLY_IDLE_MS: 1500, // 生成中排隊：停止鈕消失後要連續穩定多久才算回完
     REPLY_POLL_MS: 500, // 生成中排隊：檢查回應是否完成的間隔
-    REPLY_AFTER_SEND_WAIT_MS: 8000 // 生成中排隊：送出後若一直沒看到生成開始，最多等這麼久才送下一則
+    REPLY_AFTER_SEND_WAIT_MS: 8000, // 生成中排隊：送出後若一直沒看到生成開始，最多等這麼久才送下一則
+    WEEKLY_SNAPSHOT_LEAD_MS: 10 * 60 * 1000 // 每週重置前多久補抓用量
   });
 
   GQ.LIMITS = Object.freeze({
     MAX_LOGS: 500,
     MAX_SENT_IDS: 200,
     PASTE_FALLBACK_MAX_CHARS: 2000, // 合成貼上備援的最大字數
+    MAX_USAGE_STATS: 60, // 用量統計保留的工作階段數（約兩週）
+    MAX_USAGE_WEEKLY: 12, // 每週用量保留的週數（約一季）
+    MAX_SCHEDULE_AHEAD_MS: 30 * 24 * 60 * 60 * 1000, // 定時送出最遠可以排到多久以後
+    MAX_SENT_LOG: 50, // 已送出紀錄保留的則數
+    MAX_SENT_LOG_CHARS: 20000, // 每則紀錄保留的文字長度（超過的部分不存，避免占滿儲存空間）
+    MAX_IMPORT_ITEMS: 200, // 一次匯入的佇列項目上限
     MAX_RESTORE_RETRIES: 2, // 確定未送出時，重新整理分頁後重試的次數上限
     // 附件上限：單檔 30MB、每則 20 個、總量 300MB
     MAX_FILE_BYTES: 30 * 1024 * 1024,
@@ -80,6 +94,10 @@
     QUEUE_MARK_FAILED: 'queue:markFailed',
     QUEUE_RELEASE: 'queue:release',
     QUEUE_MARK_SENT_BY_TEXT: 'queue:markSentByText',
+    SENT_LOG_REQUEUE: 'sentLog:requeue', // popup：把已送出紀錄裡的一則重新排進佇列（草稿）
+    SENT_LOG_CLEAR: 'sentLog:clear', // popup：清除已送出紀錄
+    QUEUE_BULK: 'queue:bulk', // popup：重試全部失敗的／清除全部失敗的／清空佇列
+    QUEUE_MOVE: 'queue:move', // popup：把項目往上或往下移一格
     FILE_STAGE: 'file:stage', // 排隊前先把附件逐一交給 SW 暫存
     FILE_GET: 'file:get', // 還原時取回附件
     RESTORE_CHECK: 'restore:check',
@@ -97,10 +115,13 @@
     USAGE_REFRESH_REQUEST: 'usage:refreshRequest',
     USAGE_FETCH_PAGE: 'usage:fetchPage', // content -> SW：請在背景開啟 /usage 擷取結構化用量
     CLEAR_ALL: 'data:clearAll',
+    DATA_IMPORT: 'data:import', // 設定頁：匯入備份檔（設定＋佇列文字）
     UPDATE_DISMISS: 'update:dismiss', // popup 關掉「有新版本」或「已更新」提示
     LOG: 'log',
     // service worker -> content
     USAGE_REFRESH: 'usage:refresh',
-    RESTORE_START: 'restore:start'
+    RESTORE_START: 'restore:start',
+    // popup -> content
+    SCHEDULE_FROM_EDITOR: 'schedule:fromEditor' // 定時送出：把這個分頁輸入框裡的訊息排到指定時間
   });
 })(globalThis);

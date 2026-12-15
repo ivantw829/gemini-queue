@@ -13,9 +13,9 @@
 
 ## 2. 單一用途說明（Single purpose）
 
-> 在 gemini.google.com 暫時無法送出訊息時（用量達到上限，或 Gemini 還在回覆上一則），先把你要送出的訊息排進佇列，等可以送出時再協助你送出。
+> 在 gemini.google.com 暫時無法送出訊息時（用量達到上限，或 Gemini 還在回覆上一則），或你想晚點再送時，先把你要送出的訊息排進佇列，等可以送出時再協助你送出。
 >
-> (EN) Queues the message you tried to send on gemini.google.com when it can't be sent yet (the usage limit is reached, or Gemini is still replying), and helps you send it once it can be.
+> (EN) Queues the message you tried to send on gemini.google.com when it can't be sent yet (the usage limit is reached, or Gemini is still replying) or when you want it sent later, and helps you send it once it can be.
 
 ## 3. 簡短描述（Short description，上限 132 字元）
 
@@ -46,16 +46,21 @@ Gemini Queue 解決重度使用者常遇到的困擾：訊息打完按下送出�
 【回覆中也能先送】
 Gemini 還在回覆時，本來不能送出下一則。現在可以照常按送出，訊息會先排隊，回完後倒數 3 秒依序自動送出。輸入框上方的提示列可以取消下一則或全部清除；你正在打字時不會送，切到別的對話也會暫停。不需要的話可以在設定頁關閉。
 
-【用量進度條】
-工具列小視窗會顯示 5 小時與每週用量百分比及重置時間。資料來自你自己的 gemini.google.com/usage 頁面：若沒有開著的用量頁，擴充功能會在背景開一個不搶焦點的分頁讀取後立即關閉。
+【定時送出與記住模型】
+額度還有剩時，也能把打好的訊息排到指定時間送出（最遠 30 天內）。排隊時選的模型（4 Hydrogen、4 Neon、4 Carbon）會記下來，送出前切回去；新對話頁不切換。
+
+【用量進度條與提醒】
+工具列小視窗會顯示 5 小時與每週用量百分比及重置時間。資料來自你自己的 gemini.google.com/usage 頁面：若沒有開著的用量頁，擴充功能會在背景開一個不搶焦點的分頁讀取後立即關閉。用量超過門檻（預設 80%、95%）時發通知提醒；也可以讓工具列圖示顯示用量或倒數，或在 Gemini 頁面右下角顯示用量小標。設定頁會列出最近的工作階段與每週最高用量。
 
 【自動重設（選用，預設關閉）】
-5 小時工作階段歸零時，自動在一個專用對話送出一則短訊息（文字可自訂），讓下一個工作階段立刻開始計時。只會在你開啟後運作，且只在專用對話送出，不會碰你其他的對話。
+5 小時工作階段歸零時，自動在一個專用對話送出一則短訊息（文字可自訂），讓下一個工作階段立刻開始計時。只會在你開啟後運作，且只在專用對話送出，不會碰你其他的對話。可以限定時段，每週用量達到設定的百分比就暫停。
 
 【特色】
 - 完全在本機運作：沒有外部伺服器、不上傳任何資料、不載入遠端程式碼
 - 支援文字與本機加入的附件排隊（圖片、PDF 等存在本機 IndexedDB，送出後自動清除）
-- 佇列可隨時編輯、刪除，或立即嘗試送出
+- 佇列可隨時編輯、刪除、調整順序，或立即嘗試送出；失敗的訊息可以一次重試或清除
+- 開啟自動送出時，個別訊息可以設成「這則要我確認」；放太久的訊息不會突然自動送出
+- 設定與佇列文字可以匯出成檔案備份，再匯入回來
 - 多分頁防重複送出鎖定機制
 
 【權限說明】
@@ -85,6 +90,12 @@ FEATURES
 - Optional auto-reset (off by default): when the 5-hour session ends, sends one short message (customizable) in a dedicated conversation so the next session starts counting right away. It never posts in your other conversations.
 - Auto-send after reset is also optional and off by default
 - Send while Gemini is still replying: press send mid-reply and the message is queued, then sent automatically, in order, after a 3-second countdown once the reply ends. A small bar above the input box lets you cancel the next one or clear them all. Can be turned off in Options.
+- Send at a set time: schedule a typed message for later, even when you have quota left (up to 30 days ahead)
+- Remembers the model (4 Hydrogen, 4 Neon, 4 Carbon) each message was queued with and switches back before sending; not on the new-chat page
+- Usage warnings at thresholds you choose (80% and 95% by default), an optional toolbar badge with usage or a countdown, and an optional usage label on the Gemini page
+- Queue management: reorder, retry or clear failed messages in bulk, mark single messages "Ask me first", and export or import a backup of your settings and queued text
+- Usage history: peak usage of recent sessions and weeks, kept on your computer as numbers only
+- Auto reset can be limited to certain hours and pauses when weekly usage reaches a set percentage
 
 PRIVACY & SOURCE
 Privacy policy: https://github.com/ivantw829/gemini-queue/blob/main/PRIVACY.md
@@ -102,8 +113,8 @@ https://github.com/ivantw829/gemini-queue/blob/main/PRIVACY.md
 | 權限 | 理由 |
 |---|---|
 | `storage` | 在使用者本機儲存待送出的訊息佇列、狀態快照與設定，不涉及任何伺服器端儲存。 |
-| `alarms` | 在預估的額度重置時間排程檢查與通知，避免持續背景輪詢消耗資源。 |
-| `notifications` | 額度重置或自動送出需要使用者處理時，發送桌面通知提醒使用者。 |
+| `alarms` | 在預估的額度重置時間與使用者指定的定時送出時間排程檢查與通知，避免持續背景輪詢消耗資源。 |
+| `notifications` | 額度重置、自動送出需要使用者處理，或用量快滿（使用者可關閉）時，發送桌面通知提醒使用者。 |
 | Host permission `https://gemini.google.com/*` | 只在 gemini.google.com 網頁聊天運作：偵測頁面上限提示、攔截已滿時或回應生成中的送出動作、並在之後填回輸入框送出。不存取其他網域。 |
 
 ## 7. 隱私權實務（Privacy practices 分頁）

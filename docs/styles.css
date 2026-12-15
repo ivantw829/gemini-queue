@@ -821,6 +821,12 @@ strong {
   color: var(--blue-ink);
 }
 
+.demo-item-model {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
 .demo-item-clock {
   margin-left: auto;
   font-family: var(--font-mono);
@@ -1943,15 +1949,53 @@ h3 {
 
 .release-body ul {
   display: grid;
-  gap: 8px;
+  gap: 10px;
   margin: 0;
-  padding-left: 1.2em;
-  max-width: 46em;
+  padding: 0;
+  list-style: none;
+  max-width: 50em;
   color: var(--ink-2);
 }
 
-.release-body li::marker {
-  color: var(--blue);
+/* 每個項目：左邊是種類標籤（新功能／改善／修正），右邊是說明 */
+.release-body li {
+  display: grid;
+  grid-template-columns: 5.5em minmax(0, 1fr);
+  gap: 14px;
+  align-items: baseline;
+}
+
+:lang(en) .release-body li {
+  grid-template-columns: 6.5em minmax(0, 1fr);
+}
+
+.release-body li p {
+  margin: 0;
+}
+
+.release-kind {
+  justify-self: start;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.kind-new {
+  color: var(--blue-ink);
+  background: var(--blue-soft);
+}
+
+.kind-improved {
+  color: var(--ok);
+  background: var(--ok-soft);
+}
+
+.kind-fixed {
+  color: var(--full);
+  background: var(--full-soft);
 }
 
 .release-body code {
@@ -1991,6 +2035,13 @@ h3 {
 
   .release-latest {
     margin-top: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .release-body li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
   }
 }
 

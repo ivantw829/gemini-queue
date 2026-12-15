@@ -194,7 +194,8 @@
         resetEstimated: !!estimated,
         reasons: d.reasons || [],
         newChatGroup: currentNewChatGroup(),
-        attachments: stageIds
+        attachments: stageIds,
+        model: currentModel()
       }
     });
     if (!res || !res.ok || !res.item) {
@@ -229,7 +230,7 @@
     if (!stageIds) return;
 
     const res = await GQ.bg.send(MSG.QUEUE_ADD, {
-      item: { text, url, afterReply: true, attachments: stageIds }
+      item: { text, url, afterReply: true, attachments: stageIds, model: currentModel() }
     });
     if (!res || !res.ok || !res.item) {
       GQ.ui.toast(t('toastSaveFailed'), { kind: 'error' });
@@ -240,6 +241,65 @@
       files.length ? t('toastReplyQueuedWithFiles', { count: files.length }) : t('toastReplyQueued'),
       { kind: 'info' }
     );
+  }
+
+  /**
+   * 定時送出（由 popup 觸發）：把輸入框裡的訊息排到指定時間，用量沒滿也可以用。
+   * 到時間後走的流程和額度重置後一樣（再確認用量 → 確認列或自動送出），不會提早送，也不會繞過上限。
+   * @returns {Promise<{ok: boolean, error?: 'busy'|'empty'|'attachments'|'save-failed', resetAt?: number}>}
+   */
+  async function scheduleFromEditor(at) {
+    // 正在攔截，或輸入框裡是還原中的佇列訊息：不能把它當成新訊息再排一次
+    if (handling || (GQ.restore && GQ.restore.getCurrentId())) return { ok: false, error: 'busy' };
+    const text = GQ.editor.getText();
+    if (!text) return { ok: false, error: 'empty' };
+    let files = [];
+    if (GQ.editor.hasAttachments()) {
+      const got = GQ.attachments.collect();
+      if (!got.ok || !got.files.length) return { ok: false, error: 'attachments' };
+      files = got.files;
+    }
+    handling = true;
+    try {
+      const stageIds = await stageFiles(files);
+      if (!stageIds) return { ok: false, error: 'save-failed' };
+      const res = await GQ.bg.send(MSG.QUEUE_ADD, {
+        item: {
+          text,
+          url: location.href,
+          scheduledAt: Number(at),
+          resetAt: Number(at),
+          resetEstimated: false,
+          reasons: ['scheduled'],
+          newChatGroup: currentNewChatGroup(),
+          attachments: stageIds,
+          model: currentModel()
+        }
+      });
+      if (!res || !res.ok || !res.item) {
+        GQ.ui.toast(t('toastSaveFailed'), { kind: 'error' });
+        return { ok: false, error: 'save-failed' };
+      }
+      await clearQueued(text, files);
+      log.info('scheduled', { length: text.length, files: files.length });
+      GQ.ui.toast(t('toastScheduled', { time: GQ.i18n.formatClock(res.item.resetAt) }), { kind: 'info', duration: 8000 });
+      return { ok: true, resetAt: res.item.resetAt };
+    } catch (err) {
+      log.error('schedule failed', err);
+      return { ok: false, error: 'save-failed' };
+    } finally {
+      handling = false;
+    }
+  }
+
+  /** 排隊當下選的模型（設定關閉或讀不到就不記）；還原時切回去 */
+  function currentModel() {
+    if (!GQ.settings.get().restoreModel || !GQ.model) return null;
+    try {
+      return GQ.model.current();
+    } catch (_) {
+      return null;
+    }
   }
 
   /** 附件先交給 SW 暫存。失敗回傳 null（不排隊，輸入框與附件都保持原樣） */
@@ -311,6 +371,7 @@
     decideSync,
     isGenerating,
     onNavigate,
+    scheduleFromEditor,
     _handleSendAttempt: handleSendAttempt
   };
 })(globalThis);

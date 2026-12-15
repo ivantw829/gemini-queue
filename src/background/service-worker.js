@@ -23,6 +23,10 @@ const NOTIFY_FAILED = 'gq-check-failed';
 const NOTIFY_AUTO_FAILED_PREFIX = 'gq-auto-failed:';
 const NOTIFY_KEEPALIVE_FAILED = 'gq-keepalive-failed';
 const NOTIFY_UPDATE = 'gq-update';
+const NOTIFY_USAGE_WARN_PREFIX = 'gq-usage-warn:';
+const NOTIFY_SENT = 'gq-sent';
+// 這段時間內連續自動送出的訊息合併成同一則通知（「已自動送出 3 則」）
+const SENT_NOTICE_WINDOW_MS = 10 * 60 * 1000;
 const NEW_CHAT_URL = 'https://gemini.google.com/app';
 // 自動重設連續失敗幾次後暫停（直到看到工作階段重新開始，或重新開啟設定）
 const KEEPALIVE_MAX_FAILS = 3;
@@ -47,6 +51,13 @@ const FAIL_REASON_KEYS = {
   'attachments-missing': 'reasonAttachmentsMissing',
   'composer-has-attachments': 'reasonComposerHasAttachments'
 };
+
+// 這些失敗原因代表「可能其實已經送出」。批次重試會略過它們，避免一次重複送出好幾則；
+// 使用者仍然可以逐則按「立即嘗試」（還原流程會先檢查對話裡有沒有同一則訊息）。
+const UNCERTAIN_ERRORS = ['uncertain', 'tab-closed-during-send', 'send-interrupted', 'not-detected'];
+
+// 排隊時記下的模型（GQ.model 的鍵；auto 也算，代表 Gemini 的「自動」）
+const QUEUE_MODELS = ['auto', 'hydrogen', 'neon', 'carbon'];
 
 // ─────────────────────────── mutex ───────────────────────────
 
@@ -83,8 +94,13 @@ async function getQueue() {
   return (await chrome.storage.local.get(K.QUEUE))[K.QUEUE] || [];
 }
 
+/** 顯示與送出的順序：使用者調整過順序的項目有 order，其餘照排入時間（新排入的一律在最後） */
+function sortKey(item) {
+  return typeof item.order === 'number' ? item.order : item.createdAt;
+}
+
 async function saveQueue(queue) {
-  queue.sort((a, b) => a.createdAt - b.createdAt);
+  queue.sort((a, b) => sortKey(a) - sortKey(b) || a.createdAt - b.createdAt);
   await chrome.storage.local.set({ [K.QUEUE]: queue });
   updateBadge(queue);
   await gcFiles(queue);
@@ -117,15 +133,48 @@ async function addSentId(id) {
 
 // ─────────────────────────── badge ───────────────────────────
 
+let badgeSeq = 0;
+function setBadge(text, color) {
+  Promise.resolve(chrome.action.setBadgeText({ text })).catch(() => {});
+  Promise.resolve(chrome.action.setBadgeBackgroundColor({ color })).catch(() => {});
+}
+
 function updateBadge(queue) {
   // 自動重設的項目是內部工作，不算在徽章數字裡
   const active = queue.filter((i) => i.status !== STATUS.SENT && !i.keepalive);
-  const text = active.length ? String(active.length) : '';
-  let color = '#1a73e8';
-  if (active.some((i) => i.status === STATUS.FAILED)) color = '#c0392b';
-  else if (active.some((i) => i.status === STATUS.READY)) color = '#2e8b57';
-  chrome.action.setBadgeText({ text }).catch(() => {});
-  chrome.action.setBadgeBackgroundColor({ color }).catch(() => {});
+  const seq = ++badgeSeq;
+  if (active.length) {
+    let color = '#1a73e8';
+    if (active.some((i) => i.status === STATUS.FAILED)) color = '#c0392b';
+    else if (active.some((i) => i.status === STATUS.READY)) color = '#2e8b57';
+    setBadge(String(active.length), color);
+    chrome.alarms.clear(ALARMS.BADGE).catch(() => {});
+    return;
+  }
+  idleBadge(seq).catch((e) => log.warn('badge update failed', { error: e.message }));
+}
+
+/**
+ * 佇列是空的：依設定顯示工作階段用量或離重置的時間（預設不顯示）。
+ * 倒數模式靠每分鐘一次的 alarm 更新；其他情況不建立 alarm，不會平白喚醒 SW。
+ * seq：讀設定與用量是非同步的，期間佇列又變動的話就放棄這次（以較新的為準）。
+ */
+async function idleBadge(seq) {
+  const settings = await GQ.settings.load();
+  const info = GQ.session.badgeInfo(await getVal(K.USAGE, null), settings.badgeMode);
+  if (seq !== badgeSeq) return;
+  setBadge(info.text, info.full ? '#c0392b' : '#62708a');
+  if (settings.badgeMode === 'countdown' && info.text) {
+    if (!(await chrome.alarms.get(ALARMS.BADGE))) {
+      await chrome.alarms.create(ALARMS.BADGE, { delayInMinutes: 1, periodInMinutes: 1 });
+    }
+  } else {
+    await chrome.alarms.clear(ALARMS.BADGE);
+  }
+}
+
+async function refreshBadge() {
+  updateBadge(await getQueue());
 }
 
 // ─────────────────────────── alarms ───────────────────────────
@@ -350,7 +399,15 @@ async function markReady(ids, { unverified }) {
   const settings = await GQ.settings.load();
   const body = t(unverified ? 'notifyReadyBodyUnverified' : 'notifyReadyBody', { count: changed });
   if (settings.autoSend) {
-    await notify(NOTIFY_READY, t('notifyReadyTitle'), t('notifyAutoSendBody', { count: changed }));
+    // 被標成「要我確認」等不會自動送出的項目不算進「將自動送出」的則數
+    const q = await getQueue();
+    const now = Date.now();
+    const auto = q.filter((i) => ids.includes(i.id) && isAutoEligible({ ...i, restoring: null }, q, now)).length;
+    await notify(
+      NOTIFY_READY,
+      t('notifyReadyTitle'),
+      auto ? t('notifyAutoSendBody', { count: auto }) : body
+    );
     await openNext('auto');
   } else {
     await notify(NOTIFY_READY, t('notifyReadyTitle'), body);
@@ -385,6 +442,10 @@ chrome.notifications.onClicked.addListener(async (id) => {
     const st = await getKeepaliveState();
     await focusOrOpen(st.conversationUrl || NEW_CHAT_URL);
   }
+  else if (id === NOTIFY_SENT) {
+    const st = await getVal(K.SENT_NOTICE, null);
+    await focusOrOpen((st && st.url) || NEW_CHAT_URL);
+  }
   else if (id === NOTIFY_UPDATE) await chrome.tabs.create({ url: GQ.version.UPDATE_GUIDE_URL });
   else if (id.startsWith(NOTIFY_AUTO_FAILED_PREFIX)) {
     const itemId = id.slice(NOTIFY_AUTO_FAILED_PREFIX.length);
@@ -392,6 +453,99 @@ chrome.notifications.onClicked.addListener(async (id) => {
     await focusOrOpen(it ? it.url : NEW_CHAT_URL);
   }
 });
+
+/** 用量統計：每個工作階段與每週各記一筆最高用量與碰到上限的時間（只有數字）。有變動才寫入 */
+async function recordUsageStats(snap) {
+  await locked(async () => {
+    const now = Date.now();
+    const patch = {};
+    const next = GQ.session.recordUsage(await getVal(K.USAGE_STATS, []), snap, now, LIMITS.MAX_USAGE_STATS);
+    if (next) patch[K.USAGE_STATS] = next;
+    const weekly = GQ.session.recordWeekly(await getVal(K.USAGE_WEEKLY, []), snap, now, LIMITS.MAX_USAGE_WEEKLY);
+    if (weekly) patch[K.USAGE_WEEKLY] = weekly;
+    if (Object.keys(patch).length) await chrome.storage.local.set(patch);
+  });
+}
+
+/** 每週重置前補抓一次用量：把 alarm 設在每週重置時間前 WEEKLY_SNAPSHOT_LEAD_MS */
+async function scheduleWeeklySnapshot(snap) {
+  if (!snap || (snap.source !== 'api' && snap.source !== 'api+dom')) return;
+  const end = snap.weekly ? Number(snap.weekly.resetsAt) || 0 : 0;
+  const when = end - TIMING.WEEKLY_SNAPSHOT_LEAD_MS;
+  if (!end || when <= Date.now()) return;
+  const existing = await chrome.alarms.get(ALARMS.WEEKLY_SNAPSHOT);
+  // 解析出的重置時間偶爾飄動幾秒，差一分鐘以內就不重設
+  if (existing && Math.abs(existing.scheduledTime - when) < 60 * 1000) return;
+  await chrome.alarms.create(ALARMS.WEEKLY_SNAPSHOT, { when });
+  log.debug('weekly snapshot alarm scheduled', { when: new Date(when).toISOString() });
+}
+
+/**
+ * 每週重置前的 alarm：向開著的 gemini.google.com 分頁要一次最新用量。
+ * 分頁查完會自己送 USAGE_SNAPSHOT 過來，記錄由那邊處理；沒有分頁就略過，不另外開分頁。
+ */
+async function handleWeeklySnapshot() {
+  const snap = await requestUsageFromTab();
+  log.debug(snap ? 'weekly snapshot refreshed' : 'weekly snapshot skipped: no gemini.google.com tab answered');
+}
+
+/** 用量預警：超過門檻時通知一次（同一個重置週期內每個門檻只通知一次） */
+async function checkUsageWarning(snap) {
+  const settings = await GQ.settings.load();
+  if (!settings.usageWarn || !settings.notifications || !settings.usageWarnLevels.length) return;
+  const fire = await locked(async () => {
+    const state = await getVal(K.USAGE_WARN, {});
+    const r = GQ.session.warnCheck(snap, state, settings.usageWarnLevels);
+    if (JSON.stringify(r.state) !== JSON.stringify(state)) await chrome.storage.local.set({ [K.USAGE_WARN]: r.state });
+    return r.fire;
+  });
+  for (const f of fire) {
+    log.info('usage warning', { bucket: f.bucket, level: f.level, pct: f.pct });
+    await notify(
+      NOTIFY_USAGE_WARN_PREFIX + f.bucket,
+      t('notifyUsageWarnTitle', { pct: f.pct }),
+      t(f.bucket === 'weekly' ? 'notifyUsageWarnWeekly' : 'notifyUsageWarnSession', {
+        pct: f.pct,
+        time: GQ.i18n.formatClock(f.resetsAt)
+      })
+    );
+  }
+}
+
+/**
+ * 已送出紀錄（選用，預設關閉）：送出成功後保留文字，方便之後複製或重新排隊。
+ * 只在使用者打開設定時才寫入；關掉設定時整份刪除。自動重設的訊息不記。呼叫端要在 locked() 裡。
+ */
+async function addSentLog(item) {
+  const settings = await GQ.settings.load();
+  if (!settings.sentHistory || !item || item.keepalive) return;
+  const text = String(item.text || '');
+  const entry = {
+    id: GQ.text.uuid(),
+    text: text.slice(0, LIMITS.MAX_SENT_LOG_CHARS),
+    truncated: text.length > LIMITS.MAX_SENT_LOG_CHARS,
+    url: item.url,
+    model: item.model || null,
+    sentAt: Date.now()
+  };
+  const list = (await getVal(K.SENT_LOG, [])).concat(entry).slice(-LIMITS.MAX_SENT_LOG);
+  await chrome.storage.local.set({ [K.SENT_LOG]: list });
+}
+
+/** 送出結果通知（選用）：自動送出成功後告訴使用者送了幾則；點通知開啟最後送出的那個對話 */
+async function notifySent(url) {
+  const settings = await GQ.settings.load();
+  if (!settings.notifySent || !settings.notifications) return;
+  const now = Date.now();
+  const state = await locked(async () => {
+    const prev = await getVal(K.SENT_NOTICE, null);
+    const count = prev && now - prev.at < SENT_NOTICE_WINDOW_MS ? prev.count + 1 : 1;
+    const next = { count, at: now, url: url || null };
+    await chrome.storage.local.set({ [K.SENT_NOTICE]: next });
+    return next;
+  });
+  await notify(NOTIFY_SENT, t('notifySentTitle'), t('notifySentBody', { count: state.count }));
+}
 
 /** 自動送出無法完成時的通知（使用者可能不在電腦前） */
 async function notifyAutoFailed(item, reason) {
@@ -407,13 +561,15 @@ async function notifyAutoFailed(item, reason) {
 
 /**
  * 可以被「自動」開啟還原的項目：
- *  - ready、沒有送出鎖定、不是草稿
+ *  - ready、沒有送出鎖定、不是草稿、沒有被使用者標成「這則要我確認」（manualOnly）
+ *  - 沒有放太久（額度重置後超過設定的天數還沒送出 → 內容可能過時，要使用者確認）
  *  - 沒有正在某個分頁還原中（倒數中等，避免同一則被開兩次）
  *  - 不在等待新對話網址（新對話群組的後續項目要等第一則建立對話後才知道要送去哪）
  *  - 同一個新對話群組中，前面沒有尚未送出的項目（確保依序送進同一個對話）
  */
 function isAutoEligible(item, queue, now = Date.now()) {
-  if (item.status !== STATUS.READY || item.claim || item.draft) return false;
+  if (item.status !== STATUS.READY || item.claim || item.draft || item.manualOnly) return false;
+  if (GQ.session.isStale(item, GQ.settings.get().staleDays, now)) return false;
   if (item.afterReply) return false; // 生成中排隊的項目由排入它的分頁自己送
   if (item.restoring && now - item.restoring.at < RESTORING_TTL_MS) return false;
   if (item.awaitRebind) return false;
@@ -497,8 +653,11 @@ function setKeepaliveState(patch) {
  * 自動重設的狀態判斷（GQ.session.keepaliveCheck，只看 API，不看頁面上的上限提示）。
  * 結果寫進 keepalive.lastCheck，就算沒開 debug log，也能在設定頁看到最後一次檢查的結論。
  */
+function keepaliveOpts() {
+  return GQ.session.keepaliveOptions(GQ.settings.get());
+}
 function checkKeepalive(snap, state, now = Date.now()) {
-  return GQ.session.keepaliveCheck(snap, state, now);
+  return GQ.session.keepaliveCheck(snap, state, now, keepaliveOpts());
 }
 
 async function recordCheck(why, result, extra = {}) {
@@ -518,9 +677,11 @@ async function scheduleKeepaliveAlarm(snap) {
   let when = null;
   if (c.result === 'session-active' || c.result === 'recently-sent') {
     when = c.endAt + TIMING.KEEPALIVE_BUFFER_MS;
-  } else if (c.result === 'weekly-full') {
-    // 每週上限已滿 → 等它重置後再看（不知道時間就每小時看一次）
+  } else if (c.result === 'weekly-full' || c.result === 'weekly-threshold') {
+    // 每週上限已滿（或超過設定的門檻）→ 等它重置後再看（不知道時間就每小時看一次）
     when = c.endAt ? c.endAt + TIMING.KEEPALIVE_BUFFER_MS : now + 60 * 60 * 1000;
+  } else if (c.result === 'outside-window') {
+    when = c.endAt;
   } else if (c.result === 'no-usage-data' && state.lastKnownEnd > now) {
     // 讀不到用量，但知道上一個工作階段何時結束 → 到時候再看
     when = state.lastKnownEnd + TIMING.KEEPALIVE_BUFFER_MS;
@@ -532,6 +693,9 @@ async function scheduleKeepaliveAlarm(snap) {
     await chrome.alarms.clear(ALARMS.KEEPALIVE);
     return;
   }
+  // 排到的時間不在設定的時段內 → 改排到時段開始（時段外不需要一直醒來檢查）
+  const win = GQ.session.windowState(keepaliveOpts(), when);
+  if (!win.inside) when = win.nextStart;
   const existing = await chrome.alarms.get(ALARMS.KEEPALIVE);
   if (!existing || Math.abs(existing.scheduledTime - when) > 1000) {
     await chrome.alarms.create(ALARMS.KEEPALIVE, { when });
@@ -550,6 +714,8 @@ async function triggerKeepalive(why, { unverified = false, force = false } = {})
   const state = await getKeepaliveState();
   const now = Date.now();
   if (state.failCount >= KEEPALIVE_MAX_FAILS) return 'paused';
+  // 沒有 API 資料時不會經過 keepaliveCheck 的時段判斷，在這裡再擋一次
+  if (!GQ.session.windowState(keepaliveOpts(), now).inside) return 'outside-window';
   if (!force && now - state.lastAttemptAt < TIMING.KEEPALIVE_COOLDOWN_MS) return 'cooldown';
 
   const item = await locked(async () => {
@@ -1013,7 +1179,10 @@ async function reconcile() {
     }
   });
   await scheduleResetAlarm();
-  await scheduleKeepaliveAlarm(await getVal(K.USAGE, null));
+  const usage = await getVal(K.USAGE, null);
+  await scheduleKeepaliveAlarm(usage);
+  await scheduleWeeklySnapshot(usage).catch((e) => log.warn('weekly snapshot scheduling failed', { error: e.message }));
+  refreshBadge().catch(() => {});
   scheduleUpdateCheck().catch((e) => log.error('update check scheduling failed', e));
 }
 
@@ -1029,6 +1198,10 @@ chrome.alarms.onAlarm.addListener((alarm) => {
     handleKeepaliveAlarm().catch((e) => log.error('keepalive alarm failed', e));
   } else if (alarm.name === ALARMS.UPDATE_CHECK) {
     checkForUpdate('alarm').catch((e) => log.error('update check failed', e));
+  } else if (alarm.name === ALARMS.BADGE) {
+    refreshBadge().catch(() => {});
+  } else if (alarm.name === ALARMS.WEEKLY_SNAPSHOT) {
+    handleWeeklySnapshot().catch((e) => log.error('weekly snapshot failed', e));
   }
 });
 
@@ -1036,6 +1209,9 @@ chrome.alarms.onAlarm.addListener((alarm) => {
 chrome.storage.onChanged.addListener((changes, area) => {
   const ch = area === 'local' && changes[K.SETTINGS];
   if (!ch) return;
+  if ((ch.oldValue && ch.oldValue.badgeMode) !== (ch.newValue && ch.newValue.badgeMode)) {
+    refreshBadge().catch(() => {});
+  }
   // 設定頁開關「自動檢查新版本」：打開時馬上查一次
   const updBefore = !ch.oldValue || ch.oldValue.updateCheck !== false;
   const updAfter = !ch.newValue || ch.newValue.updateCheck !== false;
@@ -1044,9 +1220,27 @@ chrome.storage.onChanged.addListener((changes, area) => {
       log.error('update toggle failed', e)
     );
   }
+  // 關掉「保留已送出的訊息」→ 馬上刪除整份紀錄
+  if (ch.oldValue && ch.oldValue.sentHistory && !(ch.newValue && ch.newValue.sentHistory)) {
+    locked(() => chrome.storage.local.remove(K.SENT_LOG)).catch(() => {});
+  }
   const before = !!(ch.oldValue && ch.oldValue.autoReset);
   const after = !!(ch.newValue && ch.newValue.autoReset);
-  if (before === after) return;
+  if (before === after) {
+    // 改了時段或每週門檻 → 依新設定重新評估（可能現在就該送，或要改排時間）
+    const keys = ['autoResetWindow', 'autoResetFrom', 'autoResetTo', 'autoResetWeeklyMax'];
+    if (after && keys.some((k) => (ch.oldValue || {})[k] !== (ch.newValue || {})[k])) {
+      GQ.settings
+        .load()
+        .then(async () => {
+          const snap = await getVal(K.USAGE, null);
+          if (snap) await evaluateKeepalive(snap, 'settings');
+          else await scheduleKeepaliveAlarm(null);
+        })
+        .catch((e) => log.error('keepalive reschedule failed', e));
+    }
+    return;
+  }
   onKeepaliveToggled(after).catch((e) => log.error('keepalive toggle failed', e));
 });
 
@@ -1058,23 +1252,36 @@ const handlers = {
     if (!text.trim()) return { ok: false, error: 'empty text' };
     if (text.length > 200000) return { ok: false, error: 'text too long' };
     const now = Date.now();
+    // 定時送出：使用者指定的送出時間。到時間後仍照一般流程再確認用量，不會提早放行
+    let scheduledAt = null;
+    if (item.scheduledAt !== undefined && item.scheduledAt !== null) {
+      scheduledAt = Number(item.scheduledAt);
+      if (!(scheduledAt > now) || scheduledAt > now + LIMITS.MAX_SCHEDULE_AHEAD_MS) {
+        return { ok: false, error: 'bad schedule time' };
+      }
+    }
     // 生成中排隊：只由排入它的分頁在回應完成後送出（不排 alarm、不由 SW 開分頁）
     const replyTabId = item.afterReply && sender && sender.tab ? sender.tab.id : null;
-    const afterReply = replyTabId != null && !item.draft;
+    const afterReply = replyTabId != null && !item.draft && !scheduledAt;
     const newItem = {
       id: GQ.text.uuid(),
       text,
       url: String(item.url || NEW_CHAT_URL),
       createdAt: now,
-      resetAt: afterReply ? now : Number(item.resetAt) > now ? Number(item.resetAt) : now + TIMING.FALLBACK_RESET_MS,
-      resetEstimated: afterReply ? false : !!item.resetEstimated || !(Number(item.resetAt) > now),
-      reasons: Array.isArray(item.reasons) ? item.reasons.slice(0, 5) : [],
+      scheduledAt,
+      resetAt:
+        scheduledAt ||
+        (afterReply ? now : Number(item.resetAt) > now ? Number(item.resetAt) : now + TIMING.FALLBACK_RESET_MS),
+      resetEstimated: scheduledAt || afterReply ? false : !!item.resetEstimated || !(Number(item.resetAt) > now),
+      reasons: scheduledAt ? ['scheduled'] : Array.isArray(item.reasons) ? item.reasons.slice(0, 5) : [],
       // 草稿：自動送出時從輸入框救下來的你的草稿，不會被自動送出
       draft: !!item.draft,
       // 新對話群組：同一次在新對話頁排的多則，之後要依序送進同一個新對話
       newChatGroup: afterReply ? null : typeof item.newChatGroup === 'string' ? item.newChatGroup.slice(0, 64) : null,
       afterReply: afterReply ? { tabId: replyTabId, at: now } : null,
       attachments: [],
+      // 排隊當下選的模型；還原時在原對話切回去
+      model: QUEUE_MODELS.includes(item.model) ? item.model : null,
       status: item.draft || afterReply ? STATUS.READY : STATUS.WAITING,
       attempts: 0,
       lastError: null,
@@ -1145,16 +1352,34 @@ const handlers = {
     };
   },
 
-  async [MSG.QUEUE_UPDATE]({ id, text }) {
-    if (typeof text !== 'string' || !text.trim()) return { ok: false, error: 'empty text' };
+  /**
+   * 修改項目：text（文字）、manualOnly（這則要我確認，不自動送出）。兩個都是選填，至少要有一個。
+   * manualOnly 套用到整個新對話群組（它們要依序送進同一個對話，不能一半自動一半手動）。
+   */
+  async [MSG.QUEUE_UPDATE]({ id, text, manualOnly }) {
+    const hasText = text !== undefined;
+    const hasFlag = typeof manualOnly === 'boolean';
+    if (!hasText && !hasFlag) return { ok: false, error: 'nothing to update' };
+    if (hasText && (typeof text !== 'string' || !text.trim())) return { ok: false, error: 'empty text' };
+    if (hasText && text.length > 200000) return { ok: false, error: 'text too long' };
     return locked(async () => {
       const q = await getQueue();
       const it = q.find((i) => i.id === id);
       if (!it) return { ok: false, error: 'not found' };
       if (it.claim) return { ok: false, error: 'sending' };
-      it.text = text;
+      if (hasFlag && it.keepalive) return { ok: false, error: 'not allowed' };
+      if (hasText) it.text = text;
+      if (hasFlag) {
+        const group = it.newChatGroup ? q.filter((o) => o.newChatGroup === it.newChatGroup) : [it];
+        if (group.some((o) => o.claim)) return { ok: false, error: 'sending' };
+        for (const o of group) o.manualOnly = manualOnly;
+      }
       await saveQueue(q);
       return { ok: true };
+    }).then(async (res) => {
+      // 改回自動送出、而且已經可以送 → 不用等下一次重置檢查
+      if (res.ok && manualOnly === false) await continueAuto();
+      return res;
     });
   },
 
@@ -1166,6 +1391,70 @@ const handlers = {
     log.info('deleted', { id });
     await scheduleResetAlarm();
     return { ok: true };
+  },
+
+  /** 調整順序：和相鄰的區塊交換位置（新對話群組整組一起移動）。送出中或還原中的項目不能動 */
+  async [MSG.QUEUE_MOVE]({ id, dir }) {
+    if (dir !== 'up' && dir !== 'down') return { ok: false, error: 'bad direction' };
+    return locked(async () => {
+      const q = await getQueue();
+      const now = Date.now();
+      const blocks = GQ.text.queueBlocks(q);
+      const from = blocks.findIndex((b) => b.some((i) => i.id === id));
+      if (from < 0) return { ok: false, error: 'not found' };
+      const to = from + (dir === 'up' ? -1 : 1);
+      if (to < 0 || to >= blocks.length) return { ok: false, error: 'edge' };
+      const busy = (i) => i.claim || (i.restoring && now - i.restoring.at < RESTORING_TTL_MS) || i.awaitRebind;
+      if (blocks[from].some(busy) || blocks[to].some(busy)) return { ok: false, error: 'busy' };
+      [blocks[from], blocks[to]] = [blocks[to], blocks[from]];
+      blocks.flat().forEach((it, idx) => (it.order = idx));
+      await saveQueue(q);
+      return { ok: true };
+    });
+  },
+
+  /**
+   * 批次操作。送出中的項目與自動重設項目一律不動。
+   *   retryFailed：失敗的項目改回可送出（略過可能已送出的），然後開啟第一則
+   *   deleteFailed：刪除失敗的項目
+   *   clear：清空佇列
+   */
+  async [MSG.QUEUE_BULK]({ action }) {
+    if (!['retryFailed', 'deleteFailed', 'clear'].includes(action)) return { ok: false, error: 'bad action' };
+    const res = await locked(async () => {
+      const q = await getQueue();
+      const mine = (i) => !i.keepalive && !i.claim;
+      let count = 0;
+      let skipped = 0;
+      if (action === 'retryFailed') {
+        for (const it of q) {
+          if (!mine(it) || it.status !== STATUS.FAILED) continue;
+          if (UNCERTAIN_ERRORS.includes(it.lastError)) {
+            skipped++;
+            continue;
+          }
+          it.status = STATUS.READY;
+          it.lastError = null;
+          it.checkGaveUp = false;
+          it.restoring = null;
+          count++;
+        }
+        if (count) await saveQueue(q);
+      } else {
+        const drop = (i) => mine(i) && (action === 'clear' || i.status === STATUS.FAILED);
+        const kept = q.filter((i) => !drop(i));
+        count = q.length - kept.length;
+        if (count) await saveQueue(kept);
+      }
+      return { ok: true, count, skipped };
+    });
+    log.info('bulk', { action, count: res.count, skipped: res.skipped });
+    await scheduleResetAlarm();
+    if (action === 'retryFailed' && res.count) {
+      const settings = await GQ.settings.load();
+      await openNext(settings.autoSend ? 'auto' : 'manual');
+    }
+    return res;
   },
 
   async [MSG.QUEUE_TRY_NOW]({ id }) {
@@ -1204,7 +1493,7 @@ const handlers = {
     });
   },
 
-  async [MSG.QUEUE_MARK_SENT]({ id, token, confidence, edited }) {
+  async [MSG.QUEUE_MARK_SENT]({ id, token, confidence, edited, auto }) {
     return locked(async () => {
       const q = await getQueue();
       const it = q.find((i) => i.id === id);
@@ -1220,11 +1509,13 @@ const handlers = {
       }
       await addSentId(id);
       await saveQueue(q.filter((i) => i.id !== id)); // 送出成功才移除
+      if (it) await addSentLog(it).catch((e) => log.warn('sent log failed', { error: e.message }));
       log.info('marked sent', { id, confidence, edited: !!edited, keepalive: !!(it && it.keepalive) });
-      return { ok: true, keepalive: !!(it && it.keepalive) };
+      return { ok: true, keepalive: !!(it && it.keepalive), url: it ? it.url : null };
     }).then(async (res) => {
       if (res && res.keepalive) await keepaliveSent();
-      return res;
+      else if (res && res.ok && auto) await notifySent(res.url).catch((e) => log.warn('sent notice failed', { error: e.message }));
+      return res && res.ok ? { ok: true, keepalive: res.keepalive } : res;
     });
   },
 
@@ -1342,9 +1633,10 @@ const handlers = {
           i.status === STATUS.READY &&
           !i.claim &&
           !i.draft &&
+          !i.manualOnly &&
           GQ.text.conversationKey(i.url) === key
       )
-      .sort((a, b) => a.createdAt - b.createdAt)[0];
+      .sort((a, b) => sortKey(a) - sortKey(b) || a.createdAt - b.createdAt)[0];
     if (!item) return { item: null };
     if (peek) return { item: { id: item.id } };
     return { item, mode: 'auto' };
@@ -1458,6 +1750,10 @@ const handlers = {
     const waiter = sender && sender.tab && probeWaiters.get(sender.tab.id);
     if (waiter) waiter(snapshot);
     await chrome.storage.local.set({ [K.USAGE]: snapshot });
+    refreshBadge().catch(() => {});
+    await recordUsageStats(snapshot).catch((e) => log.warn('usage stats failed', { error: e.message }));
+    await scheduleWeeklySnapshot(snapshot).catch((e) => log.warn('weekly snapshot scheduling failed', { error: e.message }));
+    await checkUsageWarning(snapshot).catch((e) => log.warn('usage warning failed', { error: e.message }));
     // 輪詢時發現已恢復 → 提早把等待中的項目標為 ready
     const trusted = ['api', 'simulated'].includes(snapshot.source);
     if (snapshot.full === false && trusted) {
@@ -1465,6 +1761,8 @@ const handlers = {
       const q = await getQueue();
       const ids = q
         .filter((i) => i.status === STATUS.WAITING)
+        // 定時送出的項目要等到指定時間，用量沒滿也不提早送
+        .filter((i) => !(i.scheduledAt && i.scheduledAt > now))
         // 只因頁面提示（DOM）被擋的項目，API 未滿不代表能送（可能是模型別上限），等到預估時間再說
         .filter((i) => !(i.reasons && i.reasons.length === 1 && i.reasons[0] === 'dom') || i.resetAt <= now)
         .map((i) => i.id);
@@ -1520,6 +1818,93 @@ const handlers = {
     await GQ.settings.load();
     await scheduleUpdateCheck('cleared').catch(() => {});
     return { ok: true };
+  },
+
+  /** 已送出紀錄：重新排進佇列。一律是草稿（不會自動送出），紀錄本身保留 */
+  async [MSG.SENT_LOG_REQUEUE]({ id }) {
+    return locked(async () => {
+      const entry = (await getVal(K.SENT_LOG, [])).find((e) => e.id === id);
+      if (!entry) return { ok: false, error: 'not found' };
+      const now = Date.now();
+      const q = await getQueue();
+      q.push({
+        id: GQ.text.uuid(),
+        text: entry.text,
+        url: typeof entry.url === 'string' && /^https:\/\/gemini\.google\.com\//.test(entry.url) ? entry.url : NEW_CHAT_URL,
+        createdAt: now,
+        resetAt: now,
+        resetEstimated: false,
+        reasons: ['requeued'],
+        draft: true,
+        newChatGroup: null,
+        attachments: [],
+        model: QUEUE_MODELS.includes(entry.model) ? entry.model : null,
+        status: STATUS.READY,
+        attempts: 0,
+        lastError: null,
+        claim: null
+      });
+      await saveQueue(q);
+      return { ok: true };
+    });
+  },
+
+  async [MSG.SENT_LOG_CLEAR]() {
+    await locked(() => chrome.storage.local.remove(K.SENT_LOG));
+    return { ok: true };
+  },
+
+  /**
+   * 匯入備份檔。
+   *  - 設定：只接受認得的項目；「自動送出」「自動重設」與模擬用量維持目前的值
+   *    （這兩個開關會讓擴充功能自己送出訊息，一定要使用者在設定頁親手打開並確認）。
+   *  - 佇列：每則都給新的 id、設成草稿（不會自動送出）、不含附件，加在現有佇列後面。
+   */
+  async [MSG.DATA_IMPORT]({ data }) {
+    if (!data || typeof data !== 'object' || data.app !== 'gemini-queue') return { ok: false, error: 'bad-file' };
+    let settingsCount = 0;
+    if (data.settings && typeof data.settings === 'object') {
+      const skip = ['autoSend', 'autoReset', 'debugSimulate', 'debugSimulateMinutes', 'debugSimulateUntil'];
+      const patch = {};
+      for (const k of Object.keys(GQ.settings.DEFAULTS)) {
+        if (!skip.includes(k) && Object.prototype.hasOwnProperty.call(data.settings, k)) patch[k] = data.settings[k];
+      }
+      settingsCount = Object.keys(patch).length;
+      if (settingsCount) await GQ.settings.update(patch);
+    }
+    const raw = Array.isArray(data.queue) ? data.queue.slice(0, LIMITS.MAX_IMPORT_ITEMS) : [];
+    const now = Date.now();
+    const items = [];
+    for (const r of raw) {
+      const text = r && typeof r.text === 'string' ? r.text : '';
+      if (!text.trim() || text.length > 200000) continue;
+      const url = typeof r.url === 'string' && /^https:\/\/gemini\.google\.com\//.test(r.url) ? r.url : NEW_CHAT_URL;
+      items.push({
+        id: GQ.text.uuid(),
+        text,
+        url,
+        createdAt: now + items.length, // 保持檔案裡的順序
+        resetAt: now,
+        resetEstimated: false,
+        reasons: ['imported'],
+        draft: true,
+        newChatGroup: null,
+        attachments: [],
+        model: QUEUE_MODELS.includes(r.model) ? r.model : null,
+        status: STATUS.READY,
+        attempts: 0,
+        lastError: null,
+        claim: null
+      });
+    }
+    if (items.length) {
+      await locked(async () => {
+        const q = await getQueue();
+        await saveQueue(q.concat(items));
+      });
+    }
+    log.info('imported', { settings: settingsCount, items: items.length, skipped: raw.length - items.length });
+    return { ok: true, settings: settingsCount, items: items.length };
   },
 
   /** popup 關掉提示：newer＝這個新版本不再提示；updated＝清掉「已更新到 vX」 */

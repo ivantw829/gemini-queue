@@ -110,6 +110,7 @@ h1 .accent { color: var(--blue); }
 .item { margin-top: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 11px 16px; }
 .i-top { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
 .conv { font-family: var(--font-mono); font-size: 13px; color: var(--blue-ink); }
+.model { font-size: 13px; color: var(--ink-3); white-space: nowrap; }
 .clock { margin-left: auto; font-family: var(--font-mono); font-size: 13px; color: var(--ink-3); }
 .badge { font-size: 12.5px; font-weight: 600; color: var(--blue-ink); background: var(--blue-soft); padding: 2px 9px; border-radius: 10px; }
 .item > .meta { margin-top: 7px; }

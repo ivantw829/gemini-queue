@@ -2,7 +2,8 @@
 """
 產生官網四個語系的更新紀錄頁 docs/{,zh-CN/,en/,ja/}changelog/index.html。
 
-發版時在 RELEASES 最前面加一筆（四個語系都要寫，寫給一般使用者看），再執行：
+發版時在 RELEASES 最前面加一筆（四個語系都要寫，寫給一般使用者看；每個項目標上種類：
+NEW 新功能、IMPROVED 改善、FIXED 修正，和項目一一對應），再執行：
 
     python3 scripts/changelog.py
 
@@ -28,6 +29,7 @@ UI = {
         nav='更新紀錄', eyebrow='更新紀錄', h2='每個版本改了什麼',
         lead='從 Chrome 線上應用程式商店安裝會自動更新。目前的版本號可以在設定頁的「關於」區塊看到。',
         latest='最新版本', back='回到首頁',
+        kinds=dict(new='新功能', improved='改善', fixed='修正'),
         date=lambda y, m, d: f'{y} 年 {m} 月 {d} 日'),
     'zh-CN': dict(
         title='更新日志 — Gemini Queue',
@@ -35,6 +37,7 @@ UI = {
         nav='更新日志', eyebrow='更新日志', h2='每个版本改了什么',
         lead='从 Chrome 应用商店安装会自动更新。当前的版本号可以在设置页的“关于”区块看到。',
         latest='最新版本', back='回到首页',
+        kinds=dict(new='新功能', improved='改进', fixed='修复'),
         date=lambda y, m, d: f'{y} 年 {m} 月 {d} 日'),
     'en': dict(
         title='Changelog — Gemini Queue',
@@ -42,6 +45,7 @@ UI = {
         nav='Changelog', eyebrow='Changelog', h2='What changed in each version',
         lead='If you installed from the Chrome Web Store, updates arrive automatically. You can see your current version in the About section of the settings page.',
         latest='Latest', back='Back to home',
+        kinds=dict(new='New', improved='Improved', fixed='Fixed'),
         date=lambda y, m, d: f"{['January','February','March','April','May','June','July','August','September','October','November','December'][m-1]} {d}, {y}"),
     'ja': dict(
         title='更新履歴 — Gemini Queue',
@@ -49,12 +53,73 @@ UI = {
         nav='更新履歴', eyebrow='更新履歴', h2='バージョンごとの変更点',
         lead='Chrome ウェブストアからインストールした場合、更新は自動で届きます。現在のバージョンは設定ページの「情報」セクションで確認できます。',
         latest='最新', back='ホームに戻る',
+        kinds=dict(new='新機能', improved='改善', fixed='修正'),
         date=lambda y, m, d: f'{y}年{m}月{d}日'),
 }
 
-# 每版：版本、日期、各語系 (標題, [項目])。項目可含簡單 HTML（<code>）。
+NEW, IMPROVED, FIXED = 'new', 'improved', 'fixed'
+
+# 每版：版本、日期、各項目的種類、各語系 (標題, [項目])。項目可含簡單 HTML（<code>）。
 RELEASES = [
-    ('0.3.0', '2026-12-15', {
+    ('0.4.0', '2026-12-15', [NEW, NEW, NEW, NEW, NEW, NEW, NEW, NEW, NEW, NEW, IMPROVED, IMPROVED], {
+        'zh-TW': ('定時送出、記住模型與用量提醒', [
+            '定時送出：額度還有剩也能把打好的訊息排到指定時間送出。在 Gemini 分頁打好訊息後，點工具列圖示展開「定時送出」選時間即可，最遠 30 天內。',
+            '記住模型：排隊時選的是 4 Neon，送出前就會切回 4 Neon。新對話頁不切換，避免改到你的預設模型。不需要的話，可以在設定頁「送出」區關閉「記住排隊時選的模型」。',
+            '「通知」區新增兩個選項：「用量快滿時提醒我」會在工作階段或每週用量超過門檻（預設 80%、95%）時各通知一次；「自動送出成功後通知我」（預設關閉）會把十分鐘內的多則合併成一則通知。',
+            '設定頁新增「顯示」區：佇列是空的時候，工具列圖示可以顯示用量或離重置的時間，也能在 Gemini 頁面右下角顯示一個用量小標，不會擋住任何按鈕。用量輪詢頻率也移到這裡。',
+            '整理佇列：popup 可以用 ▲▼ 調整送出順序，佇列上方有「重試失敗的」「清除失敗的」「清空佇列」。可能已經送出的失敗訊息不會被一起重試。',
+            '開著「重置後自動送出」時，可以把個別訊息設成「這則要我確認」；額度重置後放超過 3 天還沒送出的訊息（例如電腦關機好幾天）也不會突然自動送出。',
+            '自動重設可以限定時段（例如只在晚上），每週用量達到設定的百分比也會暫停，避免吃掉每週額度。',
+            '設定頁新增「用量統計」：最近每個工作階段與最近 12 週的最高用量、碰到上限的時間。只記數字，存在你的電腦裡。',
+            '選用的「保留已送出的訊息」：最近 50 則送出的訊息會留在 popup，可以複製或重新排隊。預設關閉，關掉就刪除。',
+            '備份：設定頁「資料」區可以把設定與佇列文字匯出成檔案，再匯入回來。匯入的訊息一律是草稿，不會自己送出。',
+            '香港中文的 Chrome 現在會顯示繁體中文介面，不再退回英文。',
+            '設定頁「關於」區塊新增「更新紀錄」連結。',
+        ]),
+        'zh-CN': ('定时发送、记住模型与用量提醒', [
+            '定时发送：额度还有剩也能把打好的消息排到指定时间发送。在 Gemini 标签页打好消息后，点击工具栏图标展开“定时发送”选时间即可，最远 30 天内。',
+            '记住模型：排队时选的是 4 Neon，发送前就会切回 4 Neon。新对话页不切换，避免改到你的默认模型。不需要的话，可以在设置页“发送”区关闭“记住排队时选的模型”。',
+            '“通知”区新增两个选项：“用量快满时提醒我”会在会话或每周用量超过阈值（默认 80%、95%）时各通知一次；“自动发送成功后通知我”（默认关闭）会把十分钟内的多条合并成一条通知。',
+            '设置页新增“显示”区：队列为空时，工具栏图标可以显示用量或距离重置的时间，也能在 Gemini 页面右下角显示一个用量小标签，不会挡住任何按钮。用量轮询频率也移到这里。',
+            '整理队列：popup 可以用 ▲▼ 调整发送顺序，队列上方有“重试失败的”“清除失败的”“清空队列”。可能已经发送的失败消息不会被一起重试。',
+            '开着“重置后自动发送”时，可以把个别消息设成“这条要我确认”；额度重置后放超过 3 天还没发送的消息（例如电脑关机好几天）也不会突然自动发送。',
+            '自动重置可以限定时段（例如只在晚上），每周用量达到设定的百分比也会暂停，避免吃掉每周额度。',
+            '设置页新增“用量统计”：最近每个会话与最近 12 周的最高用量、碰到上限的时间。只记数字，存在你的电脑里。',
+            '可选的“保留已发送的消息”：最近 50 条发送的消息会留在 popup，可以复制或重新排队。默认关闭，关掉就删除。',
+            '备份：设置页“数据”区可以把设置与队列文字导出成文件，再导入回来。导入的消息一律是草稿，不会自己发送。',
+            '香港中文的 Chrome 现在会显示繁体中文界面，不再退回英文。',
+            '设置页“关于”区块新增“更新日志”链接。',
+        ]),
+        'en': ('Scheduled sends, remembered models and usage warnings', [
+            'Send at a set time: schedule a message even when you have quota left. Type it in a Gemini tab, then click the toolbar icon, open “Send at a set time” and pick a time, up to 30 days ahead.',
+            'Remembers the model: if you queued a message with 4 Neon, the conversation is switched back to 4 Neon before it is sent. The new-chat page is left alone so your default model doesn\'t change. If you don\'t want this, turn off “Remember the model of queued messages” in the Sending section of the options page.',
+            'Two new notification options: “Warn me before usage runs out” notifies you once each time session or weekly usage passes a threshold (80% and 95% by default), and “Notify me after messages are sent automatically” (off by default) groups sends within ten minutes into one notification.',
+            'A new Display section in the options page: while the queue is empty, the toolbar badge can show usage or the time until reset, and a small usage label can sit in the bottom-right corner of the Gemini page without covering any button. The usage polling interval moved here too.',
+            'A tidier queue: reorder messages in the popup with ▲▼, and use “Retry failed”, “Remove failed” and “Clear queue” above the list. Failed messages that may already have been sent are not retried with the rest.',
+            'With “Auto-send after reset” on, you can mark single messages “Ask me first”. Messages still unsent more than 3 days after a reset (for example because the computer was off) are no longer sent automatically either.',
+            'Auto reset can be limited to certain hours, for example only at night, and pauses once weekly usage reaches a percentage you set, so it doesn\'t eat into your weekly limit.',
+            'A new Usage history section in the options page shows the peak usage of recent sessions and the last 12 weeks, and when you hit the limit. Numbers only, kept on your computer.',
+            'Optional “Keep the text of sent messages”: the last 50 sent messages stay in the popup so you can copy them or queue them again. Off by default; turning it off deletes them.',
+            'Backups: the Data section of the options page can export your settings and queued text to a file and import them again. Imported messages always come in as drafts and are never sent on their own.',
+            'Chrome set to Hong Kong Chinese now shows the Traditional Chinese interface instead of falling back to English.',
+            'The About section of the options page now links to this changelog.',
+        ]),
+        'ja': ('時刻指定の送信、モデルの記憶、使用量の通知', [
+            '時刻を指定して送信：利用枠が残っていても、入力したメッセージを指定した時刻に送信予約できます。Gemini のタブでメッセージを入力し、ツールバーのアイコンから「時刻を指定して送信」を開いて時刻を選びます（30 日先まで）。',
+            'モデルの記憶：4 Neon でキューに入れたメッセージは、送信前に 4 Neon に戻します。新規チャットのページでは、既定のモデルを変えないよう切り替えません。不要な場合は、設定ページの「送信」にある「キューに入れたときのモデルを記憶」をオフにしてください。',
+            '「通知」に 2 つの項目を追加しました。「使用量が上限に近づいたら通知」は、セッションまたは週間の使用量がしきい値（初期設定は 80%、95%）を超えたときに 1 回ずつ通知します。「自動送信が完了したら通知」（初期設定はオフ）は、10 分以内の複数件を 1 つの通知にまとめます。',
+            '設定ページに「表示」セクションを追加しました。キューが空のときにツールバーのバッジに使用量やリセットまでの時間を表示したり、Gemini のページ右下にボタンを隠さない小さな使用量ラベルを表示したりできます。使用量の確認間隔もここに移りました。',
+            'キューの整理：ポップアップの ▲▼ で送信順を変えられ、一覧の上に「失敗分を再試行」「失敗分を削除」「キューを空にする」が加わりました。すでに送信された可能性がある失敗分は一緒に再試行しません。',
+            '「リセット後に自動送信」がオンのとき、個別のメッセージを「これは確認する」にできます。リセットから 3 日を過ぎても未送信のメッセージ（パソコンの電源を何日も切っていた場合など）も、いきなり自動送信しません。',
+            '自動リセットの時間帯を限定できるようになりました（夜だけ、など）。週間使用量が設定した割合に達すると一時停止するので、週間の上限を使いすぎません。',
+            '設定ページに「使用量の履歴」を追加しました。最近のセッションと直近 12 週の最高使用量、上限に達した時刻を表示します。数値のみで、お使いのパソコンに保存されます。',
+            'オプションの「送信済みメッセージの本文を保持」：直近 50 件の送信済みメッセージがポップアップに残り、コピーしたり、もう一度キューに入れたりできます。初期設定はオフで、オフにすると削除されます。',
+            'バックアップ：設定ページの「データ」で、設定とキューのテキストをファイルに書き出し、読み込み直せます。読み込んだメッセージは必ず下書きになり、勝手に送信されることはありません。',
+            '香港の中国語に設定した Chrome では、英語ではなく繁体字中国語で表示されるようになりました。',
+            '設定ページの「情報」セクションに「更新履歴」のリンクを追加しました。',
+        ]),
+    }),
+    ('0.3.0', '2026-12-15', [NEW, NEW, NEW, NEW], {
         'zh-TW': ('Gemini 還在回覆時也能先送出', [
             'Gemini 回覆到一半時，原本要等它回完才能送出下一則。現在照常按 Enter 就好：訊息會先排隊，回完後倒數 3 秒自動送出；排了好幾則時，會一則一則等回完再送，順序不變。附件也會一起排隊。',
             '輸入框上方會出現提示列，顯示還有幾則在排隊，可以按「取消下一則」或「全部清除」。倒數時也可以按「取消自動送出」，改成自己決定要不要送。',
@@ -80,7 +145,7 @@ RELEASES = [
             'ポップアップのキューでは、これらのメッセージに「応答待ち」と表示されます。不要な場合は、設定ページの「送信」にある「応答の生成中でも送信（応答が終わるまでキューで待機）」をオフにしてください。',
         ]),
     }),
-    ('0.2.7', '2026-12-10', {
+    ('0.2.7', '2026-12-10', [NEW, IMPROVED], {
         'zh-TW': ('更新前先看新版改了什麼', [
             'popup 出現「有新版本」提示時，除了「如何更新」，也多了「看更新內容」連結，會直接開啟這一頁的新版那一段，更新前就能知道改了什麼。',
             '提示文字比較長的語言（例如日文）會把連結排到第二行，不會擠在一起。',
@@ -98,7 +163,7 @@ RELEASES = [
             '日本語のように文が長い言語では、リンクが二行目に回り、詰まって見えないようにしました。',
         ]),
     }),
-    ('0.2.6', '2026-12-10', {
+    ('0.2.6', '2026-12-10', [NEW, IMPROVED], {
         'zh-TW': ('更新紀錄頁', [
             '官網新增這個更新紀錄頁，繁中、簡中、英文、日文都有。',
             '更新後 popup 出現的「看更新內容」連結，現在會開啟這一頁，並直接跳到你剛更新的版本。擴充功能介面是哪個語言，就開哪個語言的頁面。原本這個連結開的是 GitHub 上的提交紀錄，一般使用者不容易看懂。',
@@ -116,7 +181,7 @@ RELEASES = [
             '更新後にポップアップに表示される「更新内容を見る」リンクは、このページの該当バージョンを開くようになりました。拡張機能の表示言語と同じ言語のページが開きます。以前は GitHub のコミット履歴が開き、開発者でないと読みにくいものでした。',
         ]),
     }),
-    ('0.2.5', '2026-12-10', {
+    ('0.2.5', '2026-12-10', [IMPROVED, IMPROVED], {
         'zh-TW': ('用詞跟上新版 popup', [
             'popup 的用量提示原本寫「點右上角 ⟳」，改成「點右上角的循環箭頭圖示」，跟新版 popup 的圖示對得上。',
             '新手教學、README 與官網的說明，都改成描述新版的 popup 與設定頁。',
@@ -134,7 +199,7 @@ RELEASES = [
             '初心者向けガイド、README、公式サイトの説明を、新しいポップアップと設定ページに合わせて書き直しました。',
         ]),
     }),
-    ('0.2.4', '2026-12-10', {
+    ('0.2.4', '2026-12-10', [IMPROVED, IMPROVED, IMPROVED, IMPROVED, IMPROVED], {
         'zh-TW': ('popup 改版', [
             'popup 換成和設定頁一致的配色與版面，區塊之間用細線分隔。',
             '右上角的重新整理、設定與移除按鈕，從 ⟳、⚙、× 符號改成線條圖示。',
@@ -164,7 +229,7 @@ RELEASES = [
             '使用量カードの状態表示をカード下部のステータス欄に移しました。',
         ]),
     }),
-    ('0.2.3', '2026-12-10', {
+    ('0.2.3', '2026-12-10', [NEW, IMPROVED, IMPROVED, IMPROVED], {
         'zh-TW': ('設定頁改版', [
             '設定頁左側新增區塊導覽，捲動時會標出目前所在的區塊。視窗寬度在 860px 以下時，導覽改成頁面上方的橫列。',
             '設定分成六個區塊：送出、通知、自動重設、資料、除錯，以及含版本更新的「關於」。',
@@ -190,29 +255,25 @@ RELEASES = [
             'これまでの設定はそのまま引き継がれるので、更新後に設定し直す必要はありません。',
         ]),
     }),
-    ('0.2.2', '2026-12-09', {
+    ('0.2.2', '2026-12-09', [NEW, IMPROVED], {
         'zh-TW': ('上架 Chrome 線上應用程式商店', [
-            'Gemini Queue 開始在 Chrome 線上應用程式商店提供。從商店安裝後，新版本會自動更新。',
+            'Gemini Queue 開始在 Chrome 線上應用程式商店提供，擴充功能本身的功能沒有變動。從商店安裝後，新版本會自動更新。',
             '官網與說明文件裡的安裝連結都改成商店頁面。',
-            '擴充功能本身的功能沒有變動。',
         ]),
         'zh-CN': ('上架 Chrome 应用商店', [
-            'Gemini Queue 开始在 Chrome 应用商店提供。从商店安装后，新版本会自动更新。',
+            'Gemini Queue 开始在 Chrome 应用商店提供，扩展本身的功能没有变动。从商店安装后，新版本会自动更新。',
             '官网与说明文档里的安装链接都改为商店页面。',
-            '扩展本身的功能没有变动。',
         ]),
         'en': ('Now on the Chrome Web Store', [
-            'Gemini Queue is now available on the Chrome Web Store. If you install it from there, new versions arrive automatically.',
+            'Gemini Queue is now available on the Chrome Web Store, with no changes to how the extension works. If you install it from there, new versions arrive automatically.',
             'Install links on the website and in the docs now point to the store page.',
-            'No changes to how the extension works.',
         ]),
         'ja': ('Chrome ウェブストアで公開', [
-            'Gemini Queue を Chrome ウェブストアで公開しました。ストアからインストールすると、新しいバージョンは自動で更新されます。',
+            'Gemini Queue を Chrome ウェブストアで公開しました。拡張機能の動作に変更はありません。ストアからインストールすると、新しいバージョンは自動で更新されます。',
             '公式サイトとドキュメントのインストール用リンクをストアのページに変えました。',
-            '拡張機能の動作に変更はありません。',
         ]),
     }),
-    ('0.2.1', '2026-12-09', {
+    ('0.2.1', '2026-12-09', [IMPROVED, IMPROVED], {
         'zh-TW': ('新圖示', [
             '換上新圖示：藍色底上一個白色播放箭頭，旁邊三條漸淡的橫條代表排隊中的訊息。',
             '16px 與 32px 的小尺寸圖示逐一對齊像素，放在工具列上比較清楚。',
@@ -230,7 +291,7 @@ RELEASES = [
             '16px と 32px の小さいサイズはピクセル単位で調整し、ツールバーでもくっきり見えるようにしました。',
         ]),
     }),
-    ('0.2.0', '2026-12-09', {
+    ('0.2.0', '2026-12-09', [NEW, NEW, IMPROVED], {
         'zh-TW': ('英文、日文、簡體中文介面', [
             '介面新增 English、日本語、简体中文，依 Chrome 的介面語言自動切換。其他語言會顯示英文。',
             '可以辨識以日文或簡體中文顯示的 Gemini 頁面，包括送出、停止與移除附件按鈕、用量上限提示、<code>/usage</code> 頁面的用量卡片，以及各種重置時間的寫法。',
@@ -252,7 +313,7 @@ RELEASES = [
             'Gemini の表示言語は Chrome ではなく Google アカウントの設定に従います。両者が違っていても問題なく動きます。',
         ]),
     }),
-    ('0.1.1', '2026-11-26', {
+    ('0.1.1', '2026-11-26', [IMPROVED], {
         'zh-TW': ('連到新官網', [
             '設定頁的新手教學連結，以及新版本通知的「如何更新」，都改成開啟新的官網。',
         ]),
@@ -266,7 +327,7 @@ RELEASES = [
             '設定ページの初心者向けガイドのリンクと、新しいバージョンのお知らせにある「更新方法」のリンクが、新しい公式サイトを開くようになりました。',
         ]),
     }),
-    ('0.1.0', '2026-11-25', {
+    ('0.1.0', '2026-11-25', [NEW, NEW, NEW, NEW, NEW, NEW, NEW], {
         'zh-TW': ('首次發布', [
             '從姊妹專案 Claude Queue 改編，支援 gemini.google.com。',
             '5 小時或每週額度用完時照常按送出，訊息和本機附件（圖片、PDF）會存進本機佇列，確定存好才清空輸入框。',
@@ -366,11 +427,14 @@ def build(lang):
     }
 
     rel_html = []
-    for i, (ver, date, text) in enumerate(RELEASES):
+    for i, (ver, date, kinds, text) in enumerate(RELEASES):
         head, points = text[lang]
+        assert len(kinds) == len(points), (ver, lang)
         y, m, d = map(int, date.split('-'))
         badge = f'\n            <span class="release-latest">{ui["latest"]}</span>' if i == 0 else ''
-        lis = '\n'.join(f'            <li>{p}</li>' for p in points)
+        lis = '\n'.join(
+            f'            <li><span class="release-kind kind-{k}">{ui["kinds"][k]}</span><p>{p}</p></li>'
+            for k, p in zip(kinds, points))
         rel_html.append(f'''        <article class="release" id="v{ver}">
           <div class="release-meta">
             <a class="release-version" href="#v{ver}">v{ver}</a>

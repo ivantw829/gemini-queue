@@ -357,7 +357,7 @@
     "message": "数据"
   },
   "optClearAllDesc": {
-    "message": "删除队列中的所有消息、用量缓存、日志与设置，并取消所有计划任务。"
+    "message": "删除队列中的所有消息、用量缓存与统计、已发送记录、日志与设置，并取消所有计划任务。需要的话，先导出备份。"
   },
   "btnClearAll": {
     "message": "清除所有数据"
@@ -444,7 +444,7 @@
     "message": "Gemini 的 5 小时算力周期归零后，开启此选项会自动通过 /usage 确认归零，并在专用对话发送一条短消息（默认 4 Hydrogen／低），让下一个会话立刻开始倒计时。"
   },
   "optAutoResetWarning": {
-    "message": "⚠ 注意：需要 Chrome 保持打开、电脑不能睡眠（macOS 可在终端执行 caffeinate -i，或在“电池／节能”设置中避免睡眠）、gemini.google.com 保持登录。发送时会自动打开或切换到专用对话，并把 Chrome 窗口带到最前面（白天也会）。每次发送会用掉少量额度。每周上限已满时不会发送。连续失败 3 次会暂停，直到你再次使用 Gemini 或重新开启此设置。"
+    "message": "⚠ 注意：需要 Chrome 保持打开、电脑不能睡眠（macOS 可在终端执行 caffeinate -i，或在“电池／节能”设置中避免睡眠）、gemini.google.com 保持登录。发送时会自动打开或切换到专用对话，并把 Chrome 窗口带到最前面（没有限定时段的话，白天也会）。每次发送会用掉少量额度。每周上限已满时不会发送。连续失败 3 次会暂停，直到你再次使用 Gemini 或重新开启此设置。"
   },
   "optAutoResetConfirm": {
     "message": "确定要开启“自动重置”吗？\n\n每次 5 小时会话结束时，会自动在专用对话发送一条消息，并把 Chrome 窗口带到最前面。"
@@ -763,5 +763,251 @@
   },
   "metaAfterReply": {
     "message": "原标签页中的回复完成后自动发送"
+  },
+  "optSectionDisplay": {
+    "message": "显示"
+  },
+  "optChangelog": {
+    "message": "更新日志"
+  },
+  "optChangelogLink": {
+    "message": "每个版本新增和修复的内容"
+  },
+  "optBadgeMode": {
+    "message": "队列为空时，工具栏图标显示"
+  },
+  "optBadgeModeDesc": {
+    "message": "队列里有消息时，一律显示条数。"
+  },
+  "optBadgeOff": {
+    "message": "不显示"
+  },
+  "optBadgePercent": {
+    "message": "会话用量（%）"
+  },
+  "optBadgeCountdown": {
+    "message": "距离会话重置的时间"
+  },
+  "optUsageWarn": {
+    "message": "用量快满时提醒我"
+  },
+  "optUsageWarnDesc": {
+    "message": "会话或每周用量超过每个阈值时，各通知一次。最多三个阈值，用逗号分隔。需要开启桌面通知。"
+  },
+  "notifyUsageWarnTitle": {
+    "message": "Gemini 用量已达 {pct}%"
+  },
+  "notifyUsageWarnSession": {
+    "message": "5 小时会话已用 {pct}%，{time} 重置。"
+  },
+  "notifyUsageWarnWeekly": {
+    "message": "每周用量已用 {pct}%，{time} 重置。"
+  },
+  "optNotifySent": {
+    "message": "自动发送成功后通知我"
+  },
+  "optNotifySentDesc": {
+    "message": "不开的话，只有自动发送失败时才会通知。需要开启桌面通知。"
+  },
+  "notifySentTitle": {
+    "message": "排队的消息已发送"
+  },
+  "notifySentBody": {
+    "message": "已自动发送 {count} 条消息，点击打开对话。"
+  },
+  "btnMoveUp": {
+    "message": "上移（较早发送）"
+  },
+  "btnMoveDown": {
+    "message": "下移（较晚发送）"
+  },
+  "btnBulkRetry": {
+    "message": "重试失败的（{count}）"
+  },
+  "btnBulkDeleteFailed": {
+    "message": "清除失败的（{count}）"
+  },
+  "btnBulkClear": {
+    "message": "清空队列（{count}）"
+  },
+  "bulkRetrySkipped": {
+    "message": "有 {count} 条可能已经发送，没有一起重试。请先到对话确认，再逐条点击“立即尝试”。"
+  },
+  "btnManualOn": {
+    "message": "这条要我确认"
+  },
+  "btnManualOnTitle": {
+    "message": "这条不要自动发送，等你点击“立即尝试”并确认后才发送。"
+  },
+  "btnManualOff": {
+    "message": "改回自动发送"
+  },
+  "btnManualOffTitle": {
+    "message": "和其他消息一样，重置后自动发送。"
+  },
+  "metaManualOnly": {
+    "message": "这条不会自动发送，要发送时请点击“立即尝试”。"
+  },
+  "optStaleDays": {
+    "message": "放太久的消息不自动发送"
+  },
+  "optStaleDaysDesc": {
+    "message": "额度重置后超过这个天数还没发送的消息（例如电脑关机好几天），不再自动发送，要你自己点击“立即尝试”。填 0 表示不限制。只在开启自动发送时有作用。"
+  },
+  "optDays": {
+    "message": "天"
+  },
+  "metaStale": {
+    "message": "已经放超过 {days} 天，不会自动发送。要发送请点击“立即尝试”。"
+  },
+  "optAutoResetWindow": {
+    "message": "只在这个时段自动重置"
+  },
+  "optAutoResetWindowDesc": {
+    "message": "时段外不会发送。会话在时段外结束的话，等时段开始才发送，所以每天的第一个会话会从这个时间开始。使用这台电脑的时间；结束时间可以早于开始时间，表示跨过午夜。"
+  },
+  "optAutoResetWeeklyMax": {
+    "message": "每周用量达到多少就暂停"
+  },
+  "optAutoResetWeeklyMaxDesc": {
+    "message": "每条自动重置消息都会用掉一点每周额度。超过这个百分比就不再发送，等每周额度重置。填 0 表示不限制。"
+  },
+  "popupKeepaliveWeeklyThreshold": {
+    "message": "自动重置：每周用量已达 {pct}% 以上，暂停中"
+  },
+  "popupKeepaliveOutsideWindow": {
+    "message": "自动重置：开启 · 现在不在设置的时段，约 {time} 发送"
+  },
+  "kaResultWeeklyThreshold": {
+    "message": "每周用量超过设置的百分比，不发送"
+  },
+  "kaResultOutsideWindow": {
+    "message": "不在设置的时段，不发送"
+  },
+  "optRestoreModel": {
+    "message": "记住排队时选的模型"
+  },
+  "optRestoreModelDesc": {
+    "message": "排队的消息发送前，会把对话切回你排队当时选的模型（自动、4 Hydrogen、4 Neon 或 4 Carbon）。新对话页不切换，因为在那里切换会改到你的默认模型。切换失败时照样用当前的模型发送。"
+  },
+  "toastModelNewChat": {
+    "message": "这条消息排队时用的是 {model}。新对话不会自动切换模型，需要的话请在发送前自己切换。"
+  },
+  "toastModelFailed": {
+    "message": "无法切回 {model}，发送前请确认模型。"
+  },
+  "popupModelTitle": {
+    "message": "排队时用的模型：{model}"
+  },
+  "optBackupDesc": {
+    "message": "把设置与队列里的消息文字存成这台电脑上的文件，或从文件载回来。附件不含在内。导入的消息一律是草稿，不会自动发送；“自动发送”与“自动重置”维持目前的设置。"
+  },
+  "btnExport": {
+    "message": "导出备份"
+  },
+  "btnImport": {
+    "message": "导入备份"
+  },
+  "optExported": {
+    "message": "已导出（{count} 条消息）"
+  },
+  "optImported": {
+    "message": "导入完成，{items} 条消息已加入队列（草稿）。"
+  },
+  "optImportFailed": {
+    "message": "这个文件不是 Gemini Queue 的备份文件。"
+  },
+  "optSectionStats": {
+    "message": "用量统计"
+  },
+  "optStatsDesc": {
+    "message": "每个 5 小时会话与每一周看到的最高用量，以及碰到上限的时间。开着 gemini.google.com 标签页时记在这台电脑上，每周重置前 10 分钟会再抓一次用量；只有数字，会话保留约两周，每周用量保留 12 周。"
+  },
+  "optStatsSummary": {
+    "message": "最近 7 天：{sessions} 个会话，碰到上限 {hits} 次，平均最高用量 {avg}%。"
+  },
+  "optStatsNone": {
+    "message": "还没有记录。"
+  },
+  "optStatsColEnd": {
+    "message": "会话结束"
+  },
+  "optStatsColPeak": {
+    "message": "最高用量"
+  },
+  "optStatsColHit": {
+    "message": "碰到上限的时间"
+  },
+  "optStatsWeeklyTitle": {
+    "message": "每周用量"
+  },
+  "optStatsWeeklyNone": {
+    "message": "还没有每周记录。"
+  },
+  "optStatsWeeklyColEnd": {
+    "message": "每周重置"
+  },
+  "optStatsWeeklyCurrent": {
+    "message": "本周"
+  },
+  "optUsageTag": {
+    "message": "在 gemini.google.com 页面上显示用量"
+  },
+  "optUsageTagDesc": {
+    "message": "右下角的小标签，显示会话用量、距离重置的时间与队列条数。它不能点击，也不会挡住任何按钮。"
+  },
+  "usageTagReset": {
+    "message": "{time} 后重置"
+  },
+  "usageTagQueue": {
+    "message": "队列 {count} 条"
+  },
+  "optSentHistory": {
+    "message": "保留已发送的消息"
+  },
+  "optSentHistoryDesc": {
+    "message": "把最近 50 条发送的排队消息文字留在这台电脑上，点击工具栏图标就能复制或重新排队。默认关闭：消息发送后就删除。关掉这个设置会删除已保留的内容。"
+  },
+  "sentTitle": {
+    "message": "已发送"
+  },
+  "btnSentClear": {
+    "message": "清除已发送记录"
+  },
+  "btnRequeue": {
+    "message": "重新排队"
+  },
+  "sentTruncated": {
+    "message": "这条消息太长，只保留了前面的部分。"
+  },
+  "scheduleTitle": {
+    "message": "定时发送"
+  },
+  "scheduleDesc": {
+    "message": "先在你正在看的 gemini.google.com 标签页把消息打好，再在这里选时间。消息会移进队列；到时间后照常先确认用量：开着自动发送就直接发送，否则发通知给你。"
+  },
+  "btnSchedule": {
+    "message": "排到这个时间"
+  },
+  "scheduleBadTime": {
+    "message": "请选一个未来的时间，最远 30 天内。"
+  },
+  "scheduleNoTab": {
+    "message": "请先切到 gemini.google.com 标签页，在输入框打好消息，再点击一次工具栏图标。"
+  },
+  "scheduleNotReady": {
+    "message": "gemini.google.com 标签页还没准备好，请刷新后再试。"
+  },
+  "scheduleEmpty": {
+    "message": "输入框是空的，请先打好消息。"
+  },
+  "scheduleDone": {
+    "message": "已排到 {time} 发送。"
+  },
+  "toastScheduled": {
+    "message": "消息已排到 {time} 发送，并移进队列"
+  },
+  "metaScheduledAt": {
+    "message": "排定 {time} 发送（剩 {countdown}）"
   }
 }

@@ -357,7 +357,7 @@
     "message": "データ"
   },
   "optClearAllDesc": {
-    "message": "キュー内のすべてのメッセージ、使用量のキャッシュ、ログ、設定を削除し、すべてのスケジュールを取り消します。"
+    "message": "キュー内のすべてのメッセージ、使用量のキャッシュと履歴、送信済みメッセージ、ログ、設定を削除し、すべてのスケジュールを取り消します。必要なら先にバックアップを書き出してください。"
   },
   "btnClearAll": {
     "message": "すべてのデータを消去"
@@ -444,7 +444,7 @@
     "message": "Gemini の 5 時間の計算リソースのサイクルがリセットされたら、/usage でリセットを確認し、専用の会話で短いメッセージ（初期設定は 4 Hydrogen／低）を送信して、次のセッションのカウントダウンをすぐに開始させます。"
   },
   "optAutoResetWarning": {
-    "message": "⚠ 注意：Chrome を開いたままにし、パソコンをスリープさせないでください（macOS ではターミナルで caffeinate -i を実行するか、「バッテリー／省エネルギー」設定でスリープを防止）。また gemini.google.com にログインしたままにしてください。送信時は専用の会話を自動で開くか切り替え、Chrome ウィンドウを最前面に表示します（日中も同様です）。送信のたびに少量の利用枠を消費します。週間上限に達している場合は送信しません。3 回連続で失敗すると、Gemini を再び使うかこの設定をオンにし直すまで一時停止します。"
+    "message": "⚠ 注意：Chrome を開いたままにし、パソコンをスリープさせないでください（macOS ではターミナルで caffeinate -i を実行するか、「バッテリー／省エネルギー」設定でスリープを防止）。また gemini.google.com にログインしたままにしてください。送信時は専用の会話を自動で開くか切り替え、Chrome ウィンドウを最前面に表示します（時間帯を限定しない場合は日中も同様です）。送信のたびに少量の利用枠を消費します。週間上限に達している場合は送信しません。3 回連続で失敗すると、Gemini を再び使うかこの設定をオンにし直すまで一時停止します。"
   },
   "optAutoResetConfirm": {
     "message": "「自動リセット」をオンにしますか？\n\n5 時間のセッションが終わるたびに、専用の会話で自動的にメッセージを送信し、Chrome ウィンドウを最前面に表示します。"
@@ -763,5 +763,251 @@
   },
   "metaAfterReply": {
     "message": "元のタブで応答が終わったら自動送信します"
+  },
+  "optSectionDisplay": {
+    "message": "表示"
+  },
+  "optChangelog": {
+    "message": "更新履歴"
+  },
+  "optChangelogLink": {
+    "message": "各バージョンの変更内容"
+  },
+  "optBadgeMode": {
+    "message": "キューが空のときのツールバーバッジ"
+  },
+  "optBadgeModeDesc": {
+    "message": "キューにメッセージがある間は、常に件数を表示します。"
+  },
+  "optBadgeOff": {
+    "message": "表示しない"
+  },
+  "optBadgePercent": {
+    "message": "セッション使用量（%）"
+  },
+  "optBadgeCountdown": {
+    "message": "セッションのリセットまでの時間"
+  },
+  "optUsageWarn": {
+    "message": "使用量が上限に近づいたら通知"
+  },
+  "optUsageWarnDesc": {
+    "message": "セッションまたは週間の使用量が各しきい値を超えたときに 1 回ずつ通知します。しきい値は最大 3 つ、カンマ区切り。デスクトップ通知をオンにする必要があります。"
+  },
+  "notifyUsageWarnTitle": {
+    "message": "Gemini の使用量が {pct}% に達しました"
+  },
+  "notifyUsageWarnSession": {
+    "message": "5 時間セッションの {pct}% を使用しました。{time} にリセットされます。"
+  },
+  "notifyUsageWarnWeekly": {
+    "message": "週間使用量の {pct}% を使用しました。{time} にリセットされます。"
+  },
+  "optNotifySent": {
+    "message": "自動送信が完了したら通知"
+  },
+  "optNotifySentDesc": {
+    "message": "オフの場合、自動送信が失敗したときだけ通知します。デスクトップ通知をオンにする必要があります。"
+  },
+  "notifySentTitle": {
+    "message": "キューのメッセージを送信しました"
+  },
+  "notifySentBody": {
+    "message": "{count} 件のメッセージを自動送信しました。クリックすると会話を開きます。"
+  },
+  "btnMoveUp": {
+    "message": "上へ移動（先に送信）"
+  },
+  "btnMoveDown": {
+    "message": "下へ移動（後で送信）"
+  },
+  "btnBulkRetry": {
+    "message": "失敗分を再試行（{count}）"
+  },
+  "btnBulkDeleteFailed": {
+    "message": "失敗分を削除（{count}）"
+  },
+  "btnBulkClear": {
+    "message": "キューを空にする（{count}）"
+  },
+  "bulkRetrySkipped": {
+    "message": "{count} 件はすでに送信されている可能性があるため、再試行しませんでした。会話を確認してから、1 件ずつ「今すぐ試す」を押してください。"
+  },
+  "btnManualOn": {
+    "message": "これは確認する"
+  },
+  "btnManualOnTitle": {
+    "message": "このメッセージは自動送信せず、「今すぐ試す」を押して確認するまで待ちます。"
+  },
+  "btnManualOff": {
+    "message": "自動送信に戻す"
+  },
+  "btnManualOffTitle": {
+    "message": "他のメッセージと同じく、リセット後に自動送信します。"
+  },
+  "metaManualOnly": {
+    "message": "自動送信されません。送信するときは「今すぐ試す」を押してください。"
+  },
+  "optStaleDays": {
+    "message": "長く残ったメッセージは自動送信しない"
+  },
+  "optStaleDaysDesc": {
+    "message": "上限のリセットからこの日数を過ぎても未送信のメッセージ（PC の電源を切っていた場合など）は自動送信せず、「今すぐ試す」で自分で送信します。0 で無効。自動送信がオンのときだけ有効です。"
+  },
+  "optDays": {
+    "message": "日"
+  },
+  "metaStale": {
+    "message": "{days} 日以上残っているため、自動送信されません。送信するには「今すぐ試す」を押してください。"
+  },
+  "optAutoResetWindow": {
+    "message": "この時間帯だけ自動リセット"
+  },
+  "optAutoResetWindowDesc": {
+    "message": "時間帯の外では送信しません。セッションが時間帯の外で終了した場合は、時間帯の開始時に送信するので、その日の最初のセッションはその時刻に始まります。この PC の時刻を使います。終了を開始より早くすると日付をまたぎます。"
+  },
+  "optAutoResetWeeklyMax": {
+    "message": "週間使用量がこの値に達したら一時停止"
+  },
+  "optAutoResetWeeklyMaxDesc": {
+    "message": "自動リセットのメッセージは週間の上限を少しずつ消費します。この割合を超えると、週間の上限がリセットされるまで送信しません。0 で無制限。"
+  },
+  "popupKeepaliveWeeklyThreshold": {
+    "message": "自動リセット：週間使用量が {pct}% 以上のため一時停止中"
+  },
+  "popupKeepaliveOutsideWindow": {
+    "message": "自動リセット：オン · 設定した時間帯の外です。{time} ごろ送信します"
+  },
+  "kaResultWeeklyThreshold": {
+    "message": "週間使用量が設定した割合を超えているため送信しません"
+  },
+  "kaResultOutsideWindow": {
+    "message": "設定した時間帯の外のため送信しません"
+  },
+  "optRestoreModel": {
+    "message": "キューに入れたときのモデルを記憶"
+  },
+  "optRestoreModelDesc": {
+    "message": "キューのメッセージを送信する前に、キューに入れたときに選んでいたモデル（自動、4 Hydrogen、4 Neon、4 Carbon）に会話を戻します。新規チャットのページでは既定のモデルが変わってしまうため切り替えません。切り替えに失敗した場合は現在のモデルのまま送信します。"
+  },
+  "toastModelNewChat": {
+    "message": "このメッセージは {model} でキューに入れました。新規チャットではモデルを自動で切り替えません。必要なら送信前に切り替えてください。"
+  },
+  "toastModelFailed": {
+    "message": "{model} に戻せませんでした。送信前にモデルを確認してください。"
+  },
+  "popupModelTitle": {
+    "message": "キューに入れたときのモデル：{model}"
+  },
+  "optBackupDesc": {
+    "message": "設定とキュー内のメッセージ本文をこの PC のファイルに保存、またはファイルから読み込みます。添付ファイルは含まれません。読み込んだメッセージは下書きになり、自動送信されません。自動送信と自動リセットは現在の設定のままです。"
+  },
+  "btnExport": {
+    "message": "バックアップを書き出す"
+  },
+  "btnImport": {
+    "message": "バックアップを読み込む"
+  },
+  "optExported": {
+    "message": "書き出しました（メッセージ {count} 件）"
+  },
+  "optImported": {
+    "message": "読み込みが完了しました。{items} 件のメッセージを下書きとしてキューに追加しました。"
+  },
+  "optImportFailed": {
+    "message": "このファイルは Gemini Queue のバックアップではありません。"
+  },
+  "optSectionStats": {
+    "message": "使用量の履歴"
+  },
+  "optStatsDesc": {
+    "message": "5 時間セッションごと・週ごとの最高使用量と、上限に達した時刻です。gemini.google.com のタブを開いている間この PC に記録し、週のリセット 10 分前にもう一度使用量を取得します。数値のみで、セッションは約 2 週間分、週ごとの使用量は 12 週分を保持します。"
+  },
+  "optStatsSummary": {
+    "message": "直近 7 日間：セッション {sessions} 回、上限到達 {hits} 回、最高使用量の平均 {avg}%。"
+  },
+  "optStatsNone": {
+    "message": "まだ記録がありません。"
+  },
+  "optStatsColEnd": {
+    "message": "セッション終了"
+  },
+  "optStatsColPeak": {
+    "message": "最高使用量"
+  },
+  "optStatsColHit": {
+    "message": "上限に達した時刻"
+  },
+  "optStatsWeeklyTitle": {
+    "message": "週ごとの使用量"
+  },
+  "optStatsWeeklyNone": {
+    "message": "週ごとの記録はまだありません。"
+  },
+  "optStatsWeeklyColEnd": {
+    "message": "週のリセット"
+  },
+  "optStatsWeeklyCurrent": {
+    "message": "今週"
+  },
+  "optUsageTag": {
+    "message": "gemini.google.com のページに使用量を表示"
+  },
+  "optUsageTagDesc": {
+    "message": "右下に小さなラベルで、セッション使用量、リセットまでの時間、キューの件数を表示します。クリックできず、ボタンを隠すこともありません。"
+  },
+  "usageTagReset": {
+    "message": "リセットまで {time}"
+  },
+  "usageTagQueue": {
+    "message": "キュー {count} 件"
+  },
+  "optSentHistory": {
+    "message": "送信済みメッセージの本文を保持"
+  },
+  "optSentHistoryDesc": {
+    "message": "直近 50 件の送信済みキューメッセージの本文をこの PC にだけ残し、ポップアップからコピーや再キューができます。既定はオフで、送信後に削除されます。オフにすると保持していた内容も削除されます。"
+  },
+  "sentTitle": {
+    "message": "送信済み"
+  },
+  "btnSentClear": {
+    "message": "送信履歴を消去"
+  },
+  "btnRequeue": {
+    "message": "もう一度キューに入れる"
+  },
+  "sentTruncated": {
+    "message": "このメッセージは長いため、先頭部分だけを保持しています。"
+  },
+  "scheduleTitle": {
+    "message": "時刻を指定して送信"
+  },
+  "scheduleDesc": {
+    "message": "表示中の gemini.google.com タブでメッセージを入力してから、ここで時刻を選びます。メッセージはキューに移動します。時刻になると通常どおり使用量を確認し、自動送信がオンなら送信、オフなら通知します。"
+  },
+  "btnSchedule": {
+    "message": "この時刻に予約"
+  },
+  "scheduleBadTime": {
+    "message": "30 日以内の未来の時刻を選んでください。"
+  },
+  "scheduleNoTab": {
+    "message": "先に gemini.google.com のタブに切り替えてメッセージを入力し、もう一度このポップアップを開いてください。"
+  },
+  "scheduleNotReady": {
+    "message": "gemini.google.com のタブの準備ができていません。再読み込みしてからもう一度お試しください。"
+  },
+  "scheduleEmpty": {
+    "message": "入力欄が空です。先にメッセージを入力してください。"
+  },
+  "scheduleDone": {
+    "message": "{time} に予約しました。"
+  },
+  "toastScheduled": {
+    "message": "メッセージを {time} に予約し、キューに移動しました"
+  },
+  "metaScheduledAt": {
+    "message": "{time} に送信予約（残り {countdown}）"
   }
 }

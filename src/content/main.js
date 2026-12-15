@@ -27,6 +27,7 @@
           .getStatus()
           .then((snap) => {
             snapshot = snap;
+            renderUsageTag();
             return GQ.bg
               .send(MSG.USAGE_SNAPSHOT, { snapshot: snap })
               .catch(() => {})
@@ -67,6 +68,24 @@
   let queue = [];
   GQ.queueCache = { get: () => queue };
 
+  // ───────────── 頁面右下角的用量小標（選用） ─────────────
+
+  function renderUsageTag() {
+    // /usage 頁面（包括背景擷取用的暫時分頁）不顯示
+    if (!GQ.settings.get().usageTag || GQ.text.isUsageUrl(location.href)) {
+      GQ.ui.setUsageTag('');
+      return;
+    }
+    const pct = GQ.session.badgeInfo(snapshot, 'percent');
+    const left = GQ.session.badgeInfo(snapshot, 'countdown');
+    const count = queue.filter((i) => i.status !== GQ.STATUS.SENT && !i.keepalive).length;
+    const parts = [];
+    if (pct.text) parts.push(pct.text);
+    if (left.text) parts.push(t('usageTagReset', { time: left.text }));
+    if (count) parts.push(t('usageTagQueue', { count }));
+    GQ.ui.setUsageTag(parts.join(' · '), { full: pct.full });
+  }
+
   let chatInstalled = false;
   function ensureChatHooks() {
     if (chatInstalled || GQ.text.isUsageUrl(location.href)) return;
@@ -94,6 +113,7 @@
     chrome.storage.onChanged.addListener((changes, area) => {
       if (area !== 'local') return;
       if (changes[STORAGE_KEYS.USAGE]) snapshot = changes[STORAGE_KEYS.USAGE].newValue || null;
+      if (changes[STORAGE_KEYS.USAGE] || changes[STORAGE_KEYS.QUEUE]) setTimeout(renderUsageTag, 0);
       if (changes[STORAGE_KEYS.QUEUE]) {
         queue = changes[STORAGE_KEYS.QUEUE].newValue || [];
         const cur = GQ.restore.getCurrentId();
@@ -116,6 +136,8 @@
     }
 
     setInterval(pollTick, 15000);
+    setInterval(renderUsageTag, 30000); // 倒數每半分鐘更新一次就夠
+    renderUsageTag();
 
     // SPA 換頁偵測
     let lastUrl = location.href;
@@ -123,6 +145,7 @@
       if (location.href !== lastUrl) {
         lastUrl = location.href;
         log.debug('url changed', { to: GQ.text.urlShape(location.href) });
+        renderUsageTag();
         if (GQ.text.isUsageUrl(location.href)) {
           GQ.usageState.refresh();
         } else {
@@ -137,6 +160,7 @@
     }, 500);
 
     GQ.settings.onChange(() => {
+      renderUsageTag();
       if (!GQ.text.isUsageUrl(location.href)) GQ.usageState.refresh();
     });
 
@@ -147,6 +171,13 @@
     if (!msg || !msg.type) return false;
     if (msg.type === MSG.USAGE_REFRESH) {
       GQ.usageState.refresh({ timeout: 12000 }).then((snap) => sendResponse({ snapshot: snap }));
+      return true;
+    }
+    if (msg.type === MSG.SCHEDULE_FROM_EDITOR) {
+      if (sender.id !== chrome.runtime.id || GQ.text.isUsageUrl(location.href)) return false;
+      GQ.interceptor
+        .scheduleFromEditor(msg.at)
+        .then(sendResponse, () => sendResponse({ ok: false, error: 'save-failed' }));
       return true;
     }
     if (msg.type === MSG.RESTORE_START) {

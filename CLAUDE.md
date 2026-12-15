@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 專案定位
 
-**Gemini Queue**：給 `https://gemini.google.com/*` 使用的 Chrome MV3 擴充功能，純 JavaScript（零依賴、不需建置），改編自原專案 Claude Queue。當 Gemini 的 5 小時算力循環或每週額度達上限時，攔截送出的訊息（含本機附件），存入本機佇列，並在額度重置後協助還原或自動送出。另有「生成中排隊」（預設開啟）：Gemini 還在回覆時按送出，訊息先排隊，回完後依序自動送出。以及選用的「自動重設」：工作階段歸零後自動在專用對話送一則短訊息，讓下一個 5 小時視窗立刻開始計時。
+**Gemini Queue**：給 `https://gemini.google.com/*` 使用的 Chrome MV3 擴充功能，純 JavaScript（零依賴、不需建置），改編自原專案 Claude Queue。當 Gemini 的 5 小時算力循環或每週額度達上限時，攔截送出的訊息（含本機附件），存入本機佇列，並在額度重置後協助還原或自動送出。另有「生成中排隊」（預設開啟）：Gemini 還在回覆時按送出，訊息先排隊，回完後依序自動送出。以及選用的「自動重設」：工作階段歸零後自動在專用對話送一則短訊息，讓下一個 5 小時視窗立刻開始計時。佇列另外支援定時送出、記住模型、調整順序、批次操作、「這則要我確認」，周邊有用量預警、工具列徽章、頁面右下角用量小標、用量統計、已送出紀錄與備份匯出入。
 
-介面支援繁體中文（`_locales/zh_TW`，文字基準）、简体中文（`zh_CN`）、日本語（`ja`）、English（`en`，`manifest.json` 的 `default_locale`），依 Chrome 介面語言自動切換。請以繁體中文與使用者溝通。
+介面支援繁體中文（`_locales/zh_TW`，文字基準）、简体中文（`zh_CN`）、日本語（`ja`）、English（`en`，`manifest.json` 的 `default_locale`），依 Chrome 介面語言自動切換。`zh_HK` 是 `zh_TW` 的完整複本（讓香港中文顯示繁中，而不是退回英文），改 `zh_TW` 後要 `cp _locales/zh_TW/messages.json _locales/zh_HK/`，`test/gemini-adapt.test.js` 會檢查兩份相同。請以繁體中文與使用者溝通。
 
 README 有四個語系：`README.md`（繁中，內容基準）、`README.zh-CN.md`、`README.en.md`、`README.ja.md`。改內容時四份要同步，引用介面文字時用該語系 `messages.json` 裡的實際字串。
 
@@ -41,6 +41,13 @@ scripts/package.sh            # 檢查並產生商店用的 dist/gemini-queue-<�
   - 自動模式絕不在非目標對話送出。
   - `uncertain` 狀態要標為失敗，絕不自動重試。
 - **送出流程**：`interceptor.js` 在 capture 階段攔截 Enter 與送出鈕（只處理 `isTrusted`），排入佇列。重置後由 service worker 開啟原對話，`restore.js` 領取 `pendingRestore`，用 `editor.js` 填入並附回附件，最後由 `sender.js` 點擊真實送出鈕並確認 `user-query` 氣泡出現。`sender.js` 點擊前呼叫 `interceptor.allowNextSend()`，點完立刻 `endAllow()`，之後使用者自己按的送出照常判斷。
+- **佇列項目的選用欄位**（都由 service worker 寫入）：
+  - `order`：popup 調整過的順序，排序鍵是 `order ?? createdAt`（`saveQueue` 會依此排好），自動送出、`REPLY_NEXT`、popup 都照這個順序。移動以 `text.js` 的 `queueBlocks()` 為單位，新對話群組整組移動。
+  - `scheduledAt`：定時送出（popup 經 `SCHEDULE_FROM_EDITOR` 請 content 的 `interceptor.scheduleFromEditor()` 取走輸入框）。存成 `waiting`、`resetAt = scheduledAt`，輪詢看到用量未滿也不提早 ready。不能和 `afterReply` 並存。
+  - `model`：`auto`／`hydrogen`／`neon`／`carbon`，排隊時由 `model.js` 的 `current()` 讀取（設定 `restoreModel` 關閉時不記）。`restore.js` 在原對話切回，只切模型不動思考程度；新對話頁、自動重設項目不切。
+  - `manualOnly`：「這則要我確認」，套用到整個新對話群組；`isAutoEligible()` 排除它，以及 `session.js` 的 `isStale()` 判定為放太久的項目。
+- **其他周邊（都在 service worker 與 `session.js`）**：用量預警 `warnCheck()`、工具列徽章 `badgeInfo()`（佇列空時才顯示用量或倒數，倒數模式才開 `gq-badge` 每分鐘 alarm）、用量統計 `recordUsage()`／`recordWeekly()`（只記 source 為 `api`／`api+dom` 的快照，週重置前 `TIMING.WEEKLY_SNAPSHOT_LEAD_MS` 由 `gq-weekly-snapshot` 再抓一次）、已送出紀錄 `addSentLog()`（設定 `sentHistory` 關閉時整份刪除）、自動送出成功通知（十分鐘內合併）、備份 `DATA_IMPORT`（`app: 'gemini-queue'`，匯入的訊息一律是草稿，自動送出與自動重設維持目前的值）。
+- **頁面上的兩種小元件**（都在 `ui.js` 的 Shadow DOM）：`setChip()` 是生成中排隊的提示列（輸入框上方，可按）；`setUsageTag()` 是右下角用量小標（設定 `usageTag`，`pointer-events: none`，由 `main.js` 的 `renderUsageTag()` 更新）。名稱不要混用。
 - **生成中排隊（`src/content/reply-queue.js`，設定 `replyQueue`）**：
   - 用量未滿但頁面有停止鈕（或這個分頁已有等回應項目）時，`interceptor.js` 以 `afterReply: true` 排入。SW 存成 `READY` 並記下 `afterReply.tabId`，不排 alarm，`isAutoEligible`／`openNext`／`RESTORE_NEXT` 都排除它，只由排入它的分頁用 `REPLY_NEXT` 取出。
   - `reply-queue.js` 等停止鈕消失並穩定 `TIMING.REPLY_IDLE_MS`、輸入框為空，才交給 `restore.start(item, 'auto')`。`restore.js` 看到 `item.afterReply` 走輕量分支：不 reopen、只用 `decideSync()` 判斷用量（不開 `/usage`）、不做重複檢查、輸入框有內容就放回佇列。
@@ -50,7 +57,7 @@ scripts/package.sh            # 檢查並產生商店用的 dist/gemini-queue-<�
   1. **`/usage` 頁面擷取**：content script 送 `USAGE_FETCH_PAGE` 給 service worker。它會先找同帳號已開著的 `/usage` 分頁；找不到就開一個 `active: false` 的暫時分頁，讀完後關閉（`runUsagePageProbe`）。實際解析由 `usage.js` 的 `parseUsagePageText()` 與 `parseUsageCardSlice()` 處理。
   2. **聊天頁上限橫幅**：`detectLimitFromDom()` 只掃 `selectors.limitBanner` 範圍內的短文字，並排除輸入框與訊息氣泡，再用 `LIMIT_PATTERNS` 與 `parseResetTimeFromText()` 判斷。
   - `setUsageProvider(fn)` 與 `parseUsageResponse()` 是給測試或自訂資料來源注入用的。
-- **自動重設（keepalive）**：判斷邏輯在 `src/shared/session.js`，只看 `/usage` 或模擬的結構化資料（`hasApiData`），不看頁面橫幅，避免過期提示讓它卡住。沒有資料時回報 `no-usage-data`，不會盲目送出。模型與思考程度的切換在 `src/content/model.js`，以操作頁面選單完成，失敗時照樣用目前模型送出。
+- **自動重設（keepalive）**：判斷邏輯在 `src/shared/session.js`，只看 `/usage` 或模擬的結構化資料（`hasApiData`），不看頁面橫幅，避免過期提示讓它卡住。沒有資料時回報 `no-usage-data`，不會盲目送出。`keepaliveCheck(…, keepaliveOptions(settings))` 另外處理時段（`outside-window`，alarm 排到時段開始）與每週上限（`weekly-threshold`）；popup、設定頁與 service worker 共用同一套判斷。模型與思考程度的切換在 `src/content/model.js`，以操作頁面選單完成，失敗時照樣用目前模型送出。
 - **Gemini 路由（`src/shared/text.js`）**：
   - `conversationKey(url)` 保留 `/u/<index>`，以區隔不同 Google 帳號。
   - `isNewChatUrl(url)` 會先去掉選用的 `/u/<index>`，再把 `/`、`/app`、`/gem/<gemId>` 視為新對話起點；`/app/<chatId>` 與 `/gem/<gemId>/<chatId>` 則是既有對話。
@@ -59,7 +66,7 @@ scripts/package.sh            # 檢查並產生商店用的 dist/gemini-queue-<�
   - 所有 DOM 選擇器都集中在 `src/content/selectors.js`，每項都有多個備援；改版時把新選擇器加在清單最前面（README「gemini.google.com 改版時最容易壞的地方」有症狀對照表）。
   - 輸入框是 `rich-textarea .ql-editor`（Quill）。`editor.js` 會處理 `.ql-blank` 與 `<p><br></p>`，每次變更後觸發 bubbling `input` 事件，讓 Angular 同步狀態。
   - Gemini 生成回應時，同一個 `.send-button` 可能變成停止鈕（`.stop` class 或 `aria-label` 改成「停止」），所以 `isStopButtonElement()` 會在找送出鈕時排除這個狀態。
-- **設定頁與 popup 設計（`src/options/`、`src/popup/`）**：先載入 `src/shared/ui.css`（色票、各語系 `:lang()` 字型、`.ico-*` 遮罩圖示），再載入 `options.css`。popup 也先載入 `ui.css` 再載入 `popup.css`，用同一套色票與圖示（`popup.js` 依賴 `.pct`、`.fill`、`.badge.<狀態>`、`.confirming` 等 class，改名要一起改）。色票取自官網 `docs/styles.css` 的品牌藍，改色時兩邊同步；深色模式只跟隨 `prefers-color-scheme`。`ui.css` 讓 `[hidden]` 一律優先，元件設了 `display` 也藏得起來。版面是 sticky 區塊導覽（860px 以下變成頂端橫列）加六個區塊（`#send`、`#notify`、`#auto-reset`、`#data`、`#debug`、`#about`），新增區塊時導覽連結與 `data-i18n` 一起加。checkbox 以 CSS 畫成切換開關；同一列還有其他輸入框時，checkbox 必須排在 DOM 最前面（CSS `order` 把它移到最右），點標題文字才會切換它。導覽點擊由 JS 處理，不依賴原生 `#錨點`。
+- **設定頁與 popup 設計（`src/options/`、`src/popup/`）**：先載入 `src/shared/ui.css`（色票、各語系 `:lang()` 字型、`.ico-*` 遮罩圖示），再載入 `options.css`。popup 也先載入 `ui.css` 再載入 `popup.css`，用同一套色票與圖示（`popup.js` 依賴 `.pct`、`.fill`、`.badge.<狀態>`、`.confirming` 等 class，改名要一起改）。色票取自官網 `docs/styles.css` 的品牌藍，改色時兩邊同步；深色模式只跟隨 `prefers-color-scheme`。`ui.css` 讓 `[hidden]` 一律優先，元件設了 `display` 也藏得起來。版面是 sticky 區塊導覽（860px 以下變成頂端橫列）加八個區塊（`#send`、`#notify`、`#display`、`#auto-reset`、`#stats`、`#data`、`#debug`、`#about`），新增區塊時導覽連結與 `data-i18n` 一起加。checkbox 以 CSS 畫成切換開關；同一列還有其他輸入框時，checkbox 必須排在 DOM 最前面（CSS `order` 把它移到最右），點標題文字才會切換它。導覽點擊由 JS 處理，不依賴原生 `#錨點`。
 - **新版本檢查**：service worker 每天讀一次 GitHub `main` 上的 `manifest.json`（`src/shared/version.js` 的 `MANIFEST_URL`）比較版本號；從商店安裝時略過。因此推送到 `main` 的 `manifest.json` 版本號就是對使用者發布的版本。
 
 ## 發版
