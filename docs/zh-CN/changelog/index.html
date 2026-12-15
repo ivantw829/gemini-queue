@@ -63,7 +63,7 @@
   "about": {
     "@id": "https://ivantw829.github.io/gemini-queue/#app"
   },
-  "dateModified": "2026-12-10",
+  "dateModified": "2026-12-15",
   "primaryImageOfPage": "https://ivantw829.github.io/gemini-queue/og-image-zh-CN.jpg"
 }
   </script>
@@ -77,7 +77,7 @@
       <a class="brand" href="../#top" aria-label="Gemini Queue 首页">
         <img src="../../assets/icon32.png" alt="Gemini Queue 图标" width="28" height="28">
         <span>Gemini Queue</span>
-        <span class="version-tag">v0.2.7</span>
+        <span class="version-tag">v0.3.0</span>
       </a>
 
       <nav aria-label="主导航">
@@ -137,11 +137,26 @@
         </div>
 
         <div class="release-list">
+        <article class="release" id="v0.3.0">
+          <div class="release-meta">
+            <a class="release-version" href="#v0.3.0">v0.3.0</a>
+            <time datetime="2026-12-15">2026 年 12 月 15 日</time>
+            <span class="release-latest">最新版本</span>
+          </div>
+          <div class="release-body">
+            <h3>Gemini 还在回复时也能先发送</h3>
+            <ul>
+            <li>Gemini 回复到一半时，原本要等它回复完才能发送下一条。现在照常按 Enter 就好：消息会先排队，回复完后倒计时 3 秒自动发送；排了好几条时，会一条一条等回复完再发送，顺序不变。附件也会一起排队。</li>
+            <li>输入框上方会出现提示栏，显示还有几条在排队，可以按“取消下一条”或“全部清除”。倒计时时也可以按“取消自动发送”，改成自己决定要不要发送。</li>
+            <li>你正在输入框输入时不会抢着发送；切到别的对话会暂停，回到原对话才继续。回复完时刚好用量满了，排队的消息会自动改成等待额度重置。</li>
+            <li>popup 队列中，这类消息会标成“等回复”。不需要这个功能的话，可以在设置页“发送”区关闭“回复生成中也能发送（排队等回复完）”。</li>
+            </ul>
+          </div>
+        </article>
         <article class="release" id="v0.2.7">
           <div class="release-meta">
             <a class="release-version" href="#v0.2.7">v0.2.7</a>
             <time datetime="2026-12-10">2026 年 12 月 10 日</time>
-            <span class="release-latest">最新版本</span>
           </div>
           <div class="release-body">
             <h3>更新前先看新版改了什么</h3>

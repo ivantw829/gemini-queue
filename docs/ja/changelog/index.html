@@ -63,7 +63,7 @@
   "about": {
     "@id": "https://ivantw829.github.io/gemini-queue/#app"
   },
-  "dateModified": "2026-12-10",
+  "dateModified": "2026-12-15",
   "primaryImageOfPage": "https://ivantw829.github.io/gemini-queue/og-image-ja.jpg"
 }
   </script>
@@ -77,7 +77,7 @@
       <a class="brand" href="../#top" aria-label="Gemini Queue ホーム">
         <img src="../../assets/icon32.png" alt="Gemini Queue アイコン" width="28" height="28">
         <span>Gemini Queue</span>
-        <span class="version-tag">v0.2.7</span>
+        <span class="version-tag">v0.3.0</span>
       </a>
 
       <nav aria-label="メインナビゲーション">
@@ -137,11 +137,26 @@
         </div>
 
         <div class="release-list">
+        <article class="release" id="v0.3.0">
+          <div class="release-meta">
+            <a class="release-version" href="#v0.3.0">v0.3.0</a>
+            <time datetime="2026-12-15">2026年12月15日</time>
+            <span class="release-latest">最新</span>
+          </div>
+          <div class="release-body">
+            <h3>Gemini の応答中でも先に送信</h3>
+            <ul>
+            <li>これまでは Gemini の応答が終わるまで次のメッセージを送れませんでした。これからはいつも通り Enter を押すだけで、メッセージはキューに入り、応答が終わったら 3 秒のカウントダウン後に自動送信されます。複数入れた場合は、応答が終わるたびに 1 件ずつ、入れた順番に送信します。添付ファイルも一緒にキューに入ります。</li>
+            <li>入力欄の上に、待っているメッセージの件数を示すバーが表示され、「次の 1 件を取り消す」「すべて削除」を押せます。カウントダウン中に「自動送信をキャンセル」を押して、送るかどうかを自分で決めることもできます。</li>
+            <li>入力欄で入力している間は送信しません。別の会話に切り替えると一時停止し、元の会話に戻ると再開します。応答が終わったときに利用上限に達していた場合、キューのメッセージは自動でリセット待ちに変わります。</li>
+            <li>ポップアップのキューでは、これらのメッセージに「応答待ち」と表示されます。不要な場合は、設定ページの「送信」にある「応答の生成中でも送信（応答が終わるまでキューで待機）」をオフにしてください。</li>
+            </ul>
+          </div>
+        </article>
         <article class="release" id="v0.2.7">
           <div class="release-meta">
             <a class="release-version" href="#v0.2.7">v0.2.7</a>
             <time datetime="2026-12-10">2026年12月10日</time>
-            <span class="release-latest">最新</span>
           </div>
           <div class="release-body">
             <h3>更新する前に変更点を確認</h3>

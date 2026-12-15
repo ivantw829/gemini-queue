@@ -63,7 +63,7 @@
   "about": {
     "@id": "https://ivantw829.github.io/gemini-queue/#app"
   },
-  "dateModified": "2026-12-10",
+  "dateModified": "2026-12-15",
   "primaryImageOfPage": "https://ivantw829.github.io/gemini-queue/og-image-en.jpg"
 }
   </script>
@@ -77,7 +77,7 @@
       <a class="brand" href="../#top" aria-label="Gemini Queue home">
         <img src="../../assets/icon32.png" alt="Gemini Queue icon" width="28" height="28">
         <span>Gemini Queue</span>
-        <span class="version-tag">v0.2.7</span>
+        <span class="version-tag">v0.3.0</span>
       </a>
 
       <nav aria-label="Main navigation">
@@ -137,11 +137,26 @@
         </div>
 
         <div class="release-list">
+        <article class="release" id="v0.3.0">
+          <div class="release-meta">
+            <a class="release-version" href="#v0.3.0">v0.3.0</a>
+            <time datetime="2026-12-15">December 15, 2026</time>
+            <span class="release-latest">Latest</span>
+          </div>
+          <div class="release-body">
+            <h3>Send while Gemini is still replying</h3>
+            <ul>
+            <li>Until now you had to wait for Gemini to finish replying before sending your next message. Now just press Enter as usual: the message is queued and sent automatically after a 3-second countdown once the reply ends. If you queue several, they go out one at a time, each after the previous reply ends, in the order you wrote them. Attachments are queued too.</li>
+            <li>A small bar above the input box shows how many messages are waiting, with “Cancel next” and “Clear all” buttons. During the countdown you can also press “Cancel auto-send” to decide for yourself.</li>
+            <li>Nothing is sent while you are typing in the input box, and switching to another conversation pauses the queue until you come back. If your usage limit is reached when the reply ends, the queued messages switch to waiting for the reset.</li>
+            <li>In the popup queue these messages are labeled “After reply”. If you don't want this, turn off “Send while Gemini is replying (queue until the reply ends)” in the Sending section of the options page.</li>
+            </ul>
+          </div>
+        </article>
         <article class="release" id="v0.2.7">
           <div class="release-meta">
             <a class="release-version" href="#v0.2.7">v0.2.7</a>
             <time datetime="2026-12-10">December 10, 2026</time>
-            <span class="release-latest">Latest</span>
           </div>
           <div class="release-body">
             <h3>See what is new before you update</h3>

@@ -54,6 +54,32 @@ UI = {
 
 # 每版：版本、日期、各語系 (標題, [項目])。項目可含簡單 HTML（<code>）。
 RELEASES = [
+    ('0.3.0', '2026-12-15', {
+        'zh-TW': ('Gemini 還在回覆時也能先送出', [
+            'Gemini 回覆到一半時，原本要等它回完才能送出下一則。現在照常按 Enter 就好：訊息會先排隊，回完後倒數 3 秒自動送出；排了好幾則時，會一則一則等回完再送，順序不變。附件也會一起排隊。',
+            '輸入框上方會出現提示列，顯示還有幾則在排隊，可以按「取消下一則」或「全部清除」。倒數時也可以按「取消自動送出」，改成自己決定要不要送。',
+            '你正在輸入框打字時不會搶著送出；切到別的對話會暫停，回到原對話才繼續。回完時剛好用量滿了，排隊的訊息會自動改成等額度重置。',
+            'popup 佇列中，這類訊息會標成「等回應」。不需要這個功能的話，可以在設定頁「送出」區關閉「回應生成中也能送出（排隊等回完）」。',
+        ]),
+        'zh-CN': ('Gemini 还在回复时也能先发送', [
+            'Gemini 回复到一半时，原本要等它回复完才能发送下一条。现在照常按 Enter 就好：消息会先排队，回复完后倒计时 3 秒自动发送；排了好几条时，会一条一条等回复完再发送，顺序不变。附件也会一起排队。',
+            '输入框上方会出现提示栏，显示还有几条在排队，可以按“取消下一条”或“全部清除”。倒计时时也可以按“取消自动发送”，改成自己决定要不要发送。',
+            '你正在输入框输入时不会抢着发送；切到别的对话会暂停，回到原对话才继续。回复完时刚好用量满了，排队的消息会自动改成等待额度重置。',
+            'popup 队列中，这类消息会标成“等回复”。不需要这个功能的话，可以在设置页“发送”区关闭“回复生成中也能发送（排队等回复完）”。',
+        ]),
+        'en': ('Send while Gemini is still replying', [
+            'Until now you had to wait for Gemini to finish replying before sending your next message. Now just press Enter as usual: the message is queued and sent automatically after a 3-second countdown once the reply ends. If you queue several, they go out one at a time, each after the previous reply ends, in the order you wrote them. Attachments are queued too.',
+            'A small bar above the input box shows how many messages are waiting, with “Cancel next” and “Clear all” buttons. During the countdown you can also press “Cancel auto-send” to decide for yourself.',
+            'Nothing is sent while you are typing in the input box, and switching to another conversation pauses the queue until you come back. If your usage limit is reached when the reply ends, the queued messages switch to waiting for the reset.',
+            'In the popup queue these messages are labeled “After reply”. If you don\'t want this, turn off “Send while Gemini is replying (queue until the reply ends)” in the Sending section of the options page.',
+        ]),
+        'ja': ('Gemini の応答中でも先に送信', [
+            'これまでは Gemini の応答が終わるまで次のメッセージを送れませんでした。これからはいつも通り Enter を押すだけで、メッセージはキューに入り、応答が終わったら 3 秒のカウントダウン後に自動送信されます。複数入れた場合は、応答が終わるたびに 1 件ずつ、入れた順番に送信します。添付ファイルも一緒にキューに入ります。',
+            '入力欄の上に、待っているメッセージの件数を示すバーが表示され、「次の 1 件を取り消す」「すべて削除」を押せます。カウントダウン中に「自動送信をキャンセル」を押して、送るかどうかを自分で決めることもできます。',
+            '入力欄で入力している間は送信しません。別の会話に切り替えると一時停止し、元の会話に戻ると再開します。応答が終わったときに利用上限に達していた場合、キューのメッセージは自動でリセット待ちに変わります。',
+            'ポップアップのキューでは、これらのメッセージに「応答待ち」と表示されます。不要な場合は、設定ページの「送信」にある「応答の生成中でも送信（応答が終わるまでキューで待機）」をオフにしてください。',
+        ]),
+    }),
     ('0.2.7', '2026-12-10', {
         'zh-TW': ('更新前先看新版改了什麼', [
             'popup 出現「有新版本」提示時，除了「如何更新」，也多了「看更新內容」連結，會直接開啟這一頁的新版那一段，更新前就能知道改了什麼。',
